@@ -9,7 +9,7 @@ Nada é instalado fora do `$HOME`, e nenhum script aplica nada por você.
 ## Pacotes do sistema (uma vez, com doas)
 
 ```sh
-doas pkg_add stow rofi dunst libnotify copyq scrot i3lock feh noto-nerd-fonts
+doas pkg_add stow dmenu dunst libnotify copyq scrot i3lock feh noto-nerd-fonts
 ```
 
 `cwm`, `xterm`, `xidle`, `xsetroot`, `xbacklight` e `sndioctl` já vêm na base.
@@ -28,7 +28,6 @@ stow cwm            # aplica; repita para cada pacote que quiser
 | `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
 | `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, dunst, copyq, xidle) e as cores do xterm |
 | `dunst` | `~/.config/dunst/dunstrc` | Notificações |
-| `rofi` | `~/.config/rofi/config.rasi` | Lançador (`Super+d`) |
 | `copyq` | `~/.config/copyq/tango.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/tango.ini` |
 | `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Opcionais |
 
@@ -42,8 +41,8 @@ Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recar
 | Atalho | Ação |
 |---|---|
 | `Super+Enter` | Terminal |
-| `Super+d` / `Super+Shift+d` | Lançador de apps / executar comando (`rofi`) |
-| `Super+Tab` | Trocar de janela (`rofi`) |
+| `Super+d` | Lançador (`dmenu_run`) |
+| `Super+Tab` | Trocar de janela (menu do cwm) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas do grupo |
 | `Super+/` | Menu de programas |
 | `Super+w` / `Super+Shift+w` | Buscar janela / janelas escondidas |

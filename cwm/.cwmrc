@@ -2,7 +2,7 @@
 # Base: branch openbsd do my-dotfiles. Referência: cwmrc(5).
 # Teclas: 4 = Super, S = Shift, C = Ctrl, M = Alt
 # Recarregar depois de editar: Super+Shift+r  (testar antes: cwm -n -c ~/.cwmrc)
-# Sem scripts: tudo aqui e comando direto (pacotes: rofi dunst libnotify copyq scrot i3lock).
+# Sem scripts: tudo aqui e comando direto (pacotes: dmenu dunst libnotify copyq scrot i3lock).
 
 # ---------------------------------------------------------------- aparência
 fontname "NotoSansM Nerd Font Mono:pixelsize=14"
@@ -40,9 +40,8 @@ unbind-key all          # começa do zero: só vale o que está abaixo
 
 # programas
 bind-key 4-Return       terminal
-bind-key 4-d            "rofi -show drun"   # lançador dinâmico (apps instalados)
-bind-key 4S-d           "rofi -show run"    # qualquer comando do PATH
-bind-key 4-Tab          "rofi -show window" # janelas abertas, com busca
+bind-key 4-d            "dmenu_run -fn 'NotoSansM Nerd Font Mono:pixelsize=14' -nb '#2e3436' -nf '#eeeeec' -sb '#edd400' -sf '#2e3436'" # lançador (comandos do PATH)
+bind-key 4-Tab          menu-window         # janelas abertas, com busca
 bind-key 4-slash        menu-cmd            # menu "command" acima
 bind-key 4-w            menu-window         # busca janela pelo nome
 bind-key 4S-w           menu-window-hidden  # janelas escondidas
