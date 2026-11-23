@@ -1,0 +1,5 @@
+# ~/.gtkrc-2.0 - apps GTK2 no tema escuro, combinando com a paleta calm
+# Pacotes: gnome-themes-extra (Adwaita-dark do GTK2) e papirus-icon-theme
+gtk-theme-name="Adwaita-dark"
+gtk-icon-theme-name="Papirus-Dark"
+gtk-font-name="Noto Sans 10"
