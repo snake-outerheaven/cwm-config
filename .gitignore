@@ -1,1 +1,7 @@
 *~
+# arquivos que o cmus e o copyq criam sozinhos dentro do ~/.config
+# (o stow liga a pasta inteira; so a config entra no repo)
+cmus/.config/cmus/*
+!cmus/.config/cmus/rc
+copyq/.config/copyq/*
+!copyq/.config/copyq/calm.ini
