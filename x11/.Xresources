@@ -4,8 +4,8 @@
 ! --- xterm ---
 XTerm*termName:        xterm-256color
 XTerm*renderFont:      true
-XTerm*faceName:        NotoSansM Nerd Font Mono
-XTerm*faceSize:        10
+XTerm*faceName:        GohuFont:pixelsize=14
+! faceSize nao se aplica: a Gohu e bitmap (11 ou 14 px)
 XTerm*internalBorder:  8
 XTerm*scrollBar:       false
 XTerm*saveLines:       5000
