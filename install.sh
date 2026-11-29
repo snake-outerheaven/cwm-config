@@ -12,6 +12,9 @@ set -u
 SIMULA=0
 [ "${1:-}" = -n ] && SIMULA=1
 
+REPO=$(cd "$(dirname "$0")" && pwd)
+BACKUP="$HOME/.cwm-backup-$(date +%Y%m%d-%H%M%S)"
+
 msg()  { printf '==> %s\n' "$*"; }
 aviso() { printf '!!  %s\n' "$*" >&2; }
 faz() {
@@ -62,9 +65,53 @@ pacotes() {
 }
 
 # ---------------------------------------------------------------------------
+# 3. dotfiles: cada pasta do repo e um pacote do stow
+#    --no-folding: so arquivos viram link; as pastas ficam reais no $HOME,
+#    entao o que os programas gravam (historico, cache) nao cai dentro do repo
+# ---------------------------------------------------------------------------
+DOTS="cwm x11 dunst copyq gtk tmux cmus mpv zathura"
+MOVIDOS=0
+
+dotfiles() {
+	command -v stow >/dev/null || {
+		[ "$SIMULA" -eq 1 ] && { msg "dotfiles: o stow sera instalado antes"; return; }
+		aviso "falta o stow: os dotfiles nao foram aplicados"; FALHOU="$FALHOU (dotfiles)"; return
+	}
+	# arquivo seu no lugar de um link vai para o backup; nada e apagado
+	for d in $DOTS; do
+		for f in $(cd "$REPO/$d" && find . -type f | sed 's|^\./||'); do
+			alvo="$HOME/$f"
+			# ja e link para o repo (inclusive por pasta, de uma versao antiga): nao mexe
+			[ "$(readlink -f "$alvo" 2>/dev/null)" = "$REPO/$d/$f" ] && continue
+			if [ -e "$alvo" ] || [ -L "$alvo" ]; then
+				msg "backup: ~/$f"
+				faz mkdir -p "$BACKUP/$(dirname "$f")"
+				faz mv "$alvo" "$BACKUP/$f"
+				MOVIDOS=$((MOVIDOS + 1))
+			fi
+		done
+	done
+	msg "dotfiles: $DOTS"
+	# shellcheck disable=SC2086 # $DOTS e a lista de pacotes do stow
+	if [ "$SIMULA" -eq 1 ]; then
+		# com backup pendente o stow -n acusaria conflito no que seria movido
+		if [ "$MOVIDOS" -eq 0 ]; then
+			stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS
+		else
+			printf '    [simulacao] stow --no-folding %s (depois do backup)\n' "$DOTS"
+		fi
+	else
+		stow --no-folding -d "$REPO" -t "$HOME" $DOTS || { aviso "o stow falhou"; FALHOU="$FALHOU (dotfiles)"; }
+	fi
+}
+
+# ---------------------------------------------------------------------------
 # resumo
 # ---------------------------------------------------------------------------
 resumo() {
+	if [ "$MOVIDOS" -gt 0 ] && [ "$SIMULA" -eq 0 ]; then
+		msg "seus arquivos antigos estao em $BACKUP"
+	fi
 	if [ "$SIMULA" -eq 1 ]; then
 		msg "simulacao: nada foi alterado"
 	fi
@@ -77,4 +124,5 @@ resumo() {
 
 checagens
 pacotes
+dotfiles
 resumo
