@@ -9,7 +9,7 @@
     notification_limit = 0
 
     ### Paleta calm (cinza), destaque amarelo Tango ###
-    font = NotoSansM Nerd Font Mono 10
+    font = Cascadia Mono 10
     frame_width = 1
     frame_color = "#edd400"
     separator_color = frame

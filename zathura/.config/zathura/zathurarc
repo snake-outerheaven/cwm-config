@@ -1,5 +1,5 @@
 # zathurarc - leitor de PDF na paleta calm (cinza), destaque amarelo Tango
-set font                   "NotoSansM Nerd Font Mono 10"
+set font                   "Cascadia Mono 10"
 set selection-clipboard    clipboard
 set recolor                true
 set recolor-keephue        true

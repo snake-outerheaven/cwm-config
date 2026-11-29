@@ -4,7 +4,7 @@
 ! --- xterm ---
 XTerm*termName:        xterm-256color
 XTerm*renderFont:      true
-XTerm*faceName:        NotoSansM Nerd Font Mono
+XTerm*faceName:        Cascadia Mono
 XTerm*faceSize:        10
 XTerm*internalBorder:  8
 XTerm*scrollBar:       false
