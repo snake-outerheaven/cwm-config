@@ -5,7 +5,7 @@
 #   ./pkg.sh -a   essenciais + opcionais
 set -e
 
-base="stow git dmenu dunst libnotify copyq scrot i3lock feh noto-nerd-fonts noto-fonts"
+base="stow git dmenu dunst libnotify copyq scrot i3lock feh cascadia-code"
 extra="firefox ranger cmus htop mpv zathura gnome-themes-extra papirus-icon-theme xbattmon"
 
 doas pkg_add $base
