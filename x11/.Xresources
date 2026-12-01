@@ -4,7 +4,7 @@
 ! --- xterm ---
 XTerm*termName:        xterm-256color
 XTerm*renderFont:      true
-XTerm*faceName:        Cascadia Mono
+XTerm*faceName:        Go Mono
 XTerm*faceSize:        10
 XTerm*internalBorder:  8
 XTerm*scrollBar:       false

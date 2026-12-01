@@ -39,7 +39,7 @@ checagens() {
 #    cwm, xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
 P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils"
-P_FONTES="cascadia-code"
+P_FONTES="go-fonts"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
 

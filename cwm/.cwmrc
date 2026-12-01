@@ -5,7 +5,7 @@
 # Sem scripts: tudo aqui e comando direto (pacotes: veja o pkg.sh).
 
 # ---------------------------------------------------------------- aparência
-fontname "Cascadia Mono:pixelsize=12"
+fontname "Go Mono:pixelsize=12"
 borderwidth 1
 gap 6 6 6 6             # cima baixo esquerda direita (sem barra)
 snapdist 10
