@@ -10,9 +10,14 @@
 set -u
 
 SIMULA=0
-[ "${1:-}" = -n ] && SIMULA=1
+case "${1:-}" in
+"") ;;
+-n) SIMULA=1 ;;
+*) printf 'uso: sh install.sh [-n]\n' >&2; exit 2 ;;
+esac
 
-REPO=$(cd "$(dirname "$0")" && pwd)
+# -P: caminho fisico, o mesmo que o readlink -f devolve mais abaixo
+REPO=$(cd "$(dirname "$0")" && pwd -P)
 BACKUP="$HOME/.cwm-backup-$(date +%Y%m%d-%H%M%S)"
 
 msg()  { printf '==> %s\n' "$*"; }
@@ -71,6 +76,7 @@ pacotes() {
 # ---------------------------------------------------------------------------
 DOTS="cwm x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVIDOS=0
+LISTA=""	# arquivos movidos para o backup, para desfazer se o stow falhar
 
 dotfiles() {
 	command -v stow >/dev/null || {
@@ -88,6 +94,7 @@ dotfiles() {
 				faz mkdir -p "$BACKUP/$(dirname "$f")"
 				faz mv "$alvo" "$BACKUP/$f"
 				MOVIDOS=$((MOVIDOS + 1))
+				LISTA="$LISTA $f"
 			fi
 		done
 	done
@@ -100,8 +107,17 @@ dotfiles() {
 		else
 			printf '    [simulacao] stow --no-folding %s (depois do backup)\n' "$DOTS"
 		fi
-	else
+	elif stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS; then
 		stow --no-folding -d "$REPO" -t "$HOME" $DOTS || { aviso "o stow falhou"; FALHOU="$FALHOU (dotfiles)"; }
+	else
+		# conflito: o stow nao aplicaria nada, entao devolve os arquivos ao lugar
+		aviso "o stow acusou conflito: nada foi aplicado, devolvendo seus arquivos"
+		for f in $LISTA; do
+			mv "$BACKUP/$f" "$HOME/$f"
+		done
+		find "$BACKUP" -type d -empty -delete 2>/dev/null
+		MOVIDOS=0
+		FALHOU="$FALHOU (dotfiles)"
 	fi
 }
 

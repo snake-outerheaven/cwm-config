@@ -29,7 +29,7 @@ XTerm*cursorColor: #edd400
 *.color5:   #747474
 *.color6:   #585858
 *.color7:   #d4d4d4
-*.color8:   #262626
+*.color8:   #585858
 *.color9:   #646464
 *.color10:  #8e8e8e
 *.color11:  #b9b9b9

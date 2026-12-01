@@ -14,7 +14,7 @@ O `install.sh` é o único instalador: instala os pacotes que faltam e aplica os
 git clone https://github.com/snake-outerheaven/cwm-config ~/cwm-config
 cd ~/cwm-config
 sh install.sh -n    # simulação: mostra o que faria, nada muda
-sh install.sh       # instala e aplica
+sh install.sh       # instala e aplica (qualquer outro argumento só mostra o uso)
 ```
 
 | Grupo | Pacotes |
@@ -30,6 +30,7 @@ Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada 
 ## Aplicar à mão (sem o instalador)
 
 ```sh
+cd ~/cwm-config               # o stow usa o pai desta pasta (~) como destino
 stow -n -v --no-folding cwm   # mostra o que faria
 stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 ```
@@ -41,20 +42,24 @@ stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 | `dunst` | `~/.config/dunst/dunstrc` | Notificações |
 | `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
-| `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Opcionais |
+| `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Apps do terminal; o `install.sh` aplica todos, à mão são opcionais |
 
 À mão, se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
 Desfazer um pacote: `stow -D cwm`.
 
 Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.
 
-**Wallpaper:** ponha uma imagem em `~/.wallpaper.png` (fora do repo). Sem ela, o fundo é cinza liso.
-Não rode `feh --bg-*` à mão nem use ferramentas gráficas de tema: elas reescrevem os arquivos
-através do link do stow, dentro do repo.
+**Wallpaper:** copie a imagem para `~/.wallpaper.png` (fora do repo) e entre de novo.
+Sem imagem, ou sem o `feh`, o fundo é cinza liso pelo `xsetroot`, que é da base.
+Trocar com `feh --bg-*` funciona, mas só até sair: o `.xinitrc` não lê o `~/.fehbg`.
+Não use ferramentas gráficas de tema (lxappearance): elas gravam por cima dos links do stow, dentro do repo.
+
+**Grupos automáticos:** o CopyQ fica em todos os grupos, o Firefox abre sempre no grupo 3
+e o cmus (`xterm -name cmus`, pelo menu) no grupo 4. Janela que "sumiu" provavelmente está lá.
 
 **Bateria:** no notebook, o `xbattmon` mostra uma faixa na borda da tela (só sobe se o `apm`
 informar carga). Para suspender sozinho com bateria baixa, é preciso mexer no `/etc`, então
-fica fora do repo e é opcional: `doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.
+fica fora do repo e é opcional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.
 
 ## Atalhos (Super = tecla Windows)
 
@@ -71,8 +76,8 @@ fica fora do repo e é opcional: `doas rcctl set apmd flags -A -z 10 && doas rcc
 | `Super+i` | Hora, data, volume e bateria numa notificação |
 | `Super+g` | Mostra o grupo atual numa notificação |
 | `Super+h/j/k/l` | Encaixar na borda |
-| `Super+Shift+h/j/k/l` | Mover |
-| `Super+Ctrl+h/j/k/l` | Redimensionar |
+| `Super+Shift+h/j/k/l` | Mover (60 px por toque) |
+| `Super+Ctrl+h/j/k/l` | Redimensionar (60 px por toque) |
 | `Super+c` / `Super+m` / `Super+Shift+m` / `Super+f` | Centralizar / maximizar / maximizar na vertical / tela cheia |
 | `Super+-` / `Super+p` / `Super+n` | Esconder / fixar em todos os grupos / dar nome |
 | `Super+Shift+q` | Fechar janela |

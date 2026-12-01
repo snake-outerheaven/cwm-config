@@ -10,7 +10,7 @@ borderwidth 1
 gap 6 6 6 6             # cima baixo esquerda direita (sem barra)
 snapdist 10
 sticky yes              # janela nova nasce no grupo atual
-moveamount 65           # passo (px) de mover/redimensionar pelo teclado
+moveamount 6            # binds -big andam 10x isso: 60 px por tecla
 
 color activeborder   "#edd400"
 color inactiveborder "#585858"
@@ -58,8 +58,8 @@ bind-key 4S-m           window-vmaximize
 bind-key 4-minus        window-hide
 bind-key 4-p            window-stick        # fixa em todos os grupos
 bind-key 4-n            window-menu-label   # dá um nome para achar no Super+w
-bind-key M-Tab          window-cycle        # Alt+Tab
-bind-key MS-Tab         window-rcycle
+bind-key M-Tab          window-cycle-ingroup   # Alt+Tab, so no grupo atual
+bind-key MS-Tab         window-rcycle-ingroup
 
 # encaixar nas bordas (Super+h/j/k/l)
 bind-key 4-h            window-snap-left
