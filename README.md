@@ -20,9 +20,10 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 | Grupo | Pacotes |
 |---|---|
 | Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils xdg-user-dirs` |
-| Fonte | `go-fonts` (Go Mono, com serifa) |
+| Fontes | `go-fonts` (Go Mono, com serifa), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
+| Extras | `vim fastfetch curl lsblk` |
 
 `cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
 Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.

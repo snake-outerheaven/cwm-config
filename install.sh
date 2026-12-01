@@ -44,15 +44,16 @@ checagens() {
 #    cwm, xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
 P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils xdg-user-dirs"
-P_FONTES="go-fonts"
+P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
+P_EXTRAS="vim fastfetch curl lsblk"
 
 FALHOU=""
 
 pacotes() {
 	falta=""
-	for p in $P_SESSAO $P_FONTES $P_TEMA $P_APPS; do
+	for p in $P_SESSAO $P_FONTES $P_TEMA $P_APPS $P_EXTRAS; do
 		pkg_info -e "$p-*" >/dev/null 2>&1 || falta="$falta $p"
 	done
 	if [ -z "$falta" ]; then
@@ -61,6 +62,9 @@ pacotes() {
 	fi
 	msg "pacotes a instalar:$falta"
 	# pkg_add segue nos outros se um falhar; conferimos depois quem ficou de fora
+	# o vim tem flavors (gtk3, lua, python3...): "vim--" pede o padrao, sem perguntar
+	# shellcheck disable=SC2086 # um nome por linha para o sed
+	falta=$(printf '%s\n' $falta | sed 's/^vim$/vim--/' | tr '\n' ' ')
 	# shellcheck disable=SC2086 # $falta precisa virar varios argumentos
 	faz doas pkg_add $falta || true
 	[ "$SIMULA" -eq 1 ] && return
