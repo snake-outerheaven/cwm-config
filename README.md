@@ -3,27 +3,35 @@
 Desktop do OpenBSD com o **cwm flutuante**, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
 amarelo Tango (`#edd400`): borda ativa amarela de 1 px, borda de grupo vermelha. Sem barra, sem compositor.
 
-**Regra:** tudo fica no `$HOME`, aplicado por você com `stow`, um pacote de cada vez.
-Nada é instalado fora do `$HOME`, e nenhum script aplica nada por você.
+**Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME`
+além dos pacotes (`doas pkg_add`); `/etc`, `doas.conf`, serviços e rede ficam com você.
 
-## Pacotes do sistema
+## Instalar
 
-```sh
-./pkg.sh       # essenciais
-./pkg.sh -a    # essenciais + opcionais (firefox, cmus, ranger, temas GTK, xbattmon...)
-```
-
-O `pkg.sh` é o único script do repo, e só roda `doas pkg_add`: não aplica config,
-não cria links e não mexe no `$HOME` nem no `/etc`.
-`cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
-
-## Aplicar
+O `install.sh` é o único instalador: instala os pacotes que faltam e aplica os dotfiles.
 
 ```sh
 git clone https://github.com/snake-outerheaven/cwm-config ~/cwm-config
 cd ~/cwm-config
-stow -n -v cwm      # mostra o que faria
-stow cwm            # aplica; repita para cada pacote que quiser
+sh install.sh -n    # simulação: mostra o que faria, nada muda
+sh install.sh       # instala e aplica
+```
+
+| Grupo | Pacotes |
+|---|---|
+| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils` |
+| Fonte | `go-fonts` (Go Mono, com serifa) |
+| Tema | `gnome-themes-extra papirus-icon-theme` |
+| Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
+
+`cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
+Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.
+
+## Aplicar à mão (sem o instalador)
+
+```sh
+stow -n -v --no-folding cwm   # mostra o que faria
+stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 ```
 
 | Pacote | Vai para | Para quê |
@@ -35,7 +43,7 @@ stow cwm            # aplica; repita para cada pacote que quiser
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
 | `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Opcionais |
 
-Se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
+À mão, se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
 Desfazer um pacote: `stow -D cwm`.
 
 Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.

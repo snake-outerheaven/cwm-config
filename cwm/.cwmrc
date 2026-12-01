@@ -2,7 +2,7 @@
 # Base: branch openbsd do my-dotfiles. Referência: cwmrc(5).
 # Teclas: 4 = Super, S = Shift, C = Ctrl, M = Alt
 # Recarregar depois de editar: Super+Shift+r  (testar antes: cwm -n -c ~/.cwmrc)
-# Sem scripts: tudo aqui e comando direto (pacotes: veja o pkg.sh).
+# Sem scripts: tudo aqui e comando direto (pacotes: veja o install.sh).
 
 # ---------------------------------------------------------------- aparência
 fontname "Go Mono:pixelsize=12"
