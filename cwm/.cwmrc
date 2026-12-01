@@ -40,7 +40,7 @@ unbind-key all          # começa do zero: só vale o que está abaixo
 
 # programas
 bind-key 4-Return       terminal
-bind-key 4-d            "dmenu_run -fn 'Cascadia Mono:pixelsize=14' -nb '#262626' -nf '#d4d4d4' -sb '#edd400' -sf '#262626'" # lançador (comandos do PATH)
+bind-key 4-d            menu-exec           # lançador do cwm: busca em todo o $PATH (sem dmenu)
 bind-key 4-Tab          menu-window         # janelas abertas, com busca
 bind-key 4-slash        menu-cmd            # menu "command" acima
 bind-key 4-w            menu-window         # busca janela pelo nome

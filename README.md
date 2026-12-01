@@ -53,7 +53,7 @@ fica fora do repo e é opcional: `doas rcctl set apmd flags -A -z 10 && doas rcc
 | Atalho | Ação |
 |---|---|
 | `Super+Enter` | Terminal |
-| `Super+d` | Lançador (`dmenu_run`) |
+| `Super+d` | Lançador do cwm (`menu-exec`): busca em todo o `$PATH` |
 | `Super+Tab` | Trocar de janela (menu do cwm) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas do grupo |
 | `Super+/` | Menu de programas |
