@@ -19,7 +19,7 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 
 | Grupo | Pacotes |
 |---|---|
-| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils xdg-user-dirs` |
+| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | Fontes | `go-fonts` (Go Mono, com serifa), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
@@ -40,7 +40,7 @@ stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 | Pacote | Vai para | Para quê |
 |---|---|---|
 | `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq, xbattmon, xidle) e as cores do xterm |
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq, xidle) e as cores do xterm |
 | `dunst` | `~/.config/dunst/dunstrc` | Notificações |
 | `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
@@ -51,16 +51,15 @@ Desfazer um pacote: `stow -D cwm`.
 
 Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.
 
-**Wallpaper:** copie a imagem para `~/.wallpaper.png` (fora do repo) e entre de novo.
-Sem imagem, ou sem o `feh`, o fundo é cinza liso pelo `xsetroot`, que é da base.
-Trocar com `feh --bg-*` funciona, mas só até sair: o `.xinitrc` não lê o `~/.fehbg`.
+**Wallpaper:** escolha uma vez com `feh --bg-fill caminho/da/imagem`. O feh grava o `~/.fehbg`
+(fora do repo) e o `.xinitrc` roda esse arquivo a cada `startx`. Sem `~/.fehbg`, ele usa
+`~/.wallpaper.png` se existir; sem nada, o fundo é cinza liso pelo `xsetroot`, que é da base.
 Não use ferramentas gráficas de tema (lxappearance): elas gravam por cima dos links do stow, dentro do repo.
 
 **Grupos automáticos:** o CopyQ fica em todos os grupos, o Firefox abre sempre no grupo 3
 e o cmus (`xterm -name cmus`, pelo menu) no grupo 4. Janela que "sumiu" provavelmente está lá.
 
-**Bateria:** no notebook, o `xbattmon` mostra uma faixa na borda da tela (só sobe se o `apm`
-informar carga). Para suspender sozinho com bateria baixa, é preciso mexer no `/etc`, então
+**Bateria:** `Super+i` mostra a carga. Para suspender sozinho com bateria baixa, é preciso mexer no `/etc`, então
 fica fora do repo e é opcional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.
 
 ## Atalhos (Super = tecla Windows)
