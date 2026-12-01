@@ -1,7 +1,7 @@
 # cwm-config
 
 Desktop do OpenBSD com o **cwm flutuante**, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
-amarelo Tango (`#edd400`): borda ativa amarela de 1 px, borda de grupo vermelha. Sem barra, sem compositor.
+amarelo Tango (`#edd400`): borda ativa amarela de 1 px, borda de grupo vermelha. Terminal com as 16 cores ANSI do Tango. Sem barra, sem compositor.
 
 **Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME`
 além dos pacotes (`doas pkg_add`); `/etc`, `doas.conf`, serviços e rede ficam com você.

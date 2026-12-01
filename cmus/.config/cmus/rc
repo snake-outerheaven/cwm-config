@@ -1,6 +1,6 @@
 # ~/.config/cmus/rc - cmus na paleta calm (cinza)
 # Os numeros sao cores do terminal (xterm na paleta calm, pelo ~/.Xresources):
-#   -1 fundo do terminal, 0 #262626, 7 #d4d4d4, 8 #262626, 11 #b9b9b9, 15 #d4d4d4
+#   -1 fundo do terminal, 0 #262626, 7 #d4d4d4, 8 #585858, 9 #ef2929, 11 #edd400, 15 #eeeeec
 # Musicas: ':add <pasta das suas musicas>' (uma vez) e depois 5 para ver os arquivos.
 
 set color_win_bg=-1
