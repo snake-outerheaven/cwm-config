@@ -19,13 +19,14 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 
 | Grupo | Pacotes |
 |---|---|
-| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils` |
+| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils xdg-user-dirs` |
 | Fonte | `go-fonts` (Go Mono, com serifa) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
 
 `cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
 Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.
+No fim, o `xdg-user-dirs-update` cria as pastas de usuário (Documentos, Downloads, Imagens...) no idioma do `$LANG`.
 
 ## Aplicar à mão (sem o instalador)
 

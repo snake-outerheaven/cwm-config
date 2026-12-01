@@ -43,7 +43,7 @@ checagens() {
 # 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
 #    cwm, xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
-P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils"
+P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xbattmon xdg-utils xdg-user-dirs"
 P_FONTES="go-fonts"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
@@ -122,6 +122,22 @@ dotfiles() {
 }
 
 # ---------------------------------------------------------------------------
+# 4. pastas de usuario (Documentos, Downloads, Imagens...) no idioma do $LANG
+#    o xdg-user-dirs-update cria as que faltam e grava ~/.config/user-dirs.dirs;
+#    pasta que ja existe nao e mexida
+# ---------------------------------------------------------------------------
+pastas() {
+	if ! command -v xdg-user-dirs-update >/dev/null; then
+		[ "$SIMULA" -eq 1 ] && { msg "pastas: o xdg-user-dirs sera instalado antes"; return; }
+		aviso "falta o xdg-user-dirs: as pastas de usuario nao foram criadas"
+		FALHOU="$FALHOU (pastas)"
+		return
+	fi
+	msg "pastas de usuario: xdg-user-dirs-update"
+	faz xdg-user-dirs-update || { aviso "o xdg-user-dirs-update falhou"; FALHOU="$FALHOU (pastas)"; }
+}
+
+# ---------------------------------------------------------------------------
 # resumo
 # ---------------------------------------------------------------------------
 resumo() {
@@ -141,4 +157,5 @@ resumo() {
 checagens
 pacotes
 dotfiles
+pastas
 resumo
