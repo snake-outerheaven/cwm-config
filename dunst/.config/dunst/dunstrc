@@ -8,10 +8,10 @@
     scale = 0
     notification_limit = 0
 
-    ### Paleta calm (cinza), destaque amarelo Tango ###
+    ### Paleta calm (cinza), destaque azul Tango (sky blue) ###
     font = Go Mono 10
     frame_width = 1
-    frame_color = "#edd400"
+    frame_color = "#729fcf"
     separator_color = frame
     corner_radius = 4
 

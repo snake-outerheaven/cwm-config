@@ -1,4 +1,4 @@
-# ~/.cwmrc - cwm completo e flutuante, paleta calm (cinza) com destaque amarelo Tango
+# ~/.cwmrc - cwm completo e flutuante, paleta calm (cinza) com destaque azul Tango (sky blue)
 # Base: branch openbsd do my-dotfiles. Referência: cwmrc(5).
 # Teclas: 4 = Super, S = Shift, C = Ctrl, M = Alt
 # Recarregar depois de editar: Super+Shift+r  (testar antes: cwm -n -c ~/.cwmrc)
@@ -12,13 +12,13 @@ snapdist 10
 sticky yes              # janela nova nasce no grupo atual
 moveamount 6            # binds -big andam 10x isso: 60 px por tecla
 
-color activeborder   "#edd400"
+color activeborder   "#729fcf"
 color inactiveborder "#585858"
 color urgencyborder  "#ff0000"
 color groupborder    "#ff0000"
 color ungroupborder  "#585858"
 color menubg         "#262626"
-color menufg         "#edd400"
+color menufg         "#729fcf"
 color font           "#d4d4d4"
 color selfont        "#262626"
 
