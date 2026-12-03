@@ -47,14 +47,23 @@ P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils x
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
-P_EXTRAS="vim fastfetch curl lsblk"
+P_EXTRAS="vim--no_x11 fastfetch curl lsblk"
 
 FALHOU=""
+
+# padrao do pkg_info -e para um nome do pkg_add: "nome" vira "nome-*" e
+# "nome--flavor" vira "nome-*-flavor" (ex.: vim--no_x11 -> vim-*-no_x11)
+padrao() {
+	case "$1" in
+	*--?*)	echo "${1%%--*}-*-${1#*--}" ;;
+	*)	echo "$1-*" ;;
+	esac
+}
 
 pacotes() {
 	falta=""
 	for p in $P_SESSAO $P_FONTES $P_TEMA $P_APPS $P_EXTRAS; do
-		pkg_info -e "$p-*" >/dev/null 2>&1 || falta="$falta $p"
+		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || falta="$falta $p"
 	done
 	if [ -z "$falta" ]; then
 		msg "pacotes: tudo instalado"
@@ -62,14 +71,11 @@ pacotes() {
 	fi
 	msg "pacotes a instalar:$falta"
 	# pkg_add segue nos outros se um falhar; conferimos depois quem ficou de fora
-	# o vim tem flavors (gtk3, lua, python3...): "vim--" pede o padrao, sem perguntar
-	# shellcheck disable=SC2086 # um nome por linha para o sed
-	falta=$(printf '%s\n' $falta | sed 's/^vim$/vim--/' | tr '\n' ' ')
 	# shellcheck disable=SC2086 # $falta precisa virar varios argumentos
 	faz doas pkg_add $falta || true
 	[ "$SIMULA" -eq 1 ] && return
 	for p in $falta; do
-		pkg_info -e "$p-*" >/dev/null 2>&1 || FALHOU="$FALHOU $p"
+		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || FALHOU="$FALHOU $p"
 	done
 }
 
