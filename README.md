@@ -20,7 +20,7 @@ O NetBSD não traz `doas` nem `sudo` na base. Como root, uma vez:
 
 ```sh
 pkgin install doas
-echo "permit :wheel" > /usr/pkg/etc/doas.conf   # caminho e sintaxe de memória: confira em doas.conf(5)
+echo "permit :wheel" > /usr/pkg/etc/doas.conf   # /usr/pkg/etc = PKG_SYSCONFDIR do pkgsrc; sintaxe em doas.conf(5)
 ```
 
 Seu usuário precisa estar no grupo `wheel`.
@@ -54,7 +54,7 @@ Arquivo seu que estiver no lugar de um link vai para `~/.ctwm-backup-DATA`; nada
 | cwm, grupos 1 a 9 | ctwm, áreas I a IX, com o painel do ctwm no canto |
 | `Super+Shift+1..9` manda a janela para o grupo | `Super+o` escolhe as áreas da janela; `Super+Shift+←/→` leva para a área vizinha |
 | `Super+d`: lançador do cwm | `Super+d`: menu de programas (o ctwm não tem lançador) |
-| `sndioctl` | `mixerctl -w outputs.master+=8` |
+| `sndioctl` | `mixerctl -w outputs.master+=8` (o nome do controle depende da placa: confira com `mixerctl -a`) |
 | `/usr/local/bin/i3lock` | `/usr/pkg/bin/i3lock` |
 | xenodm | xdm (`xdm=YES` no `/etc/rc.conf`) ou `startx` |
 | ranger | lf |
@@ -77,7 +77,7 @@ Arquivo seu que estiver no lugar de um link vai para `~/.ctwm-backup-DATA`; nada
 | `Super+-` | Esconde (volta pelo `Super+/`) |
 | `Super+Shift+q` | Fecha |
 | `Super+v` | CopyQ |
-| `Super+i` | Hora, data e bateria numa notificação |
+| `Super+i` | Hora, data e bateria numa notificação (bateria pelo `envstat -d acpibat0`) |
 | `Super+Shift+x` | Bloqueia a tela (i3lock) |
 | `Super+Shift+r` / `Super+Shift+e` | Recarrega o ctwm / sai |
 | `Print` / `Super+Print` | Print da tela / de uma área, salvo em Downloads |

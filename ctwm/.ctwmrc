@@ -190,7 +190,7 @@ Button3 =       : root          : f.menu "TwmWorkspaces"   # areas de trabalho
 "Tab"    = mod4 | s : all    : f.warpring "prev"
 "Tab"    = mod1     : all    : f.warpring "next"        # Alt+Tab
 "v"      = mod4     : all    : !"copyq toggle &"
-"i"      = mod4     : all    : !"notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | bat $(apm -l 2>/dev/null)%\" &"
+"i"      = mod4     : all    : !"notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | bat $(envstat -d acpibat0 2>/dev/null | awk '/ charge:/{print $NF}')\" &"   # bateria: envstat(8), acpibat(4)
 
 # janela
 "q"      = mod4 | s : window : f.delete
