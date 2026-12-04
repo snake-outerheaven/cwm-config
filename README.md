@@ -4,8 +4,8 @@
 
 
 Desktop do NetBSD com o **ctwm** da base, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
-azul Tango (Sky Blue 1, `#729fcf`): borda ativa azul de 1 px, títulos escuros, menus com cabeçalho azul e um
-painel pequeno com as áreas de trabalho I a IX no canto. Terminal com as 16 cores ANSI do Tango. Sem barra,
+azul Tango (Sky Blue 1, `#729fcf`), no jeito do cwm: **sem barra de título**, borda ativa azul de 1 px, tudo pelo
+teclado e menus no fundo. As áreas de trabalho I a IX ficam num painel do ctwm que só aparece no `Super+w`. Terminal com as 16 cores ANSI do Tango. Sem barra,
 sem compositor.
 
 É o porte do [cwm-config](https://github.com/snake-outerheaven/cwm-config) (OpenBSD) para o NetBSD: mesma
@@ -51,7 +51,7 @@ Arquivo seu que estiver no lugar de um link vai para `~/.ctwm-backup-DATA`; nada
 | No OpenBSD (cwm-config) | No NetBSD (ctwm-config) |
 |---|---|
 | `doas pkg_add` | `doas pkgin install` |
-| cwm, grupos 1 a 9 | ctwm, áreas I a IX, com o painel do ctwm no canto |
+| cwm, grupos 1 a 9 | ctwm, áreas I a IX; o painel aparece no `Super+w` e o `Super+g` diz a área atual |
 | `Super+Shift+1..9` manda a janela para o grupo | `Super+o` escolhe as áreas da janela; `Super+Shift+←/→` leva para a área vizinha |
 | `Super+d`: lançador do cwm | `Super+d`: menu de programas (o ctwm não tem lançador) |
 | `sndioctl` | `mixerctl -w outputs.master+=8` (o nome do controle depende da placa: confira com `mixerctl -a`) |
@@ -74,6 +74,8 @@ Arquivo seu que estiver no lugar de um link vai para `~/.ctwm-backup-DATA`; nada
 | `Super+Shift+h/j/k/l` | Redimensiona |
 | `Super+Ctrl+h/l/k/j` | Metade esquerda, direita, de cima, de baixo |
 | `Super+m` / `Super+f` | Maximiza / tela cheia |
+| `Super+espaço` / direito na borda | Menu da janela (no lugar da barra de título) |
+| `Super+w` / `Super+g` | Mostra ou esconde o painel das áreas / diz a área atual |
 | `Super+-` | Esconde (volta pelo `Super+/`) |
 | `Super+Shift+q` | Fecha |
 | `Super+v` | CopyQ |
