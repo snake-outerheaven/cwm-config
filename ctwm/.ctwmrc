@@ -192,29 +192,29 @@ Button3 =       : root          : f.menu "TwmWorkspaces"   # areas de trabalho
 "v"      = mod4     : all    : !"copyq toggle &"
 "i"      = mod4     : all    : !"notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | bat $(envstat -d acpibat0 2>/dev/null | awk '/ charge:/{print $NF}')\" &"   # bateria: envstat(8), acpibat(4)
 
-# janela
-"q"      = mod4 | s : window : f.delete
-"f"      = mod4     : window : f.fullscreenzoom
-"m"      = mod4     : window : f.fullzoom
-"minus"  = mod4     : window : f.iconify
-"p"      = mod4     : window : f.occupyall           # fixa em todas as areas
-"o"      = mod4     : window : f.occupy              # escolhe as areas da janela
+# janela (window|title|frame: vale com o ponteiro no programa, no titulo ou na borda)
+"q"      = mod4 | s : window|title|frame : f.delete
+"f"      = mod4     : window|title|frame : f.fullscreenzoom
+"m"      = mod4     : window|title|frame : f.fullzoom
+"minus"  = mod4     : window|title|frame : f.iconify
+"p"      = mod4     : window|title|frame : f.occupyall           # fixa em todas as areas
+"o"      = mod4     : window|title|frame : f.occupy              # escolhe as areas da janela
 
 # metades da tela (como o snap do cwm)
-"h"      = mod4 | c : window : f.leftzoom
-"l"      = mod4 | c : window : f.rightzoom
-"k"      = mod4 | c : window : f.topzoom
-"j"      = mod4 | c : window : f.bottomzoom
+"h"      = mod4 | c : window|title|frame : f.leftzoom
+"l"      = mod4 | c : window|title|frame : f.rightzoom
+"k"      = mod4 | c : window|title|frame : f.topzoom
+"j"      = mod4 | c : window|title|frame : f.bottomzoom
 
 # mover (Super+h/j/k/l) e redimensionar (Super+Shift+h/j/k/l)
-"h"      = mod4     : window : f.jumpleft "10"
-"j"      = mod4     : window : f.jumpdown "10"
-"k"      = mod4     : window : f.jumpup "10"
-"l"      = mod4     : window : f.jumpright "10"
-"h"      = mod4 | s : window : f.changesize "right -60"
-"j"      = mod4 | s : window : f.changesize "bottom +60"
-"k"      = mod4 | s : window : f.changesize "bottom -60"
-"l"      = mod4 | s : window : f.changesize "right +60"
+"h"      = mod4     : window|title|frame : f.jumpleft "10"
+"j"      = mod4     : window|title|frame : f.jumpdown "10"
+"k"      = mod4     : window|title|frame : f.jumpup "10"
+"l"      = mod4     : window|title|frame : f.jumpright "10"
+"h"      = mod4 | s : window|title|frame : f.changesize "right -60"
+"j"      = mod4 | s : window|title|frame : f.changesize "bottom +60"
+"k"      = mod4 | s : window|title|frame : f.changesize "bottom -60"
+"l"      = mod4 | s : window|title|frame : f.changesize "right +60"
 
 # areas I a IX
 "1"      = mod4     : all    : f.gotoworkspace "I"
@@ -228,8 +228,8 @@ Button3 =       : root          : f.menu "TwmWorkspaces"   # areas de trabalho
 "9"      = mod4     : all    : f.gotoworkspace "IX"
 "Right"  = mod4     : all    : f.nextworkspace
 "Left"   = mod4     : all    : f.prevworkspace
-"Right"  = mod4 | s : window : f.movetonextworkspaceandfollow   # leva a janela junto
-"Left"   = mod4 | s : window : f.movetoprevworkspaceandfollow
+"Right"  = mod4 | s : window|title|frame : f.movetonextworkspaceandfollow   # leva a janela junto
+"Left"   = mod4 | s : window|title|frame : f.movetoprevworkspaceandfollow
 
 # sessao
 "x"      = mod4 | s : all    : !"i3lock -c 262626 &"
@@ -237,8 +237,8 @@ Button3 =       : root          : f.menu "TwmWorkspaces"   # areas de trabalho
 "e"      = mod4 | s : all    : f.quit
 
 # teclas do ThinkPad (som pelo mixerctl, brilho pelo xbacklight)
-"XF86AudioRaiseVolume"  = : all : !"mixerctl -w outputs.master+=8 >/dev/null"
-"XF86AudioLowerVolume"  = : all : !"mixerctl -w outputs.master-=8 >/dev/null"
+"XF86AudioRaiseVolume"  = : all : !"mixerctl -w outputs.master+=8 >/dev/null &"
+"XF86AudioLowerVolume"  = : all : !"mixerctl -w outputs.master-=8 >/dev/null &"
 "XF86MonBrightnessUp"   = : all : !"xbacklight -inc 10 &"
 "XF86MonBrightnessDown" = : all : !"xbacklight -dec 10 &"
 "Print"                 = : all : !"scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &"

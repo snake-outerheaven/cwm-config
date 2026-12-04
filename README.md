@@ -37,8 +37,8 @@ sh install.sh       # instala e aplica
 | Grupo | Pacotes (pkgsrc) |
 |---|---|
 | Sessão | `stow git dbus dunst libnotify copyq xclip i3lock xidle scrot feh xbacklight xdg-utils xdg-user-dirs` |
-| Fontes | `go-ttf` (Go Mono), `noto-fonts noto-emoji-ttf noto-cjk-fonts` (acentos, emoji e asiático no Firefox) |
-| Tema | `gnome-themes-standard papirus-icon-theme` |
+| Fontes | `go-ttf` (Go Mono), `dejavu-ttf` (DejaVu Serif, a fonte com serifa dos apps GTK), `noto-fonts noto-emoji-ttf noto-cjk-fonts` (acentos, emoji e asiático no Firefox) |
+| Tema | `gnome-themes-standard papirus-icon-theme` (o GTK3 fica escuro; o GTK2 fica no Adwaita claro, porque o pkgsrc não tem o Adwaita-dark dele) |
 | Apps | `firefox lf cmus htop mpv zathura zathura-pdf-mupdf` |
 | Extras | `vim fastfetch curl` |
 

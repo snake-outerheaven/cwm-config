@@ -55,7 +55,7 @@ checagens() {
 #    o ranger nao existe no pkgsrc: o lf faz o mesmo papel
 # ---------------------------------------------------------------------------
 P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock xidle scrot feh xbacklight xdg-utils xdg-user-dirs"
-P_FONTES="go-ttf noto-fonts noto-emoji-ttf noto-cjk-fonts"
+P_FONTES="go-ttf dejavu-ttf noto-fonts noto-emoji-ttf noto-cjk-fonts"
 P_TEMA="gnome-themes-standard papirus-icon-theme"
 P_APPS="firefox lf cmus htop mpv zathura zathura-pdf-mupdf"
 P_EXTRAS="vim fastfetch curl"
@@ -78,7 +78,8 @@ pacotes() {
 		return
 	fi
 	msg "pacotes a instalar:$falta"
-	# pkgin para se um nome nao existir: conferimos depois quem ficou de fora
+	# nao confiamos no codigo de saida do pkgin: conferimos depois, um a um,
+	# quem ficou de fora
 	# shellcheck disable=SC2086 # $falta precisa virar varios argumentos
 	faz "$ROOT" pkgin -y install $falta || true
 	[ "$SIMULA" -eq 1 ] && return
@@ -103,18 +104,25 @@ dotfiles() {
 	}
 	# arquivo seu no lugar de um link vai para o backup; nada e apagado
 	for d in $DOTS; do
+		# set -f: um nome com * ? [ nao vira glob (os nomes do repo nao tem espaco)
+		set -f
 		for f in $(cd "$REPO/$d" && find . -type f | sed 's|^\./||'); do
 			alvo="$HOME/$f"
 			# ja e link para o repo (inclusive por pasta, de uma versao antiga): nao mexe
 			[ "$(readlink -f "$alvo" 2>/dev/null)" = "$REPO/$d/$f" ] && continue
 			if [ -e "$alvo" ] || [ -L "$alvo" ]; then
 				msg "backup: ~/$f"
-				faz mkdir -p "$BACKUP/$(dirname "$f")"
-				faz mv "$alvo" "$BACKUP/$f"
+				faz mkdir -p "$BACKUP/$(dirname "$f")" &&
+				faz mv "$alvo" "$BACKUP/$f" || {
+					aviso "nao consegui mover ~/$f para o backup"
+					FALHOU="$FALHOU (backup)"
+					continue
+				}
 				MOVIDOS=$((MOVIDOS + 1))
 				LISTA="$LISTA $f"
 			fi
 		done
+		set +f
 	done
 	msg "dotfiles: $DOTS"
 	# shellcheck disable=SC2086 # $DOTS e a lista de pacotes do stow
@@ -130,11 +138,18 @@ dotfiles() {
 	else
 		# conflito: o stow nao aplicaria nada, entao devolve os arquivos ao lugar
 		aviso "o stow acusou conflito: nada foi aplicado, devolvendo seus arquivos"
+		volta=0
+		set -f
 		for f in $LISTA; do
-			mv "$BACKUP/$f" "$HOME/$f"
+			if mv "$BACKUP/$f" "$HOME/$f"; then
+				volta=$((volta + 1))
+			else
+				aviso "nao consegui devolver ~/$f: ele continua em $BACKUP"
+			fi
 		done
+		set +f
 		find "$BACKUP" -type d -empty -delete 2>/dev/null
-		MOVIDOS=0
+		MOVIDOS=$((MOVIDOS - volta))
 		FALHOU="$FALHOU (dotfiles)"
 	fi
 }
