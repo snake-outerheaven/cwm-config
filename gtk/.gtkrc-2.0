@@ -1,6 +1,0 @@
-# ~/.gtkrc-2.0 - apps GTK2 (poucos hoje), combinando com a paleta calm
-# Pacotes: gnome-themes-standard (Adwaita do GTK2; o pkgsrc nao tem a versao escura)
-# e papirus-icon-theme. Fonte: dejavu-ttf
-gtk-theme-name="Adwaita"
-gtk-icon-theme-name="Papirus-Dark"
-gtk-font-name="DejaVu Serif 10"
