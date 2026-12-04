@@ -1,94 +1,100 @@
-# cwm-config
+# cwm-config, branch netbsd (ctwm)
 
-Desktop do OpenBSD com o **cwm flutuante**, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
-azul Tango (Sky Blue 1, `#729fcf`): borda ativa azul de 1 px, borda de grupo vermelha. Terminal com as 16 cores ANSI do Tango. Sem barra, sem compositor.
+> Branch provisória: o setup do OpenBSD continua na `main`.
 
-**Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME`
-além dos pacotes (`doas pkg_add`); `/etc`, `doas.conf`, serviços e rede ficam com você.
+
+Desktop do NetBSD com o **ctwm** da base, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
+azul Tango (Sky Blue 1, `#729fcf`): borda ativa azul de 1 px, títulos escuros, menus com cabeçalho azul e um
+painel pequeno com as áreas de trabalho I a IX no canto. Terminal com as 16 cores ANSI do Tango. Sem barra,
+sem compositor.
+
+É o porte do [cwm-config](https://github.com/snake-outerheaven/cwm-config) (OpenBSD) para o NetBSD: mesma
+paleta, mesmos atalhos sempre que o ctwm permite, mesmos apps.
+
+**Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME` além dos pacotes
+(`pkgin`); `/etc`, `rc.conf`, `doas.conf`, serviços e rede ficam com você.
+
+## Antes de instalar
+
+O NetBSD não traz `doas` nem `sudo` na base. Como root, uma vez:
+
+```sh
+pkgin install doas
+echo "permit :wheel" > /usr/pkg/etc/doas.conf   # caminho e sintaxe de memória: confira em doas.conf(5)
+```
+
+Seu usuário precisa estar no grupo `wheel`.
 
 ## Instalar
 
-O `install.sh` é o único instalador: instala os pacotes que faltam e aplica os dotfiles.
-
 ```sh
-git clone https://github.com/snake-outerheaven/cwm-config ~/cwm-config
+git clone -b netbsd https://github.com/snake-outerheaven/cwm-config ~/cwm-config
 cd ~/cwm-config
 sh install.sh -n    # simulação: mostra o que faria, nada muda
-sh install.sh       # instala e aplica (qualquer outro argumento só mostra o uso)
+sh install.sh       # instala e aplica
 ```
 
-| Grupo | Pacotes |
+| Grupo | Pacotes (pkgsrc) |
 |---|---|
-| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
-| Fontes | `go-fonts` (Go Mono, com serifa), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
-| Tema | `gnome-themes-extra papirus-icon-theme` |
-| Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
-| Extras | `vim--no_x11 fastfetch curl lsblk` (vim sem X: copiar para fora pelo xclip ou copyq) |
+| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock xidle scrot feh xbacklight xdg-utils xdg-user-dirs` |
+| Fontes | `go-ttf` (Go Mono), `noto-fonts noto-emoji-ttf noto-cjk-fonts` (acentos, emoji e asiático no Firefox) |
+| Tema | `gnome-themes-standard papirus-icon-theme` |
+| Apps | `firefox lf cmus htop mpv zathura zathura-pdf-mupdf` |
+| Extras | `vim fastfetch curl` |
 
-`cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
-Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.
-No fim, o `xdg-user-dirs-update` cria as pastas de usuário (Documentos, Downloads, Imagens...) no idioma do `$LANG`.
+`ctwm`, `xterm`, `xsetroot`, `xprop`, `mixerctl` e a fonte `spleen` dos títulos já vêm na base.
+O `ranger` não existe no pkgsrc; o `lf` faz o mesmo papel.
+Arquivo seu que estiver no lugar de um link vai para `~/.ctwm-backup-DATA`; nada é apagado.
+
+## Diferenças para o cwm-config
+
+| No OpenBSD (cwm-config) | No NetBSD (ctwm-config) |
+|---|---|
+| `doas pkg_add` | `doas pkgin install` |
+| cwm, grupos 1 a 9 | ctwm, áreas I a IX, com o painel do ctwm no canto |
+| `Super+Shift+1..9` manda a janela para o grupo | `Super+o` escolhe as áreas da janela; `Super+Shift+←/→` leva para a área vizinha |
+| `Super+d`: lançador do cwm | `Super+d`: menu de programas (o ctwm não tem lançador) |
+| `sndioctl` | `mixerctl -w outputs.master+=8` |
+| `/usr/local/bin/i3lock` | `/usr/pkg/bin/i3lock` |
+| xenodm | xdm (`xdm=YES` no `/etc/rc.conf`) ou `startx` |
+| ranger | lf |
+
+## Atalhos
+
+| Tecla | Faz |
+|---|---|
+| `Super+Return` | xterm |
+| `Super+d` / botão do meio no fundo | Menu de programas |
+| `Super+/` / clique esquerdo no fundo | Lista de janelas (inclusive as escondidas) |
+| `Super+Tab`, `Alt+Tab` | Próxima janela da área |
+| `Super+1..9`, `Super+←/→` | Troca de área |
+| `Super+Shift+←/→` | Leva a janela para a área vizinha |
+| `Super+o` / `Super+p` | Escolhe as áreas da janela / fixa em todas |
+| `Super+h/j/k/l` | Move a janela |
+| `Super+Shift+h/j/k/l` | Redimensiona |
+| `Super+Ctrl+h/l/k/j` | Metade esquerda, direita, de cima, de baixo |
+| `Super+m` / `Super+f` | Maximiza / tela cheia |
+| `Super+-` | Esconde (volta pelo `Super+/`) |
+| `Super+Shift+q` | Fecha |
+| `Super+v` | CopyQ |
+| `Super+i` | Hora, data e bateria numa notificação |
+| `Super+Shift+x` | Bloqueia a tela (i3lock) |
+| `Super+Shift+r` / `Super+Shift+e` | Recarrega o ctwm / sai |
+| `Print` / `Super+Print` | Print da tela / de uma área, salvo em Downloads |
+| Mouse: `Super`+esquerdo / direito / meio | Move / redimensiona / manda para trás |
+
+Depois de editar o `~/.ctwmrc`: `ctwm --cfgchk` confere, `Super+Shift+r` recarrega.
 
 ## Aplicar à mão (sem o instalador)
 
 ```sh
-cd ~/cwm-config               # o stow usa o pai desta pasta (~) como destino
-stow -n -v --no-folding cwm   # mostra o que faria
-stow --no-folding cwm         # aplica; repita para cada pacote que quiser
+cd ~/cwm-config
+stow -n -v --no-folding ctwm   # mostra o que faria
+stow --no-folding ctwm         # aplica; repita para x11, dunst, copyq, gtk, tmux, cmus, mpv, zathura
 ```
 
-| Pacote | Vai para | Para quê |
-|---|---|---|
-| `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq, xidle) e as cores do xterm |
-| `dunst` | `~/.config/dunst/dunstrc` | Notificações |
-| `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
-| `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
-| `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Apps do terminal; o `install.sh` aplica todos, à mão são opcionais |
+**Wallpaper:** `feh --bg-fill caminho/da/imagem` grava o `~/.fehbg`, e o `.xinitrc` roda esse arquivo a cada
+`startx`. Sem ele, o fundo é cinza liso.
 
-À mão, se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
-Desfazer um pacote: `stow -D cwm`.
-
-Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.
-
-**Wallpaper:** escolha uma vez com `feh --bg-fill caminho/da/imagem`. O feh grava o `~/.fehbg`
-(fora do repo) e o `.xinitrc` roda esse arquivo a cada `startx`. Sem `~/.fehbg`, ele usa
-`~/.wallpaper.png` se existir; sem nada, o fundo é cinza liso pelo `xsetroot`, que é da base.
-Não use ferramentas gráficas de tema (lxappearance): elas gravam por cima dos links do stow, dentro do repo.
-
-**Grupos automáticos:** o CopyQ fica em todos os grupos, o Firefox abre sempre no grupo 3
-e o cmus (`xterm -name cmus`, pelo menu) no grupo 4. Janela que "sumiu" provavelmente está lá.
-
-**Bateria:** `Super+i` mostra a carga. Para suspender sozinho com bateria baixa, é preciso mexer no `/etc`, então
-fica fora do repo e é opcional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.
-
-## Atalhos (Super = tecla Windows)
-
-| Atalho | Ação |
-|---|---|
-| `Super+Enter` | Terminal |
-| `Super+d` | Lançador do cwm (`menu-exec`): busca em todo o `$PATH` |
-| `Super+Tab` | Trocar de janela (menu do cwm) |
-| `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas do grupo |
-| `Super+/` | Menu de programas |
-| `Super+w` / `Super+Shift+w` | Buscar janela / janelas escondidas |
-| `Super+s` | SSH para um host do `known_hosts` |
-| `Super+v` | Histórico do CopyQ |
-| `Super+i` | Hora, data, volume e bateria numa notificação |
-| `Super+g` | Mostra o grupo atual numa notificação |
-| `Super+h/j/k/l` | Encaixar na borda |
-| `Super+Shift+h/j/k/l` | Mover (60 px por toque) |
-| `Super+Ctrl+h/j/k/l` | Redimensionar (60 px por toque) |
-| `Super+c` / `Super+m` / `Super+Shift+m` / `Super+f` | Centralizar / maximizar / maximizar na vertical / tela cheia |
-| `Super+-` / `Super+p` / `Super+n` | Esconder / fixar em todos os grupos / dar nome |
-| `Super+Shift+q` | Fechar janela |
-| `Super+1..9` / `Super+Shift+1..9` | Ir para o grupo / mandar janela |
-| ``Super+` `` / `Super+←/→` | Grupo anterior / percorrer grupos |
-| `Print` / `Super+Print` | Print da tela / de uma área (`scrot`, em `~/Downloads`) |
-| Teclas de volume e brilho | `sndioctl` / `xbacklight` |
-| `Super+Shift+x` / `Super+Shift+r` / `Super+Shift+e` | Bloquear / recarregar o cwm / sair |
-
-| Mouse | Ação |
-|---|---|
-| `Super` + esquerdo / direito / meio | Mover / redimensionar / mandar para trás |
-| No fundo: esquerdo / meio / direito | Menu de janelas / programas / grupos |
+**Serviços que ficam com você:** para o D-Bus do sistema, `dbus=YES` no `/etc/rc.conf`; para login gráfico,
+`xdm=YES`. O `.xinitrc` já sobe o D-Bus da sessão sozinho.

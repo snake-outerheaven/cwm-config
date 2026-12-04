@@ -1,11 +1,11 @@
 #!/bin/sh
-# install.sh - instala o desktop cwm completo no OpenBSD
+# install.sh - instala o desktop ctwm completo no NetBSD (porte do cwm-config)
 #
 #   sh install.sh       instala o que faltar e aplica tudo
 #   sh install.sh -n    so mostra o que faria (nada muda)
 #
-# Escopo: pacotes (doas pkg_add) e arquivos do seu $HOME.
-# Nao mexe em /etc, doas.conf, servicos, rede nem firmware: isso e seu.
+# Escopo: pacotes (pkgin, via doas ou sudo) e arquivos do seu $HOME.
+# Nao mexe em /etc, rc.conf, doas.conf, servicos, rede nem firmware: isso e seu.
 
 set -u
 
@@ -18,7 +18,7 @@ esac
 
 # -P: caminho fisico, o mesmo que o readlink -f devolve mais abaixo
 REPO=$(cd "$(dirname "$0")" && pwd -P)
-BACKUP="$HOME/.cwm-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP="$HOME/.ctwm-backup-$(date +%Y%m%d-%H%M%S)"
 
 msg()  { printf '==> %s\n' "$*"; }
 aviso() { printf '!!  %s\n' "$*" >&2; }
@@ -34,30 +34,38 @@ faz() {
 # 1. checagens
 # ---------------------------------------------------------------------------
 checagens() {
-	[ "$(uname -s)" = OpenBSD ] || { aviso "este instalador e so para OpenBSD"; exit 1; }
+	[ "$(uname -s)" = NetBSD ] || { aviso "este instalador e so para NetBSD"; exit 1; }
 	[ "$(id -u)" -ne 0 ] || { aviso "rode como o seu usuario, nao como root"; exit 1; }
-	command -v doas >/dev/null || { aviso "falta o doas: configure o /etc/doas.conf"; exit 1; }
+	# o NetBSD nao traz doas nem sudo na base: um dos dois vem do pkgsrc
+	if command -v doas >/dev/null; then
+		ROOT=doas
+	elif command -v sudo >/dev/null; then
+		ROOT=sudo
+	else
+		aviso "falta doas ou sudo: como root, rode 'pkgin install doas' e configure o /usr/pkg/etc/doas.conf"
+		exit 1
+	fi
+	command -v pkgin >/dev/null || { aviso "falta o pkgin: habilite no sysinst ou siga a pagina do pkgsrc"; exit 1; }
 }
 
 # ---------------------------------------------------------------------------
-# 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
-#    cwm, xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
+# 2. pacotes: um programa por funcao (nomes conferidos no pkgsrc)
+#    ctwm, xterm, xsetroot, xprop e mixerctl ja vem na base do NetBSD;
+#    a fonte dos titulos (spleen) tambem
+#    o ranger nao existe no pkgsrc: o lf faz o mesmo papel
 # ---------------------------------------------------------------------------
-P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
-P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
-P_TEMA="gnome-themes-extra papirus-icon-theme"
-P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
-P_EXTRAS="vim--no_x11 fastfetch curl lsblk"
+P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock xidle scrot feh xbacklight xdg-utils xdg-user-dirs"
+P_FONTES="go-ttf noto-fonts noto-emoji-ttf noto-cjk-fonts"
+P_TEMA="gnome-themes-standard papirus-icon-theme"
+P_APPS="firefox lf cmus htop mpv zathura zathura-pdf-mupdf"
+P_EXTRAS="vim fastfetch curl"
 
 FALHOU=""
+ROOT=""
 
-# padrao do pkg_info -e para um nome do pkg_add: "nome" vira "nome-*" e
-# "nome--flavor" vira "nome-*-flavor" (ex.: vim--no_x11 -> vim-*-no_x11)
+# padrao do pkg_info -e: "nome" vira "nome-[0-9]*" (qualquer versao)
 padrao() {
-	case "$1" in
-	*--?*)	echo "${1%%--*}-*-${1#*--}" ;;
-	*)	echo "$1-*" ;;
-	esac
+	echo "$1-[0-9]*"
 }
 
 pacotes() {
@@ -70,9 +78,9 @@ pacotes() {
 		return
 	fi
 	msg "pacotes a instalar:$falta"
-	# pkg_add segue nos outros se um falhar; conferimos depois quem ficou de fora
+	# pkgin para se um nome nao existir: conferimos depois quem ficou de fora
 	# shellcheck disable=SC2086 # $falta precisa virar varios argumentos
-	faz doas pkg_add $falta || true
+	faz "$ROOT" pkgin -y install $falta || true
 	[ "$SIMULA" -eq 1 ] && return
 	for p in $falta; do
 		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || FALHOU="$FALHOU $p"
@@ -84,7 +92,7 @@ pacotes() {
 #    --no-folding: so arquivos viram link; as pastas ficam reais no $HOME,
 #    entao o que os programas gravam (historico, cache) nao cai dentro do repo
 # ---------------------------------------------------------------------------
-DOTS="cwm x11 dunst copyq gtk tmux cmus mpv zathura"
+DOTS="ctwm x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVIDOS=0
 LISTA=""	# arquivos movidos para o backup, para desfazer se o stow falhar
 
