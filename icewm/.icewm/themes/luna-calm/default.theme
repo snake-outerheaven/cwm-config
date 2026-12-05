@@ -1,0 +1,109 @@
+# luna-calm - IceWM no jeito do Windows XP (Luna), com a paleta do cwm-config:
+# azul Tango (Sky Blue #729fcf -> #3465a4 -> #204a87), cinzas calm e o botao
+# "iniciar" em verde Tango. As imagens saem do gerar-pixmaps.py.
+ThemeDescription="luna-calm: Windows XP com as cores Tango do cwm-config"
+ThemeAuthor="neo"
+Look="flat"
+Gradients="taskbarbg.xpm taskbuttonbg.xpm taskbuttonactive.xpm taskbuttonminimized.xpm workspacebuttonbg.xpm workspacebuttonactive.xpm toolbuttonbg.xpm"
+
+TitleBarHeight=26
+BorderSizeX=4
+BorderSizeY=4
+DlgBorderSizeX=4
+DlgBorderSizeY=4
+CornerSizeX=8
+CornerSizeY=30
+TitleBarJustify=0
+TitleBarHorzOffset=4
+TitleBarVertOffset=0
+TitleBarJoinLeft=0
+TitleBarJoinRight=0
+RolloverButtonsSupported=1
+TitleButtonsSupported="xmis"
+TitleButtonsLeft="s"
+TitleButtonsRight="xmi"
+ShowMenuButtonIcon=1
+TaskBarClockLeds=0
+TrayDrawBevel=0
+
+TitleFontNameXft="DejaVu Sans:size=10:bold"
+ActiveTitleFontNameXft="DejaVu Sans:size=10:bold"
+MenuFontNameXft="DejaVu Sans:size=10"
+NormalTaskBarFontNameXft="DejaVu Sans:size=9"
+ActiveTaskBarFontNameXft="DejaVu Sans:size=9:bold"
+NormalWorkspaceFontNameXft="DejaVu Sans:size=9"
+ActiveWorkspaceFontNameXft="DejaVu Sans:size=9:bold"
+ClockFontNameXft="DejaVu Sans:size=9"
+ToolTipFontNameXft="DejaVu Sans:size=9"
+StatusFontNameXft="DejaVu Sans:size=9"
+QuickSwitchFontNameXft="DejaVu Sans:size=10"
+NormalButtonFontNameXft="DejaVu Sans:size=9"
+ActiveButtonFontNameXft="DejaVu Sans:size=9:bold"
+
+ColorActiveTitleBar="#729fcf"
+ColorNormalTitleBar="#666b72"
+ColorActiveTitleBarText="#ffffff"
+ColorNormalTitleBarText="#d4d4d4"
+ColorActiveTitleBarShadow="#204a87"
+ColorNormalTitleBarShadow="#3a3a3a"
+ColorActiveBorder="#3465a4"
+ColorNormalBorder="#55595f"
+
+ColorDefaultTaskBar="#3465a4"
+ColorNormalTaskBarApp="#4a7ebf"
+ColorNormalTaskBarAppText="#ffffff"
+ColorActiveTaskBarApp="#204a87"
+ColorActiveTaskBarAppText="#ffffff"
+ColorMinimizedTaskBarApp="#3a6aa8"
+ColorMinimizedTaskBarAppText="#d4d4d4"
+ColorInvisibleTaskBarApp="#3465a4"
+ColorInvisibleTaskBarAppText="#b4d0ee"
+ColorNormalWorkspaceButton="#4a7ebf"
+ColorNormalWorkspaceButtonText="#ffffff"
+ColorActiveWorkspaceButton="#204a87"
+ColorActiveWorkspaceButtonText="#ffffff"
+ColorToolButton="#4a7ebf"
+ColorToolButtonText="#ffffff"
+ColorNormalButton="#4a7ebf"
+ColorNormalButtonText="#ffffff"
+ColorActiveButton="#204a87"
+ColorActiveButtonText="#ffffff"
+
+ColorClock="#5b8fd0"
+ColorClockText="#ffffff"
+ColorApm="#5b8fd0"
+ColorApmText="#ffffff"
+ColorCPUStatusUser="#8ae234"
+ColorCPUStatusSystem="#fce94f"
+ColorCPUStatusIdle="#204a87"
+ColorCPUStatusNice="#73d216"
+ColorMEMStatusUser="#8ae234"
+ColorMEMStatusBuffers="#fce94f"
+ColorMEMStatusCached="#729fcf"
+ColorMEMStatusFree="#204a87"
+
+ColorNormalMenu="#262626"
+ColorNormalMenuItemText="#d4d4d4"
+ColorActiveMenuItem="#729fcf"
+ColorActiveMenuItemText="#262626"
+ColorDisabledMenuItemText="#6c6c6c"
+ColorDisabledMenuItemShadow=""
+
+ColorQuickSwitch="#262626"
+ColorQuickSwitchText="#d4d4d4"
+ColorQuickSwitchActive="#729fcf"
+ColorToolTip="#ffffe1"
+ColorToolTipText="#262626"
+ColorDialog="#262626"
+ColorLabel="#262626"
+ColorLabelText="#d4d4d4"
+ColorInput="#1c1c1c"
+ColorInputText="#d4d4d4"
+ColorInputSelection="#729fcf"
+ColorInputSelectionText="#262626"
+ColorListBox="#262626"
+ColorListBoxText="#d4d4d4"
+ColorListBoxSelection="#729fcf"
+ColorListBoxSelectionText="#262626"
+ColorMoveSizeStatus="#262626"
+ColorMoveSizeStatusText="#d4d4d4"

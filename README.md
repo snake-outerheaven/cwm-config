@@ -1,5 +1,21 @@
 # cwm-config
 
+> **Branch `icewm`:** o mesmo setup da `main`, trocando o cwm pelo **IceWM** com o tema
+> **luna-calm** (visual do Windows XP redesenhado nas cores Tango do cwm-config: títulos em
+> degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango, barra de tarefas azul e botão
+> "iniciar" verde Tango) e o xterm pelo **Alacritty** (`~/.config/alacritty/alacritty.toml`, mesma
+> paleta). Pacotes conferidos no OpenBSD 8.0: `icewm-4.1.0` e `alacritty-0.17.0`. As imagens do
+> tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick); mude uma cor e gere de novo.
+> Testado no IceWM 3.4.5 e Alacritty 0.13.2 (Xvfb); confira no puff com `icewm-preferences(5)`
+> e `alacritty(5)`.
+>
+> Atalhos do IceWM (`~/.icewm/preferences` e `~/.icewm/keys`): `Super+Return` Alacritty,
+> `Super+d` menu, `Super+/` lista de janelas, `Super+1..4` áreas, `Super+Shift+1..4` leva a janela,
+> `Super+Shift+q` fecha, `Super+m` maximiza, `Super+f` tela cheia, `Super+-` minimiza,
+> `Super+Tab` troca de janela, `Super+v` CopyQ, `Super+Shift+x` bloqueia, `Print` screenshot.
+> Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
+
+
 Desktop do OpenBSD com o **cwm flutuante**, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
 azul Tango (Sky Blue 1, `#729fcf`): borda ativa azul de 1 px, borda de grupo vermelha. Terminal com as 16 cores ANSI do Tango. Sem barra, sem compositor.
 

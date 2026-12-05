@@ -1,0 +1,53 @@
+# ~/.config/alacritty/alacritty.toml - paleta calm do cwm-config (Tango)
+# Formato TOML (alacritty 0.13 ou mais novo; o OpenBSD 8.0 tem o 0.17.0).
+# Confira as chaves em alacritty(5).
+
+[window]
+padding = { x = 6, y = 6 }
+dynamic_padding = true
+decorations = "Full"
+title = "Alacritty"
+
+[scrolling]
+history = 10000
+
+[font]
+normal = { family = "Go Mono", style = "Regular" }
+bold = { family = "Go Mono", style = "Bold" }
+italic = { family = "Go Mono", style = "Italic" }
+size = 10.0
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+[colors.primary]
+background = "#262626"
+foreground = "#d4d4d4"
+
+[colors.cursor]
+text = "#262626"
+cursor = "#729fcf"
+
+[colors.selection]
+text = "#262626"
+background = "#729fcf"
+
+[colors.normal]
+black = "#262626"
+red = "#cc0000"
+green = "#4e9a06"
+yellow = "#c4a000"
+blue = "#3465a4"
+magenta = "#75507b"
+cyan = "#06989a"
+white = "#d4d4d4"
+
+[colors.bright]
+black = "#585858"
+red = "#ef2929"
+green = "#8ae234"
+yellow = "#edd400"
+blue = "#729fcf"
+magenta = "#ad7fa8"
+cyan = "#34e2e2"
+white = "#eeeeec"

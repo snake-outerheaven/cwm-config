@@ -1,0 +1,9 @@
+# ~/.icewm/menu - menu do botao IceWM e do Super+d
+prog "alacritty"      Alacritty           alacritty
+prog "firefox"        firefox             firefox
+prog "arquivos"       folder              alacritty -e ranger
+prog "musica (cmus)"  audio-x-generic     alacritty --class cmus -e cmus
+prog "htop"           utilities-system-monitor alacritty -e htop
+prog "pdf (zathura)"  x-office-document   zathura
+separator
+prog "bloquear tela"  system-lock-screen  i3lock -c 262626

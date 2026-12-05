@@ -1,0 +1,12 @@
+/* XPM */
+static const char *frameIB[] = {
+/* columns rows colors chars-per-pixel */
+"1 4 2 1 ",
+"  c #3A3A3A",
+". c #55595F",
+/* pixels */
+".",
+".",
+".",
+" "
+};

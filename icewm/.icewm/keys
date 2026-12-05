@@ -1,0 +1,7 @@
+# ~/.icewm/keys - Super como no cwm-config
+key "Super+Return"   alacritty
+key "Super+w"        firefox
+key "Super+e"        alacritty -e ranger
+key "Super+v"        copyq toggle
+key "Super+Shift+x"  i3lock -c 262626
+key "Print"          scrot -e 'mv $f ~/Downloads/'

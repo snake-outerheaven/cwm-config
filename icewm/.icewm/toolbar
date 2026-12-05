@@ -1,0 +1,2 @@
+prog "alacritty" Alacritty alacritty
+prog "firefox" firefox            firefox

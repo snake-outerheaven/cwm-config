@@ -1,6 +1,6 @@
 #!/bin/sh
-# ~/.xinitrc - sessao do cwm no OpenBSD (startx; o ~/.xsession do xenodm le este arquivo)
-# O cwm nao tem autostart: o que sobe com a sessao fica aqui.
+# ~/.xinitrc - sessao do IceWM no OpenBSD (startx; o ~/.xsession do xenodm le este arquivo)
+# O que sobe com a sessao fica aqui (o IceWM roda sem o icewmbg: o fundo e do feh).
 # Todo programa opcional tem guarda: se faltar, a sessao sobe do mesmo jeito.
 
 # barramento D-Bus da sessao (dunst e copyq precisam dele)
@@ -28,4 +28,4 @@ command -v copyq >/dev/null && copyq &
 # bloqueio apos 5 min parado; -no desliga o bloqueio pelo canto da tela
 [ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
 
-exec cwm
+exec icewm
