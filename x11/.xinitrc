@@ -25,7 +25,4 @@ fi
 command -v dunst >/dev/null && dunst &
 command -v copyq >/dev/null && copyq &
 
-# bloqueio apos 5 min parado; -no desliga o bloqueio pelo canto da tela
-[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
-
 exec icewm

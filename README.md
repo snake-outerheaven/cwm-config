@@ -13,7 +13,7 @@
 > menu da janela, `Super+PgUp`/`Super+PgDn` maximiza/minimiza, `Super+setas` encaixa a janela,
 > `Super+F1..F4` áreas, `Super+Ctrl+←/→` área anterior/próxima (com `Shift` leva a janela),
 > `Ctrl+F12` mostra a área de trabalho, `Super+w` lista de janelas, `Ctrl+Alt+t` xterm,
-> `Super+e` ranger, `Super+v` CopyQ, `Ctrl+Alt+l` ou `Super+l` bloqueia, `Print` screenshot.
+> `Super+e` ranger, `Super+v` CopyQ, `Print` screenshot.
 > O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
 > Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
 
@@ -37,13 +37,13 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 
 | Grupo | Pacotes |
 |---|---|
-| Sessão | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
+| Sessão | `stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs` |
 | Fontes | `go-fonts` (Go Mono, com serifa), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
 | Extras | `vim--no_x11 fastfetch curl lsblk` (vim sem X: copiar para fora pelo xclip ou copyq) |
 
-`cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
+`xterm`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
 Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.
 No fim, o `xdg-user-dirs-update` cria as pastas de usuário (Documentos, Downloads, Imagens...) no idioma do `$LANG`.
 
@@ -58,7 +58,7 @@ stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 | Pacote | Vai para | Para quê |
 |---|---|---|
 | `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq, xidle) e as cores do xterm |
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq) e as cores do xterm |
 | `dunst` | `~/.config/dunst/dunstrc` | Notificações |
 | `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |

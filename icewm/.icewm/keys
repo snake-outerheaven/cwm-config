@@ -2,6 +2,4 @@
 key "Ctrl+Alt+t"     xterm
 key "Super+e"        xterm -e ranger
 key "Super+v"        copyq toggle
-key "Ctrl+Alt+l"     i3lock -c 262626
-key "Super+l"        i3lock -c 262626
 key "Print"          scrot -e 'mv $f ~/Downloads/'
