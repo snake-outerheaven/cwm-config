@@ -8,10 +8,13 @@
 > tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick); mude uma cor e gere de novo.
 > Testado no IceWM 3.4.5 (Xvfb); confira no puff com `icewm-preferences(5)`.
 >
-> Atalhos do IceWM (`~/.icewm/preferences` e `~/.icewm/keys`): `Super+Return` xterm,
-> `Super+d` menu, `Super+/` lista de janelas, `Super+1..4` áreas, `Super+Shift+1..4` leva a janela,
-> `Super+Shift+q` fecha, `Super+m` maximiza, `Super+f` tela cheia, `Super+-` minimiza,
-> `Super+Tab` troca de janela, `Super+v` CopyQ, `Super+Shift+x` bloqueia, `Print` screenshot.
+> Atalhos no estilo do KDE Plasma (`~/.icewm/preferences` e `~/.icewm/keys`): `Super` sozinho ou
+> `Alt+F1` menu Iniciar, `Alt+F2` executar, `Alt+Tab` troca de janela, `Alt+F4` fecha, `Alt+F3`
+> menu da janela, `Super+PgUp`/`Super+PgDn` maximiza/minimiza, `Super+setas` encaixa a janela,
+> `Super+F1..F4` áreas, `Super+Ctrl+←/→` área anterior/próxima (com `Shift` leva a janela),
+> `Ctrl+F12` mostra a área de trabalho, `Super+w` lista de janelas, `Ctrl+Alt+t` xterm,
+> `Super+e` ranger, `Super+v` CopyQ, `Ctrl+Alt+l` ou `Super+l` bloqueia, `Print` screenshot.
+> O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
 > Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
 
 

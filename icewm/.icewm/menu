@@ -1,9 +1,7 @@
-# ~/.icewm/menu - menu do botao IceWM e do Super+d
+# ~/.icewm/menu - menu Iniciar (Alt+F1 ou a tecla Super sozinha)
+# "Programas" e gerado na hora pelo icewm-menu-fdo a partir dos .desktop
+# instalados (icewm-menu(5)); -t diz qual terminal abre os apps de terminal
 prog "xterm"          utilities-terminal  xterm
-prog "firefox"        firefox             firefox
-prog "arquivos"       folder              xterm -e ranger
-prog "musica (cmus)"  audio-x-generic     xterm -class cmus -e cmus
-prog "htop"           utilities-system-monitor xterm -e htop
-prog "pdf (zathura)"  x-office-document   zathura
+menuprogreload "Programas" folder 60 icewm-menu-fdo -t xterm
 separator
 prog "bloquear tela"  system-lock-screen  i3lock -c 262626
