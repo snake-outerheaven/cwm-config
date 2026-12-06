@@ -14,8 +14,6 @@ import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "luna-calm"
-TB = os.path.join(OUT, "taskbar")
-os.makedirs(TB, exist_ok=True)
 TMP = tempfile.mkdtemp()
 
 TITLE_H = 26      # TitleBarHeight
@@ -177,27 +175,7 @@ for name, glyph, face in (("close", "x", RED_FACE), ("maximize", "max", BLUE_FAC
     save(stacked(button(gface, glyph), button(gface, glyph, pressed=True)), f"{OUT}/{name}I.xpm")
 
 # --- barra de tarefas ----------------------------------------------------
-bar = vgrad(4, TASKBAR_H, [(0, "#729fcf"), (0.08, "#4f82c0"), (0.5, "#3465a4"), (1, "#204a87")])
-save(bar, f"{TB}/taskbarbg.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/taskbuttonbg.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#1c3f73"), (1, "#2a5594")]), f"{TB}/taskbuttonactive.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#3a6aa8"), (1, "#2c5a96")]), f"{TB}/taskbuttonminimized.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/workspacebuttonbg.xpm")
-# Active workspace: solid Sky Blue box, as in the calm theme
-save(vgrad(4, TASKBAR_H - 4, [(0, "#729fcf"), (1, "#729fcf")]), f"{TB}/workspacebuttonactive.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/toolbuttonbg.xpm")
-
-# botao "iniciar" verde, no lugar do logo do IceWM (Tango Chameleon)
-SW = 96
-start = Image.new("RGBA", (SW, TASKBAR_H), (0, 0, 0, 0))
-g = vgrad(SW, TASKBAR_H, [(0, "#b6ef6e"), (0.15, "#8ae234"), (0.55, "#73d216"), (1, "#4e9a06")])
-mask = Image.new("L", (SW, TASKBAR_H), 0)
-ImageDraw.Draw(mask).rounded_rectangle([-12, 0, SW - 1, TASKBAR_H - 1], radius=12, fill=255)
-start.paste(g, (0, 0), mask)
-d = ImageDraw.Draw(start)
-f = ImageFont.truetype(FONT_BOLD_IT, 15)
-d.text((15, 6), "iniciar", font=f, fill=(0, 0, 0, 110))
-d.text((14, 5), "iniciar", font=f, fill=(255, 255, 255, 255))
-save(start, f"{TB}/icewm.xpm")
+# Sem pixmaps: a barra e plana e escura, no estilo do dwm, so com cores
+# do tema e o logo padrao do IceWM.
 
 print("imagens geradas em", OUT)
