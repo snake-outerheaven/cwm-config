@@ -1,41 +1,14 @@
-# ~/.icewm/preferences - comportamento (as cores ficam no tema calm)
-ClickToFocus=1
-FocusOnAppRaise=1
-QuickSwitch=1
-EdgeSwitch=0
-ShowThemesMenu=1
-ShowHelp=0
-ShowSettingsMenu=0
-ShowFocusModeMenu=0
+# ~/.icewm/preferences - so o que muda em relacao aos padroes do IceWM.
+# Todo o resto (atalhos Alt+F*, foco, barra, areas 1..4) e o padrao.
+# Opcoes em icewm-preferences(5).
 
-TaskBarAtTop=0
-TaskBarAutoHide=0
-TaskBarShowStartMenu=1
-TaskBarShowWindowListMenu=0
-TaskBarShowShowDesktopButton=0
-TaskBarShowWorkspaces=1
-TaskBarShowTray=1
-TaskBarShowClock=1
-TaskBarClockLeds=0
-TaskBarShowCPUStatus=1
-TaskBarShowMEMStatus=1
-TaskBarShowNetStatus=0
-TaskBarShowMailboxStatus=0
-TaskBarShowAPMStatus=0
-TaskBarShowCollapseButton=0
-TaskBarGraphHeight=20
-TimeFormat="%d/%m %H:%M"
-WorkspaceNames=" I ", " II ", " III ", " IV "
-
+# terminal do OpenBSD (o padrao procura o x-terminal-emulator do Debian)
 TerminalCommand="xterm"
-# Atalhos: os padroes do proprio IceWM (Alt+F4, Alt+F10, Alt+Tab, Ctrl+Esc,
-# Ctrl+Alt+1..9...); nenhum Key* e sobrescrito aqui. Lista em icewm-preferences(5).
-PagerShowPreview=0
+# clicar no relogio abre o calendario
+ClockCommand="gsimplecal"
+# o menu "Aplicativos" (icewm-menu-fdo) ja lista os programas; sem duplicar
 ShowProgramsMenu=0
-ShowLogoutMenu=1
 
-# Fundo pelo icewmbg (o icewm-session o inicia): ~/.wallpaper.png
-# redimensionado para a tela; sem a imagem, cinza #262626 da paleta calm
-DesktopBackgroundColor="#262626"
+# fundo pelo icewmbg: ~/.wallpaper.png na tela toda; sem ela, a cor do motif
 DesktopBackgroundImage="~/.wallpaper.png"
 DesktopBackgroundScaled=1

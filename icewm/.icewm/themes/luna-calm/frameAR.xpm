@@ -1,9 +1,0 @@
-/* XPM */
-static const char *frameAR[] = {
-/* columns rows colors chars-per-pixel */
-"4 1 2 1 ",
-"  c #204A87",
-". c #3465A4",
-/* pixels */
-"... "
-};

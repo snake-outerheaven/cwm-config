@@ -1,0 +1,3 @@
+# ~/.icewm/env - variaveis de ambiente da sessao (icewm-env(5)), lidas pelo icewm-session
+# apps Qt (PCManFM-Qt) seguem o tema escolhido no qt6ct
+QT_QPA_PLATFORMTHEME=qt6ct

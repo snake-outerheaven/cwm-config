@@ -43,7 +43,9 @@ checagens() {
 # 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
 #    icewm e pcmanfm-qt (2.5.0, Qt6) vem do pkg_add; xterm, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
-P_SESSAO="icewm pcmanfm-qt stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs"
+P_SESSAO="icewm stow git dbus dunst libnotify copyq xclip feh xdg-utils xdg-user-dirs"
+# os do startup de exemplo do IceWM (icewm-startup(5)) e utilitarios da sessao
+P_ICEWM="pcmanfm-qt flameshot picom redshift gsimplecal xarchiver viewnior galculator qt6ct lxappearance"
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
@@ -62,7 +64,7 @@ padrao() {
 
 pacotes() {
 	falta=""
-	for p in $P_SESSAO $P_FONTES $P_TEMA $P_APPS $P_EXTRAS; do
+	for p in $P_SESSAO $P_ICEWM $P_FONTES $P_TEMA $P_APPS $P_EXTRAS; do
 		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || falta="$falta $p"
 	done
 	if [ -z "$falta" ]; then

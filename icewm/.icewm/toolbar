@@ -1,3 +1,4 @@
-prog "xterm" utilities-terminal xterm
-prog "firefox" firefox            firefox
-prog "arquivos" system-file-manager pcmanfm-qt
+# ~/.icewm/toolbar - lancadores na barra (icewm-toolbar(5))
+prog "Terminal"   utilities-terminal   xterm
+prog "Navegador"  firefox              firefox
+prog "Arquivos"   system-file-manager  pcmanfm-qt

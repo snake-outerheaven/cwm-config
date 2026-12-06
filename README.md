@@ -1,10 +1,9 @@
 # cwm-config — branch `icewm`
 
-Desktop do OpenBSD com o **IceWM**, configurado do jeito nativo dele, e o tema **luna-calm**:
-as janelas no estilo do Windows XP, redesenhadas nas cores Tango da paleta calm (títulos em
-degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango), barra de tarefas plana e
-escura no estilo do dwm (`#1c1c1c`, Go Mono, áreas `I II III IV`) e o Puffy do Papirus no
-botão do menu Iniciar. O terminal é o xterm da base, com as 16 cores ANSI do Tango.
+Desktop do OpenBSD com o **IceWM** montado só com o que a documentação dele prevê: o tema
+oficial **motif** (vem no pacote), os atalhos padrão, a sessão pelo `icewm-session` e os
+programas do `startup` de exemplo do manual. O terminal é o xterm da base, com as cores Tango
+do `~/.Xresources`.
 
 Pacote conferido no OpenBSD 8.0: `icewm-4.1.0`. Testado no IceWM 3.4.5 (Xvfb); confira as
 opções no puff com `icewm-preferences(5)`.
@@ -23,7 +22,8 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 
 | Grupo | Pacotes |
 |---|---|
-| Sessão | `icewm pcmanfm-qt stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs` |
+| Sessão | `icewm stow git dbus dunst libnotify copyq xclip feh xdg-utils xdg-user-dirs` |
+| IceWM | `pcmanfm-qt flameshot picom redshift gsimplecal xarchiver viewnior galculator qt6ct lxappearance` |
 | Fontes | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
@@ -42,31 +42,29 @@ O `~/.xinitrc` (lido também pelo `~/.xsession` do xenodm) só sobe o D-Bus, car
 | Peça | O que faz |
 |---|---|
 | `icewm` | O gerenciador de janelas |
-| `icewmbg` | O fundo: `~/.wallpaper.png` redimensionado para a tela; sem a imagem, cinza `#262626` |
-| `~/.icewm/startup` | dunst, CopyQ na bandeja e o cache do menu "Programas" (`icewm-startup(5)`) |
-| `~/.icewm/shutdown` | Encerra o CopyQ e o dunst ao sair (`icewm-shutdown(5)`) |
+| `icewmbg` | O fundo: `~/.wallpaper.png` na tela toda; sem a imagem, a cor do tema motif |
+| `~/.icewm/env` | Variáveis da sessão: `QT_QPA_PLATFORMTHEME=qt6ct` para o PCManFM-Qt (`icewm-env(5)`) |
+| `~/.icewm/startup` | dunst, picom, CopyQ, flameshot, redshift e o cache do menu (`icewm-startup(5)`) |
+| `~/.icewm/shutdown` | Encerra esses programas ao sair (`icewm-shutdown(5)`) |
 
 **Wallpaper:** copie a imagem para `~/.wallpaper.png` (fica fora do repo).
+**Redshift:** só sobe se existir `~/.config/redshift.conf` com a sua localização (fora do repo).
+**Visual dos apps:** `qt6ct` para os apps Qt e `lxappearance` para os GTK.
 
 ## Arquivos do IceWM (`~/.icewm/`)
 
 | Arquivo | Para quê |
 |---|---|
-| `preferences` | Comportamento: foco por clique, 4 áreas, relógio `%d/%m %H:%M`, CPU e RAM na barra, fundo |
-| `theme` | Aponta para `themes/luna-calm/default.theme` |
-| `themes/luna-calm/` | Cores, fontes e os pixmaps XPM das bordas, títulos e botões |
-| `keys` | Atalhos de programas (o exemplo do IceWM adaptado ao OpenBSD) |
-| `menu` | Menu Iniciar: o submenu "Programas" vem do `icewm-menu-fdo` |
-| `toolbar` | Botões da barra: xterm, Firefox, PCManFM-Qt |
-| `startup`, `shutdown` | Scripts da sessão (executáveis) |
+| `theme` | `Theme="motif/default.theme"`, tema oficial que vem com o IceWM |
+| `preferences` | Só o que muda do padrão: xterm como terminal, calendário no relógio, fundo, menu sem duplicar |
+| `keys` | O exemplo de atalhos do IceWM adaptado ao OpenBSD |
+| `menu` | Terminal, Navegador, Arquivos e o submenu "Aplicativos" gerado pelo `icewm-menu-fdo` |
+| `toolbar` | Lançadores na barra: xterm, Firefox, PCManFM-Qt |
+| `env`, `startup`, `shutdown` | Sessão (os dois scripts são executáveis) |
 
-O menu "Programas" é gerado na hora pelo `icewm-menu-fdo` a partir dos `.desktop` instalados,
-então todo programa que você instalar aparece sozinho (o menu se atualiza a cada 60 s).
-
-Os pixmaps do tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick): mude uma cor no
-script e gere de novo com `python3 tools/gerar-pixmaps.py icewm/.icewm/themes/luna-calm`. O
-botão do Puffy (`taskbar/icewm.xpm`) vem do tema de ícones Papirus (GPL-3.0); veja
-`taskbar/CREDITS`.
+O submenu "Aplicativos" é gerado na hora a partir dos `.desktop` instalados e se atualiza a cada
+60 s: todo programa que você instalar aparece sozinho. Para trocar de tema, use o menu
+Settings → Themes ou edite o `theme`.
 
 Depois de editar: `icesh restart` recarrega o IceWM e `icesh keys` recarrega só os atalhos.
 
@@ -100,6 +98,7 @@ Programas (`~/.icewm/keys`, o exemplo que vem com o IceWM com comandos do OpenBS
 | `Ctrl+Alt+t` | xterm |
 | `Ctrl+Alt+b` / `Ctrl+Alt+s` | Firefox em branco / DuckDuckGo |
 | Teclas de volume, `Super+KP_Add` / `Super+KP_Subtract` | Volume com `sndioctl` (5%) |
+| Clique no relógio | Calendário (`gsimplecal`) |
 | Tecla de calculadora | `xcalc` |
 | `Super+p` | Menu de monitores (`icewm-menu-xrandr`) |
 

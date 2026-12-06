@@ -1,9 +1,0 @@
-/* XPM */
-static const char *frameIR[] = {
-/* columns rows colors chars-per-pixel */
-"4 1 2 1 ",
-"  c #3A3A3A",
-". c #55595F",
-/* pixels */
-"... "
-};
