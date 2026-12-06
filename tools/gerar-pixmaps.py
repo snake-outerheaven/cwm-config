@@ -183,7 +183,8 @@ save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/taskbutto
 save(vgrad(4, TASKBAR_H - 4, [(0, "#1c3f73"), (1, "#2a5594")]), f"{TB}/taskbuttonactive.xpm")
 save(vgrad(4, TASKBAR_H - 4, [(0, "#3a6aa8"), (1, "#2c5a96")]), f"{TB}/taskbuttonminimized.xpm")
 save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/workspacebuttonbg.xpm")
-save(vgrad(4, TASKBAR_H - 4, [(0, "#1c3f73"), (1, "#2a5594")]), f"{TB}/workspacebuttonactive.xpm")
+# Active workspace: solid Sky Blue box, as in the calm theme
+save(vgrad(4, TASKBAR_H - 4, [(0, "#729fcf"), (1, "#729fcf")]), f"{TB}/workspacebuttonactive.xpm")
 save(vgrad(4, TASKBAR_H - 4, [(0, "#5d8fcb"), (1, "#3d6fb0")]), f"{TB}/toolbuttonbg.xpm")
 
 # botao "iniciar" verde, no lugar do logo do IceWM (Tango Chameleon)
