@@ -28,34 +28,8 @@ TimeFormat="%d/%m %H:%M"
 WorkspaceNames=" I ", " II ", " III ", " IV "
 
 TerminalCommand="xterm"
-# Atalhos no estilo do KDE Plasma (KWin); os nomes vem de icewm-preferences(5)
-Win95Keys=1
-KeySysMenu="Alt+F1"
-KeySysAddressBar="Alt+F2"
-KeySysSwitchNext="Alt+Tab"
-KeySysSwitchLast="Alt+Shift+Tab"
-KeySysWindowList="Super+w"
-KeySysShowDesktop="Ctrl+F12"
-KeySysDialog="Ctrl+Alt+Delete"
-KeyWinClose="Alt+F4"
-KeyWinMenu="Alt+F3"
-KeyWinLower=""
-KeyWinOccupyAll=""
-KeyWinMaximize="Super+Prior"
-KeyWinMinimize="Super+Next"
-KeyWinFullscreen="Alt+F11"
-KeyWinTileLeft="Super+Left"
-KeyWinTileRight="Super+Right"
-KeyWinTileTop="Super+Up"
-KeyWinTileBottom="Super+Down"
-KeySysWorkspace1="Super+F1"
-KeySysWorkspace2="Super+F2"
-KeySysWorkspace3="Super+F3"
-KeySysWorkspace4="Super+F4"
-KeySysWorkspaceNext="Super+Ctrl+Right"
-KeySysWorkspacePrev="Super+Ctrl+Left"
-KeySysWorkspaceNextTakeWin="Super+Ctrl+Shift+Right"
-KeySysWorkspacePrevTakeWin="Super+Ctrl+Shift+Left"
+# Atalhos: os padroes do proprio IceWM (Alt+F4, Alt+F10, Alt+Tab, Ctrl+Esc,
+# Ctrl+Alt+1..9...); nenhum Key* e sobrescrito aqui. Lista em icewm-preferences(5).
 PagerShowPreview=0
 ShowProgramsMenu=0
 ShowLogoutMenu=1

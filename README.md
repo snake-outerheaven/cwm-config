@@ -8,12 +8,10 @@
 > tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick); mude uma cor e gere de novo.
 > Testado no IceWM 3.4.5 (Xvfb); confira no puff com `icewm-preferences(5)`.
 >
-> Atalhos no estilo do KDE Plasma (`~/.icewm/preferences` e `~/.icewm/keys`): `Super` sozinho ou
-> `Alt+F1` menu Iniciar, `Alt+F2` executar, `Alt+Tab` troca de janela, `Alt+F4` fecha, `Alt+F3`
-> menu da janela, `Super+PgUp`/`Super+PgDn` maximiza/minimiza, `Super+setas` encaixa a janela,
-> `Super+F1..F4` áreas, `Super+Ctrl+←/→` área anterior/próxima (com `Shift` leva a janela),
-> `Ctrl+F12` mostra a área de trabalho, `Super+w` lista de janelas, `Ctrl+Alt+t` xterm,
-> `Super+e` PCManFM-Qt, `Super+v` CopyQ, `Print` screenshot.
+> Atalhos: os padrões do próprio IceWM (`Alt+F4` fecha, `Alt+F10` maximiza, `Alt+F9` minimiza,
+> `Alt+Tab`, `Ctrl+Esc` menu, `Ctrl+Alt+1..9` áreas, `Ctrl+Alt+Del` sair; lista em
+> `icewm-preferences(5)`) e o `keys` de exemplo do IceWM com comandos do OpenBSD: `Ctrl+Alt+t` xterm,
+> `Ctrl+Alt+b` Firefox, teclas de volume com `sndioctl`, `Super+p` menu de monitores.
 > Gerenciador de arquivos: **PCManFM-Qt** (no OpenBSD só existe a versão Qt, `pcmanfm-qt`), também
 > na barra ao lado do xterm. O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
 > Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
