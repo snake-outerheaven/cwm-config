@@ -1,34 +1,21 @@
-# cwm-config
+# cwm-config — branch `icewm`
 
-> **Branch `icewm`:** o mesmo setup da `main`, trocando o cwm pelo **IceWM** com o tema
-> **luna-calm** (visual do Windows XP redesenhado nas cores Tango do cwm-config: títulos em
-> degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango; barra de tarefas plana e
-> escura no estilo do dwm, com o Puffy do Papirus no menu Iniciar). O terminal é o xterm da base, com as cores do `~/.Xresources`.
-> Pacote conferido no OpenBSD 8.0: `icewm-4.1.0`. As imagens do
-> tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick); mude uma cor e gere de novo.
-> Testado no IceWM 3.4.5 (Xvfb); confira no puff com `icewm-preferences(5)`.
->
-> Atalhos: os padrões do próprio IceWM (`Alt+F4` fecha, `Alt+F10` maximiza, `Alt+F9` minimiza,
-> `Alt+Tab`, `Ctrl+Esc` menu, `Ctrl+Alt+1..9` áreas, `Ctrl+Alt+Del` sair; lista em
-> `icewm-preferences(5)`) e o `keys` de exemplo do IceWM com comandos do OpenBSD: `Ctrl+Alt+t` xterm,
-> `Ctrl+Alt+b` Firefox, teclas de volume com `sndioctl`, `Super+p` menu de monitores.
-> Gerenciador de arquivos: **PCManFM-Qt** (no OpenBSD só existe a versão Qt, `pcmanfm-qt`), também
-> na barra ao lado do xterm. O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
-> Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
+Desktop do OpenBSD com o **IceWM**, configurado do jeito nativo dele, e o tema **luna-calm**:
+as janelas no estilo do Windows XP, redesenhadas nas cores Tango da paleta calm (títulos em
+degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango), barra de tarefas plana e
+escura no estilo do dwm (`#1c1c1c`, Go Mono, áreas `I II III IV`) e o Puffy do Papirus no
+botão do menu Iniciar. O terminal é o xterm da base, com as 16 cores ANSI do Tango.
 
+Pacote conferido no OpenBSD 8.0: `icewm-4.1.0`. Testado no IceWM 3.4.5 (Xvfb); confira as
+opções no puff com `icewm-preferences(5)`.
 
-Desktop do OpenBSD com o **cwm flutuante**, na paleta **calm**: cinza (`#d4d4d4` sobre `#262626`) com destaque
-azul Tango (Sky Blue 1, `#729fcf`): borda ativa azul de 1 px, borda de grupo vermelha. Terminal com as 16 cores ANSI do Tango. Sem barra, sem compositor.
-
-**Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME`
-além dos pacotes (`doas pkg_add`); `/etc`, `doas.conf`, serviços e rede ficam com você.
+**Regra:** tudo fica no `$HOME`, aplicado com `stow`. Nada é instalado fora do `$HOME` além
+dos pacotes (`doas pkg_add`); `/etc`, `doas.conf`, serviços e rede ficam com você.
 
 ## Instalar
 
-O `install.sh` é o único instalador: instala os pacotes que faltam e aplica os dotfiles.
-
 ```sh
-git clone https://github.com/snake-outerheaven/cwm-config ~/cwm-config
+git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config
 cd ~/cwm-config
 sh install.sh -n    # simulação: mostra o que faria, nada muda
 sh install.sh       # instala e aplica (qualquer outro argumento só mostra o uso)
@@ -36,78 +23,106 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 
 | Grupo | Pacotes |
 |---|---|
-| Sessão | `stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs` |
-| Fontes | `go-fonts` (Go Mono, com serifa), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
+| Sessão | `icewm pcmanfm-qt stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs` |
+| Fontes | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
-| Extras | `vim--no_x11 fastfetch curl lsblk` (vim sem X: copiar para fora pelo xclip ou copyq) |
+| Extras | `vim--no_x11 fastfetch curl lsblk` |
 
-`xterm`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base.
-Arquivo seu que estiver no lugar de um link vai para `~/.cwm-backup-DATA`; nada é apagado.
-No fim, o `xdg-user-dirs-update` cria as pastas de usuário (Documentos, Downloads, Imagens...) no idioma do `$LANG`.
+`xterm`, `xcalc`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base. O PCManFM-Qt
+é a única versão do PCManFM no OpenBSD (`x11/lxqt/pcmanfm-qt`). Arquivo seu que estiver no
+lugar de um link vai para `~/.icewm-backup-DATA`; nada é apagado. No fim, o
+`xdg-user-dirs-update` cria as pastas de usuário no idioma do `$LANG`.
 
-## Aplicar à mão (sem o instalador)
+## Sessão nativa
 
-```sh
-cd ~/cwm-config               # o stow usa o pai desta pasta (~) como destino
-stow -n -v --no-folding cwm   # mostra o que faria
-stow --no-folding cwm         # aplica; repita para cada pacote que quiser
-```
+O `~/.xinitrc` (lido também pelo `~/.xsession` do xenodm) só sobe o D-Bus, carrega as cores do
+`~/.Xresources` e termina em `exec icewm-session`. O `icewm-session` cuida do resto:
 
-| Pacote | Vai para | Para quê |
-|---|---|---|
-| `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | D-Bus, cores do xterm e `exec icewm-session` (o resto sobe pelo `~/.icewm/startup`) |
-| `dunst` | `~/.config/dunst/dunstrc` | Notificações |
-| `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
-| `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
-| `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Apps do terminal; o `install.sh` aplica todos, à mão são opcionais |
+| Peça | O que faz |
+|---|---|
+| `icewm` | O gerenciador de janelas |
+| `icewmbg` | O fundo: `~/.wallpaper.png` redimensionado para a tela; sem a imagem, cinza `#262626` |
+| `~/.icewm/startup` | dunst, CopyQ na bandeja e o cache do menu "Programas" (`icewm-startup(5)`) |
+| `~/.icewm/shutdown` | Encerra o CopyQ e o dunst ao sair (`icewm-shutdown(5)`) |
 
-À mão, se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
-Desfazer um pacote: `stow -D cwm`.
+**Wallpaper:** copie a imagem para `~/.wallpaper.png` (fica fora do repo).
 
-Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.
+## Arquivos do IceWM (`~/.icewm/`)
 
-**Sessão nativa do IceWM:** o `.xinitrc` termina em `exec icewm-session`, que sobe o `icewm`, o
-`icewmbg` (fundo) e roda `~/.icewm/startup` (dunst, CopyQ na bandeja, cache do menu); ao sair,
-roda `~/.icewm/shutdown`. **Wallpaper:** copie a imagem para `~/.wallpaper.png` (fora do repo); o
-`icewmbg` a redimensiona para a tela (`DesktopBackgroundImage` no `preferences`). Sem a imagem, o
-fundo é cinza `#262626`.
-Não use ferramentas gráficas de tema (lxappearance): elas gravam por cima dos links do stow, dentro do repo.
+| Arquivo | Para quê |
+|---|---|
+| `preferences` | Comportamento: foco por clique, 4 áreas, relógio `%d/%m %H:%M`, CPU e RAM na barra, fundo |
+| `theme` | Aponta para `themes/luna-calm/default.theme` |
+| `themes/luna-calm/` | Cores, fontes e os pixmaps XPM das bordas, títulos e botões |
+| `keys` | Atalhos de programas (o exemplo do IceWM adaptado ao OpenBSD) |
+| `menu` | Menu Iniciar: o submenu "Programas" vem do `icewm-menu-fdo` |
+| `toolbar` | Botões da barra: xterm, Firefox, PCManFM-Qt |
+| `startup`, `shutdown` | Scripts da sessão (executáveis) |
 
-**Grupos automáticos:** o CopyQ fica em todos os grupos, o Firefox abre sempre no grupo 3
-e o cmus (`xterm -name cmus`, pelo menu) no grupo 4. Janela que "sumiu" provavelmente está lá.
+O menu "Programas" é gerado na hora pelo `icewm-menu-fdo` a partir dos `.desktop` instalados,
+então todo programa que você instalar aparece sozinho (o menu se atualiza a cada 60 s).
 
-**Bateria:** `Super+i` mostra a carga. Para suspender sozinho com bateria baixa, é preciso mexer no `/etc`, então
-fica fora do repo e é opcional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.
+Os pixmaps do tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick): mude uma cor no
+script e gere de novo com `python3 tools/gerar-pixmaps.py icewm/.icewm/themes/luna-calm`. O
+botão do Puffy (`taskbar/icewm.xpm`) vem do tema de ícones Papirus (GPL-3.0); veja
+`taskbar/CREDITS`.
 
-## Atalhos (Super = tecla Windows)
+Depois de editar: `icesh restart` recarrega o IceWM e `icesh keys` recarrega só os atalhos.
+
+## Atalhos
+
+Os atalhos de janela são os **padrões do próprio IceWM**: o `preferences` não sobrescreve
+nenhum. A lista completa está em `icewm-preferences(5)` (opções `Key*`).
 
 | Atalho | Ação |
 |---|---|
-| `Super+Enter` | Terminal |
-| `Super+d` | Lançador do cwm (`menu-exec`): busca em todo o `$PATH` |
-| `Super+Tab` | Trocar de janela (menu do cwm) |
-| `Alt+Tab` / `Alt+Shift+Tab` | Alternar janelas do grupo |
-| `Super+/` | Menu de programas |
-| `Super+w` / `Super+Shift+w` | Buscar janela / janelas escondidas |
-| `Super+s` | SSH para um host do `known_hosts` |
-| `Super+v` | Histórico do CopyQ |
-| `Super+i` | Hora, data, volume e bateria numa notificação |
-| `Super+g` | Mostra o grupo atual numa notificação |
-| `Super+h/j/k/l` | Encaixar na borda |
-| `Super+Shift+h/j/k/l` | Mover (60 px por toque) |
-| `Super+Ctrl+h/j/k/l` | Redimensionar (60 px por toque) |
-| `Super+c` / `Super+m` / `Super+Shift+m` / `Super+f` | Centralizar / maximizar / maximizar na vertical / tela cheia |
-| `Super+-` / `Super+p` / `Super+n` | Esconder / fixar em todos os grupos / dar nome |
-| `Super+Shift+q` | Fechar janela |
-| `Super+1..9` / `Super+Shift+1..9` | Ir para o grupo / mandar janela |
-| ``Super+` `` / `Super+←/→` | Grupo anterior / percorrer grupos |
-| `Print` / `Super+Print` | Print da tela / de uma área (`scrot`, em `~/Downloads`) |
-| Teclas de volume e brilho | `sndioctl` / `xbacklight` |
-| `Super+Shift+x` / `Super+Shift+r` / `Super+Shift+e` | Bloquear / recarregar o cwm / sair |
+| `Ctrl+Esc` ou a tecla Super sozinha | Menu Iniciar |
+| `Alt+Tab` / `Alt+Shift+Tab` | Trocar de janela |
+| `Alt+Esc` / `Alt+grave` | Próxima janela / próxima da mesma aplicação |
+| `Alt+F4` / `Alt+F9` / `Alt+F10` / `Alt+F11` | Fechar / minimizar / maximizar / tela cheia |
+| `Alt+F5` / `Alt+F12` | Restaurar / enrolar na barra de título |
+| `Alt+F7` / `Alt+F8` | Mover / redimensionar pelo teclado |
+| `Alt+F2` | Fixar a janela em todas as áreas |
+| `Alt+Space` / `Shift+Esc` | Menu da janela |
+| `Ctrl+Alt+1..4` / `Ctrl+Alt+Shift+1..4` | Ir para a área / levar a janela |
+| `Ctrl+Alt+←/→` | Área anterior / próxima |
+| `Ctrl+Alt+d` | Mostrar a área de trabalho |
+| `Ctrl+Alt+Space` | Barra de executar comando |
+| `Ctrl+Alt+Esc` | Lista de janelas |
+| `Ctrl+Alt+teclado numérico` | Posicionar a janela em uma das 9 regiões da tela |
+| `Ctrl+Alt+Del` | Diálogo de sair / reiniciar |
 
-| Mouse | Ação |
+Programas (`~/.icewm/keys`, o exemplo que vem com o IceWM com comandos do OpenBSD):
+
+| Atalho | Ação |
 |---|---|
-| `Super` + esquerdo / direito / meio | Mover / redimensionar / mandar para trás |
-| No fundo: esquerdo / meio / direito | Menu de janelas / programas / grupos |
+| `Ctrl+Alt+t` | xterm |
+| `Ctrl+Alt+b` / `Ctrl+Alt+s` | Firefox em branco / DuckDuckGo |
+| Teclas de volume, `Super+KP_Add` / `Super+KP_Subtract` | Volume com `sndioctl` (5%) |
+| Tecla de calculadora | `xcalc` |
+| `Super+p` | Menu de monitores (`icewm-menu-xrandr`) |
+
+## Outros pacotes do repo
+
+| Pacote | Vai para | Para quê |
+|---|---|---|
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | Sessão e cores do xterm |
+| `dunst` | `~/.config/dunst/dunstrc` | Notificações |
+| `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
+| `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
+| `tmux`, `cmus`, `mpv`, `zathura` | Cada um no seu lugar em `~/` ou `~/.config/` | Apps do terminal |
+
+Aplicar à mão, sem o instalador:
+
+```sh
+cd ~/cwm-config                 # o stow usa o pai desta pasta (~) como destino
+stow -n -v --no-folding icewm   # mostra o que faria
+stow --no-folding icewm x11     # aplica; repita para os outros pacotes
+```
+
+Se um arquivo seu já existir no lugar, o `stow` avisa e não mexe nele: mova o seu primeiro.
+Desfazer: `stow -D icewm`. Não use ferramentas gráficas de tema (lxappearance): elas gravam
+por cima dos links do stow, dentro do repo.
+
+O cwm, configuração original deste repositório, continua na branch `main`.
