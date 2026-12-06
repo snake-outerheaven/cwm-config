@@ -1,0 +1,11 @@
+#!/bin/sh
+# ~/.icewm/startup - roda pelo icewm-session quando o IceWM sobe (icewm-startup(5))
+# Tudo opcional: o que nao estiver instalado e pulado.
+
+# notificacoes e area de transferencia (o CopyQ fica na bandeja: sleep 1 antes,
+# como recomenda o ArchWiki, para o IceWM nao criar uma janela preta)
+command -v dunst >/dev/null && dunst &
+command -v copyq >/dev/null && { sleep 1 && copyq; } &
+
+# aquece o cache do menu "Programas" (como no startup de exemplo do Debian)
+command -v icewm-menu-fdo >/dev/null && icewm-menu-fdo >/dev/null 2>&1 &

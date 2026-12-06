@@ -33,3 +33,9 @@ TerminalCommand="xterm"
 PagerShowPreview=0
 ShowProgramsMenu=0
 ShowLogoutMenu=1
+
+# Fundo pelo icewmbg (o icewm-session o inicia): ~/.wallpaper.png
+# redimensionado para a tela; sem a imagem, cinza #262626 da paleta calm
+DesktopBackgroundColor="#262626"
+DesktopBackgroundImage="~/.wallpaper.png"
+DesktopBackgroundScaled=1

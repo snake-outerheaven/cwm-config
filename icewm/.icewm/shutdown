@@ -1,0 +1,5 @@
+#!/bin/sh
+# ~/.icewm/shutdown - roda pelo icewm-session ao sair do IceWM (icewm-shutdown(5))
+command -v copyq >/dev/null && copyq exit >/dev/null 2>&1
+pkill -U "$(id -u)" -x dunst 2>/dev/null
+exit 0

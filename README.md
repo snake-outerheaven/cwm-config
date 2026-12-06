@@ -57,7 +57,7 @@ stow --no-folding cwm         # aplica; repita para cada pacote que quiser
 | Pacote | Vai para | Para quê |
 |---|---|---|
 | `cwm` | `~/.cwmrc` | Gerenciador de janelas: aparência, grupos, menus e **todos os atalhos** |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | O que sobe com a sessão (D-Bus, fundo, dunst, copyq) e as cores do xterm |
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | D-Bus, cores do xterm e `exec icewm-session` (o resto sobe pelo `~/.icewm/startup`) |
 | `dunst` | `~/.config/dunst/dunstrc` | Notificações |
 | `copyq` | `~/.config/copyq/calm.ini` | Tema; aplicar uma vez com `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | Apps GTK no Adwaita escuro com ícones Papirus |
@@ -68,9 +68,11 @@ Desfazer um pacote: `stow -D cwm`.
 
 Depois de editar o `~/.cwmrc`: `cwm -n -c ~/.cwmrc` testa, `Super+Shift+r` recarrega.
 
-**Wallpaper:** escolha uma vez com `feh --bg-fill caminho/da/imagem`. O feh grava o `~/.fehbg`
-(fora do repo) e o `.xinitrc` roda esse arquivo a cada `startx`. Sem `~/.fehbg`, ele usa
-`~/.wallpaper.png` se existir; sem nada, o fundo é cinza liso pelo `xsetroot`, que é da base.
+**Sessão nativa do IceWM:** o `.xinitrc` termina em `exec icewm-session`, que sobe o `icewm`, o
+`icewmbg` (fundo) e roda `~/.icewm/startup` (dunst, CopyQ na bandeja, cache do menu); ao sair,
+roda `~/.icewm/shutdown`. **Wallpaper:** copie a imagem para `~/.wallpaper.png` (fora do repo); o
+`icewmbg` a redimensiona para a tela (`DesktopBackgroundImage` no `preferences`). Sem a imagem, o
+fundo é cinza `#262626`.
 Não use ferramentas gráficas de tema (lxappearance): elas gravam por cima dos links do stow, dentro do repo.
 
 **Grupos automáticos:** o CopyQ fica em todos os grupos, o Firefox abre sempre no grupo 3
