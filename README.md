@@ -2,14 +2,13 @@
 
 > **Branch `icewm`:** o mesmo setup da `main`, trocando o cwm pelo **IceWM** com o tema
 > **luna-calm** (visual do Windows XP redesenhado nas cores Tango do cwm-config: títulos em
-> degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango, barra de tarefas azul e botão
-> "iniciar" verde Tango) e o xterm pelo **Alacritty** (`~/.config/alacritty/alacritty.toml`, mesma
-> paleta). Pacotes conferidos no OpenBSD 8.0: `icewm-4.1.0` e `alacritty-0.17.0`. As imagens do
+> degradê azul `#729fcf`→`#3465a4`, botão de fechar vermelho Tango; barra de tarefas plana e
+> escura no estilo do dwm, com o Puffy do Papirus no menu Iniciar). O terminal é o xterm da base, com as cores do `~/.Xresources`.
+> Pacote conferido no OpenBSD 8.0: `icewm-4.1.0`. As imagens do
 > tema saem de `tools/gerar-pixmaps.py` (Pillow + ImageMagick); mude uma cor e gere de novo.
-> Testado no IceWM 3.4.5 e Alacritty 0.13.2 (Xvfb); confira no puff com `icewm-preferences(5)`
-> e `alacritty(5)`.
+> Testado no IceWM 3.4.5 (Xvfb); confira no puff com `icewm-preferences(5)`.
 >
-> Atalhos do IceWM (`~/.icewm/preferences` e `~/.icewm/keys`): `Super+Return` Alacritty,
+> Atalhos do IceWM (`~/.icewm/preferences` e `~/.icewm/keys`): `Super+Return` xterm,
 > `Super+d` menu, `Super+/` lista de janelas, `Super+1..4` áreas, `Super+Shift+1..4` leva a janela,
 > `Super+Shift+q` fecha, `Super+m` maximiza, `Super+f` tela cheia, `Super+-` minimiza,
 > `Super+Tab` troca de janela, `Super+v` CopyQ, `Super+Shift+x` bloqueia, `Print` screenshot.

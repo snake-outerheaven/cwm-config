@@ -1,2 +1,2 @@
-prog "alacritty" Alacritty alacritty
+prog "xterm" utilities-terminal xterm
 prog "firefox" firefox            firefox

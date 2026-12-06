@@ -27,7 +27,7 @@ TaskBarGraphHeight=20
 TimeFormat="%d/%m %H:%M"
 WorkspaceNames=" I ", " II ", " III ", " IV "
 
-TerminalCommand="alacritty"
+TerminalCommand="xterm"
 KeyWinClose="Super+Shift+q"
 KeyWinMaximize="Super+m"
 KeyWinFullscreen="Super+f"

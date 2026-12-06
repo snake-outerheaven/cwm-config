@@ -41,9 +41,9 @@ checagens() {
 
 # ---------------------------------------------------------------------------
 # 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
-#    icewm e alacritty vem do pkg_add; xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
+#    icewm vem do pkg_add; xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
-P_SESSAO="icewm alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
+P_SESSAO="icewm stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
@@ -84,7 +84,7 @@ pacotes() {
 #    --no-folding: so arquivos viram link; as pastas ficam reais no $HOME,
 #    entao o que os programas gravam (historico, cache) nao cai dentro do repo
 # ---------------------------------------------------------------------------
-DOTS="icewm alacritty x11 dunst copyq gtk tmux cmus mpv zathura"
+DOTS="icewm x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVIDOS=0
 LISTA=""	# arquivos movidos para o backup, para desfazer se o stow falhar
 
