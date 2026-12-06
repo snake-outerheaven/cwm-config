@@ -13,8 +13,9 @@
 > menu da janela, `Super+PgUp`/`Super+PgDn` maximiza/minimiza, `Super+setas` encaixa a janela,
 > `Super+F1..F4` áreas, `Super+Ctrl+←/→` área anterior/próxima (com `Shift` leva a janela),
 > `Ctrl+F12` mostra a área de trabalho, `Super+w` lista de janelas, `Ctrl+Alt+t` xterm,
-> `Super+e` ranger, `Super+v` CopyQ, `Print` screenshot.
-> O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
+> `Super+e` PCManFM-Qt, `Super+v` CopyQ, `Print` screenshot.
+> Gerenciador de arquivos: **PCManFM-Qt** (no OpenBSD só existe a versão Qt, `pcmanfm-qt`), também
+> na barra ao lado do xterm. O menu "Programas" é gerado pelo `icewm-menu-fdo` a partir dos `.desktop` instalados.
 > Clone: `git clone -b icewm https://github.com/snake-outerheaven/cwm-config ~/cwm-config`.
 
 

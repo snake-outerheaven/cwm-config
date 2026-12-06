@@ -1,5 +1,5 @@
 # ~/.icewm/keys - programas com os atalhos do KDE Plasma
 key "Ctrl+Alt+t"     xterm
-key "Super+e"        xterm -e ranger
+key "Super+e"        pcmanfm-qt
 key "Super+v"        copyq toggle
 key "Print"          scrot -e 'mv $f ~/Downloads/'

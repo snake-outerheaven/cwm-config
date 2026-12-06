@@ -1,2 +1,3 @@
 prog "xterm" utilities-terminal xterm
 prog "firefox" firefox            firefox
+prog "arquivos" system-file-manager pcmanfm-qt
