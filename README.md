@@ -33,10 +33,11 @@ dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 | | `default_border pixel 2` | Janelas sem barra de título, só a borda (as abas continuam nos layouts empilhado e em abas) |
 | `~/.config/i3status/config` | Sem ipv6, Wi-Fi, bateria e `acpitz0`; data `dd/mm HH:MM` | O puff é desktop, ligado por cabo |
 
-Atalhos: os do padrão do i3, com `Alt` (`Mod1`). Os principais são `Alt+Enter` terminal,
-`Alt+d` dmenu, `Alt+Shift+q` fecha, `Alt+1..0` áreas, `Alt+Shift+1..0` leva a janela,
-`Alt+h`/`v` divide, `Alt+s`/`w`/`e` empilhado, abas, dividido, `Alt+Shift+space` flutuante,
-`Alt+r` redimensiona, `Alt+Shift+r` reinicia e `Alt+Shift+e` sai. Referência completa:
+Atalhos: os do padrão do i3, mas com `Super` (`set $mod Mod4`) no lugar do `Alt`, como no cwm.
+Os principais são `Super+Enter` terminal, `Super+d` dmenu, `Super+Shift+q` fecha, `Super+1..0`
+áreas, `Super+Shift+1..0` leva a janela, `Super+h`/`v` divide, `Super+s`/`w`/`e` empilhado,
+abas, dividido, `Super+Shift+space` flutuante, `Super`+arrastar move a janela flutuante,
+`Super+r` redimensiona, `Super+Shift+r` reinicia e `Super+Shift+e` sai. Referência completa:
 <https://i3wm.org/docs/userguide.html>.
 
 ## Outros pacotes do repo
