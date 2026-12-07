@@ -220,6 +220,11 @@ bar {
         }
 }
 
+# Sem barra de titulo: so uma borda de 2 px (a cor da borda mostra o foco).
+# Nos layouts empilhado e em abas o i3 ainda mostra os titulos, que viram as abas.
+default_border pixel 2
+default_floating_border pixel 2
+
 # Cores da janela: a mesma paleta Tango calm do cwm-config
 # classe                borda   fundo   texto   indicador filho
 client.focused          #729fcf #729fcf #262626 #3465a4   #729fcf
