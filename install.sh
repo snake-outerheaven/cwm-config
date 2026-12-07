@@ -1,5 +1,5 @@
 #!/bin/sh
-# install.sh - instala o desktop cwm completo no OpenBSD
+# install.sh - instala o desktop i3 completo no OpenBSD
 #
 #   sh install.sh       instala o que faltar e aplica tudo
 #   sh install.sh -n    so mostra o que faria (nada muda)
@@ -18,7 +18,7 @@ esac
 
 # -P: caminho fisico, o mesmo que o readlink -f devolve mais abaixo
 REPO=$(cd "$(dirname "$0")" && pwd -P)
-BACKUP="$HOME/.cwm-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP="$HOME/.i3-backup-$(date +%Y%m%d-%H%M%S)"
 
 msg()  { printf '==> %s\n' "$*"; }
 aviso() { printf '!!  %s\n' "$*" >&2; }
@@ -41,9 +41,9 @@ checagens() {
 
 # ---------------------------------------------------------------------------
 # 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
-#    cwm, xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
+#    i3, i3status e dmenu vem do pkg_add; xterm, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
-P_SESSAO="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
+P_SESSAO="i3 i3status dmenu stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs"
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
@@ -84,7 +84,7 @@ pacotes() {
 #    --no-folding: so arquivos viram link; as pastas ficam reais no $HOME,
 #    entao o que os programas gravam (historico, cache) nao cai dentro do repo
 # ---------------------------------------------------------------------------
-DOTS="cwm x11 dunst copyq gtk tmux cmus mpv zathura"
+DOTS="i3 x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVIDOS=0
 LISTA=""	# arquivos movidos para o backup, para desfazer se o stow falhar
 
