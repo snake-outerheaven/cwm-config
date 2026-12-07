@@ -30,7 +30,6 @@ dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 | | Cores das janelas e da barra (`client.*`, `bar { colors }`) | Paleta Tango calm |
 | | `exec i3-config-wizard` removido | A config já existe |
 | `~/.config/i3status/config` | Sem ipv6, Wi-Fi, bateria e `acpitz0`; data `dd/mm HH:MM` | O puff é desktop, ligado por cabo |
-| `~/.config/i3status/i3status-ram` | Põe `RAM usada/total` na frente da barra | O módulo `memory` do i3status só existe no Linux; no OpenBSD a RAM vem da linha `Memory: Real:` do `top(1)` |
 
 Atalhos: os do padrão do i3, com `Alt` (`Mod1`). Os principais são `Alt+Enter` terminal,
 `Alt+d` dmenu, `Alt+Shift+q` fecha, `Alt+1..0` áreas, `Alt+Shift+1..0` leva a janela,

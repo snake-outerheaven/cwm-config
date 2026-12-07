@@ -205,10 +205,8 @@ bindsym Mod1+r mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-# O modulo memory do i3status so funciona no Linux: o i3status-ram poe a RAM
-# (lida do top(1)) na frente da linha do i3status.
 bar {
-        status_command ~/.config/i3status/i3status-ram
+        status_command i3status
         font pango:Go Mono 10
         colors {
                 background #262626

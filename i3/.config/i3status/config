@@ -1,6 +1,5 @@
 # i3status configuration file.
 # see "man i3status" for documentation.
-# A RAM aparece pelo i3status-ram (o modulo memory e so do Linux).
 # No puff (desktop, cabo): sem ipv6, Wi-Fi, bateria e sensor acpitz0 na barra.
 
 # It is important that this file is edited as UTF-8.
