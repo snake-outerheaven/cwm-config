@@ -1,50 +1,51 @@
-# cwm-config — branch `i3`
+# cwm-config — `i3` branch
 
-Protótipo de desktop do OpenBSD com o **i3**. A base é a configuração padrão do i3 e do i3status
-exatamente como o OpenBSD instala (com os patches dos ports `x11/i3` e `x11/i3status`). Por cima
-dela entram só a paleta Tango calm do cwm-config (fundo `#262626`, destaque `#729fcf`), a fonte
-Go Mono e o que o OpenBSD precisa de diferente. O cwm continua na branch `main`.
+An OpenBSD desktop with **i3**. The base is the default i3 and i3status configuration exactly
+as OpenBSD installs it (with the patches from the `x11/i3` and `x11/i3status` ports). On top of
+that come only the calm Tango palette from cwm-config (background `#262626`, accent `#729fcf`),
+the Go Mono font and what OpenBSD needs done differently. cwm stays on the `main` branch.
 
-Pacotes conferidos nos ports: `i3-4.25.1`, `i3status-2.15`, `dmenu-5.4`.
+Packages checked in the ports tree: `i3-4.25.1`, `i3status-2.15`, `dmenu-5.4`.
 
-## Instalar
+## Install
 
 ```sh
 git clone -b i3 https://github.com/snake-outerheaven/cwm-config ~/cwm-config
 cd ~/cwm-config
-sh install.sh -n    # simulação
-sh install.sh       # instala e aplica com stow
+sh install.sh -n    # dry run
+sh install.sh       # install and apply with stow
 ```
 
-O `~/.xinitrc` sobe o D-Bus, as cores do `~/.Xresources`, o fundo (feh), o bloqueio automático
-(xidle + i3lock depois de 5 minutos parado) e termina em `exec i3`.
-dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
+`~/.xinitrc` starts D-Bus, the `~/.Xresources` colors, the wallpaper (feh), the auto lock
+(xidle + i3lock after 5 idle minutes) and ends in `exec i3`.
+dunst and CopyQ start from the `exec` lines at the end of `~/.config/i3/config`.
 
-## O que muda em relação ao padrão do i3
+## Changes from the i3 defaults
 
-| Arquivo | Mudança | Por quê |
+| File | Change | Why |
 |---|---|---|
-| `~/.config/i3/config` | `font pango:Go Mono 10` | Mesma fonte do cwm-config |
-| | `dex` comentado | Não tem port no OpenBSD |
-| | Teclas de volume com `sndioctl` | O padrão usa `pactl` (PulseAudio); no OpenBSD é o sndio da base |
-| | `dmenu_run` com as cores calm | |
-| | Cores das janelas e da barra (`client.*`, `bar { colors }`) | Paleta Tango calm |
-| | `exec i3-config-wizard` removido | A config já existe |
-| | `position top` na `bar` | Barra em cima, como a do dwm (o padrão do i3 é embaixo) |
-| | `gaps inner 6` | Um espaço entre as janelas, como o `gap 6` do cwm |
-| | `Print` / `Super+Print` | Print da tela inteira / de uma área (scrot), salvo em `~/Downloads`, como no cwm |
-| | `Super+v` CopyQ, `Super+Shift+x` bloqueia (i3lock) | Mesmos atalhos do cwm; dividir na vertical foi para `Super+Shift+v` |
-| | `default_border pixel 2` | Janelas sem barra de título, só a borda (as abas continuam nos layouts empilhado e em abas) |
-| `~/.config/i3status/config` | Minimalista: espaço livre da `/home`, carga, temperatura, bateria (`apm`), volume e `dd/mm HH:MM`, sem rede | Barra só com o essencial do sistema |
+| `~/.config/i3/config` | `font pango:Go Mono 10` | Same font as cwm-config |
+| | `dex` commented out | No OpenBSD port |
+| | Volume keys use `sndioctl` | The default uses `pactl` (PulseAudio); OpenBSD has sndio in base |
+| | `dmenu_run` in the calm colors | |
+| | Window and bar colors (`client.*`, `bar { colors }`) | Calm Tango palette |
+| | `exec i3-config-wizard` removed | The config already exists |
+| | `position top` in `bar` | Bar at the top, like dwm's (i3 puts it at the bottom) |
+| | `gaps inner 6` | A small gap between windows, like `gap 6` in cwm |
+| | `Print` / `Super+Print` | Screenshot of the whole screen / an area (scrot), saved to `~/Downloads`, as in cwm |
+| | `Super+v` CopyQ, `Super+Shift+x` lock (i3lock) | Same keys as cwm; vertical split moved to `Super+Shift+v` |
+| | `default_border pixel 2` | No title bars, just the border (tabs remain in stacked and tabbed layouts) |
+| `~/.config/i3status/config` | Minimal: free space on `/home`, load, temperature, battery (`apm`), volume and `dd/mm HH:MM`, no network | Only the system essentials |
 
-Atalhos: os do padrão do i3, mas com `Super` (`set $mod Mod4`) no lugar do `Alt`, como no cwm.
-Os principais são `Super+Enter` terminal, `Super+d` dmenu, `Super+Shift+q` fecha, `Super+1..0`
-áreas, `Super+Shift+1..0` leva a janela, `Super+h`/`Super+Shift+v` divide, `Super+s`/`w`/`e` empilhado,
-abas, dividido, `Super+Shift+space` flutuante, `Super`+arrastar move a janela flutuante,
-`Super+r` redimensiona, `Super+Shift+r` reinicia e `Super+Shift+e` sai. Referência completa:
+Keys: the i3 defaults, but with `Super` (`set $mod Mod4`) instead of `Alt`, as in cwm.
+The main ones are `Super+Enter` terminal, `Super+d` dmenu, `Super+Shift+q` close, `Super+1..0`
+workspaces, `Super+Shift+1..0` move the window, `Super+h`/`Super+Shift+v` split, `Super+s`/`w`/`e`
+stacked, tabbed, split, `Super+Shift+space` floating, `Super`+drag moves a floating window,
+`Super+r` resize, `Super+Shift+r` restart and `Super+Shift+e` exit. Full reference:
 <https://i3wm.org/docs/userguide.html>.
 
-## Outros pacotes do repo
+## Other packages in the repo
 
-`x11`, `dunst`, `copyq`, `gtk`, `tmux`, `cmus`, `mpv` e `zathura` são os mesmos da `main`.
-Aplicar à mão: `stow --no-folding i3 x11` (e os outros); desfazer com `stow -D i3`.
+`x11`, `dunst`, `copyq`, `gtk`, `tmux`, `cmus`, `mpv` and `zathura` are the same as on `main`
+(with comments translated to English). Apply by hand: `stow --no-folding i3 x11` (and the
+others); undo with `stow -D i3`.
