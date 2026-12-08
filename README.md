@@ -32,6 +32,7 @@ dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 | | `exec i3-config-wizard` removido | A config já existe |
 | | `position top` na `bar` | Barra em cima, como a do dwm (o padrão do i3 é embaixo) |
 | | `gaps inner 6` | Um espaço entre as janelas, como o `gap 6` do cwm |
+| | `Print` / `Shift+Print` | Print da tela inteira / de uma área (scrot), salvo na pasta de imagens |
 | | `Super+v` CopyQ, `Super+Shift+x` bloqueia (i3lock) | Mesmos atalhos do cwm; dividir na vertical foi para `Super+Shift+v` |
 | | `default_border pixel 2` | Janelas sem barra de título, só a borda (as abas continuam nos layouts empilhado e em abas) |
 | `~/.config/i3status/config` | Sem ipv6, Wi-Fi, bateria e `acpitz0`; data `dd/mm HH:MM` | O puff é desktop, ligado por cabo |
