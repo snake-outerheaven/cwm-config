@@ -1,7 +1,7 @@
 # i3status configuration file.
 # see "man i3status" for documentation.
 #
-# Barra minimalista: so detalhes do sistema (espaco livre da /home, carga, temperatura,
+# Barra minimalista: so detalhes do sistema (espaco livre da /home, carga, temperatura, bateria,
 # volume) e data/hora, sem rede. Partiu do exemplo do port x11/i3status.
 
 general {
@@ -13,6 +13,7 @@ general {
 order += "disk /home"
 order += "load"
 order += "cpu_temperature cpu0"
+order += "battery all"
 order += "volume master"
 order += "tztime local"
 
@@ -27,6 +28,19 @@ load {
 cpu_temperature cpu0 {
         format = "cpu %degrees°C"
         path = "cpu0"
+}
+
+battery all {
+        # no OpenBSD le o apm(4); fica vermelho abaixo de 15%
+        format = "bat %percentage%status"
+        format_percentage = "%.00f%s"
+        format_down = "sem bateria"
+        status_chr = " +"
+        status_bat = ""
+        status_full = " cheia"
+        status_unk = ""
+        low_threshold = 15
+        threshold_type = "percentage"
 }
 
 volume master {
