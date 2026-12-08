@@ -106,7 +106,8 @@ bindsym $mod+Shift+Right move right
 bindsym $mod+h split h
 
 # split in vertical orientation
-bindsym $mod+v split v
+# Super+v ficou com o CopyQ (como no cwm-config): dividir na vertical vai para Super+Shift+v
+bindsym $mod+Shift+v split v
 
 # enter fullscreen mode for the focused container
 bindsym $mod+f fullscreen toggle
@@ -238,6 +239,13 @@ client.urgent           #ef2929 #ef2929 #262626 #ef2929   #ef2929
 client.placeholder      #262626 #262626 #d4d4d4 #262626   #262626
 client.background       #262626
 
-# Sessao: notificacoes e area de transferencia (o fundo fica no ~/.xinitrc)
+# Um gapzinho entre as janelas, como o "gap 6" do cwm-config (gaps existe no i3 desde a 4.22)
+gaps inner 6
+
+# Area de transferencia e bloqueio, os mesmos atalhos do cwm-config
+bindsym $mod+v exec --no-startup-id copyq toggle
+bindsym $mod+Shift+x exec --no-startup-id i3lock -c 262626
+
+# Sessao: notificacoes e area de transferencia (o fundo e o bloqueio automatico ficam no ~/.xinitrc)
 exec --no-startup-id dunst
 exec --no-startup-id copyq

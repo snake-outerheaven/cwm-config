@@ -21,4 +21,7 @@ else
 	xsetroot -solid "#262626"
 fi
 
+# bloqueio apos 5 min parado; -no desliga o bloqueio pelo canto da tela
+[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
+
 exec i3

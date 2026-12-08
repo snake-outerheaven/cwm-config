@@ -41,9 +41,9 @@ checagens() {
 
 # ---------------------------------------------------------------------------
 # 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
-#    i3, i3status e dmenu vem do pkg_add; xterm, xsetroot, xprop, xbacklight e sndioctl ja vem na base
+#    i3, i3status e dmenu vem do pkg_add; xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
 # ---------------------------------------------------------------------------
-P_SESSAO="i3 i3status dmenu stow git dbus dunst libnotify copyq xclip scrot feh xdg-utils xdg-user-dirs"
+P_SESSAO="i3 i3status dmenu stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"

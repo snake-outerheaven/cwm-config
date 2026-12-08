@@ -16,7 +16,8 @@ sh install.sh -n    # simulação
 sh install.sh       # instala e aplica com stow
 ```
 
-O `~/.xinitrc` sobe o D-Bus, as cores do `~/.Xresources`, o fundo (feh) e termina em `exec i3`.
+O `~/.xinitrc` sobe o D-Bus, as cores do `~/.Xresources`, o fundo (feh), o bloqueio automático
+(xidle + i3lock depois de 5 minutos parado) e termina em `exec i3`.
 dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 
 ## O que muda em relação ao padrão do i3
@@ -30,12 +31,14 @@ dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 | | Cores das janelas e da barra (`client.*`, `bar { colors }`) | Paleta Tango calm |
 | | `exec i3-config-wizard` removido | A config já existe |
 | | `position top` na `bar` | Barra em cima, como a do dwm (o padrão do i3 é embaixo) |
+| | `gaps inner 6` | Um espaço entre as janelas, como o `gap 6` do cwm |
+| | `Super+v` CopyQ, `Super+Shift+x` bloqueia (i3lock) | Mesmos atalhos do cwm; dividir na vertical foi para `Super+Shift+v` |
 | | `default_border pixel 2` | Janelas sem barra de título, só a borda (as abas continuam nos layouts empilhado e em abas) |
 | `~/.config/i3status/config` | Sem ipv6, Wi-Fi, bateria e `acpitz0`; data `dd/mm HH:MM` | O puff é desktop, ligado por cabo |
 
 Atalhos: os do padrão do i3, mas com `Super` (`set $mod Mod4`) no lugar do `Alt`, como no cwm.
 Os principais são `Super+Enter` terminal, `Super+d` dmenu, `Super+Shift+q` fecha, `Super+1..0`
-áreas, `Super+Shift+1..0` leva a janela, `Super+h`/`v` divide, `Super+s`/`w`/`e` empilhado,
+áreas, `Super+Shift+1..0` leva a janela, `Super+h`/`Super+Shift+v` divide, `Super+s`/`w`/`e` empilhado,
 abas, dividido, `Super+Shift+space` flutuante, `Super`+arrastar move a janela flutuante,
 `Super+r` redimensiona, `Super+Shift+r` reinicia e `Super+Shift+e` sai. Referência completa:
 <https://i3wm.org/docs/userguide.html>.
