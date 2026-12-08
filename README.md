@@ -35,7 +35,7 @@ dunst e CopyQ sobem pelo `exec` no fim do `~/.config/i3/config`.
 | | `Print` / `Super+Print` | Print da tela inteira / de uma área (scrot), salvo em `~/Downloads`, como no cwm |
 | | `Super+v` CopyQ, `Super+Shift+x` bloqueia (i3lock) | Mesmos atalhos do cwm; dividir na vertical foi para `Super+Shift+v` |
 | | `default_border pixel 2` | Janelas sem barra de título, só a borda (as abas continuam nos layouts empilhado e em abas) |
-| `~/.config/i3status/config` | Minimalista: disco, carga, temperatura, volume e `dd/mm HH:MM`, sem rede | Barra só com o essencial do sistema |
+| `~/.config/i3status/config` | Minimalista: espaço livre da `/home`, carga, temperatura, volume e `dd/mm HH:MM`, sem rede | Barra só com o essencial do sistema |
 
 Atalhos: os do padrão do i3, mas com `Super` (`set $mod Mod4`) no lugar do `Alt`, como no cwm.
 Os principais são `Super+Enter` terminal, `Super+d` dmenu, `Super+Shift+q` fecha, `Super+1..0`

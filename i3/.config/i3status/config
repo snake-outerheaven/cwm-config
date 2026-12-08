@@ -1,7 +1,7 @@
 # i3status configuration file.
 # see "man i3status" for documentation.
 #
-# Barra minimalista: so detalhes do sistema (disco, carga, temperatura,
+# Barra minimalista: so detalhes do sistema (espaco livre da /home, carga, temperatura,
 # volume) e data/hora, sem rede. Partiu do exemplo do port x11/i3status.
 
 general {
@@ -10,14 +10,14 @@ general {
         interval = 5
 }
 
-order += "disk /"
+order += "disk /home"
 order += "load"
 order += "cpu_temperature cpu0"
 order += "volume master"
 order += "tztime local"
 
-disk "/" {
-        format = "/ %avail"
+disk "/home" {
+        format = "home %avail"
 }
 
 load {
