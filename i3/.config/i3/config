@@ -247,9 +247,9 @@ bindsym $mod+v exec --no-startup-id copyq toggle
 bindsym $mod+Shift+x exec --no-startup-id i3lock -c 262626
 
 # Print: tela inteira; Super+Print: escolhe a area com o mouse (scrot -s).
-# Salva na pasta de imagens do xdg-user-dirs (~/Imagens com LANG em portugues).
-bindsym Print exec --no-startup-id sh -c 'scrot "$(xdg-user-dir PICTURES)/%Y-%m-%d_%H%M%S.png"'
-bindsym $mod+Print exec --no-startup-id sh -c 'scrot -s "$(xdg-user-dir PICTURES)/%Y-%m-%d_%H%M%S.png"'
+# Mesmos comandos do .cwmrc: o arquivo vai para ~/Downloads.
+bindsym Print exec --no-startup-id scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+bindsym $mod+Print exec --no-startup-id scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
 
 # Sessao: notificacoes e area de transferencia (o fundo e o bloqueio automatico ficam no ~/.xinitrc)
 exec --no-startup-id dunst
