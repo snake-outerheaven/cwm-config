@@ -1,4 +1,4 @@
 #!/bin/sh
-# ~/.xsession - usado pelo xenodm; faz o mesmo que o startx
+# ~/.xsession - used by xenodm; does the same as startx
 # shellcheck source=/dev/null
 . ~/.xinitrc

@@ -1,171 +1,172 @@
 #!/bin/sh
-# install.sh - instala o desktop i3 completo no OpenBSD
+# install.sh - installs the complete i3 desktop on OpenBSD
 #
-#   sh install.sh       instala o que faltar e aplica tudo
-#   sh install.sh -n    so mostra o que faria (nada muda)
+#   sh install.sh       install what is missing and apply everything
+#   sh install.sh -n    only show what it would do (nothing changes)
 #
-# Escopo: pacotes (doas pkg_add) e arquivos do seu $HOME.
-# Nao mexe em /etc, doas.conf, servicos, rede nem firmware: isso e seu.
+# Scope: packages (doas pkg_add) and files in your $HOME.
+# It does not touch /etc, doas.conf, services, network or firmware: those are yours.
 
 set -u
 
-SIMULA=0
+DRYRUN=0
 case "${1:-}" in
 "") ;;
--n) SIMULA=1 ;;
-*) printf 'uso: sh install.sh [-n]\n' >&2; exit 2 ;;
+-n) DRYRUN=1 ;;
+*) printf 'usage: sh install.sh [-n]\n' >&2; exit 2 ;;
 esac
 
-# -P: caminho fisico, o mesmo que o readlink -f devolve mais abaixo
+# -P: physical path, the same one readlink -f returns further down
 REPO=$(cd "$(dirname "$0")" && pwd -P)
 BACKUP="$HOME/.i3-backup-$(date +%Y%m%d-%H%M%S)"
 
 msg()  { printf '==> %s\n' "$*"; }
-aviso() { printf '!!  %s\n' "$*" >&2; }
-faz() {
-	if [ "$SIMULA" -eq 1 ]; then
-		printf '    [simulacao] %s\n' "$*"
+warn() { printf '!!  %s\n' "$*" >&2; }
+run() {
+	if [ "$DRYRUN" -eq 1 ]; then
+		printf '    [dry run] %s\n' "$*"
 	else
 		"$@"
 	fi
 }
 
 # ---------------------------------------------------------------------------
-# 1. checagens
+# 1. checks
 # ---------------------------------------------------------------------------
-checagens() {
-	[ "$(uname -s)" = OpenBSD ] || { aviso "este instalador e so para OpenBSD"; exit 1; }
-	[ "$(id -u)" -ne 0 ] || { aviso "rode como o seu usuario, nao como root"; exit 1; }
-	command -v doas >/dev/null || { aviso "falta o doas: configure o /etc/doas.conf"; exit 1; }
+checks() {
+	[ "$(uname -s)" = OpenBSD ] || { warn "this installer is for OpenBSD only"; exit 1; }
+	[ "$(id -u)" -ne 0 ] || { warn "run it as your user, not as root"; exit 1; }
+	command -v doas >/dev/null || { warn "doas is missing: set up /etc/doas.conf"; exit 1; }
 }
 
 # ---------------------------------------------------------------------------
-# 2. pacotes: um programa por funcao (nomes conferidos no openports.pl)
-#    i3, i3status e dmenu vem do pkg_add; xterm, xidle, xsetroot, xprop, xbacklight e sndioctl ja vem na base
+# 2. packages: one program per job (names checked on openports.pl)
+#    i3, i3status and dmenu come from pkg_add; xterm, xidle, xsetroot, xprop,
+#    xbacklight and sndioctl are already in base
 # ---------------------------------------------------------------------------
-P_SESSAO="i3 i3status dmenu stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
-P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
-P_TEMA="gnome-themes-extra papirus-icon-theme"
+P_SESSION="i3 i3status dmenu stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
+P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
+P_THEME="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
 P_EXTRAS="vim--no_x11 fastfetch curl lsblk"
 
-FALHOU=""
+FAILED=""
 
-# padrao do pkg_info -e para um nome do pkg_add: "nome" vira "nome-*" e
-# "nome--flavor" vira "nome-*-flavor" (ex.: vim--no_x11 -> vim-*-no_x11)
-padrao() {
+# pkg_info -e pattern for a pkg_add name: "name" becomes "name-*" and
+# "name--flavor" becomes "name-*-flavor" (e.g. vim--no_x11 -> vim-*-no_x11)
+pattern() {
 	case "$1" in
 	*--?*)	echo "${1%%--*}-*-${1#*--}" ;;
 	*)	echo "$1-*" ;;
 	esac
 }
 
-pacotes() {
-	falta=""
-	for p in $P_SESSAO $P_FONTES $P_TEMA $P_APPS $P_EXTRAS; do
-		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || falta="$falta $p"
+packages() {
+	missing=""
+	for p in $P_SESSION $P_FONTS $P_THEME $P_APPS $P_EXTRAS; do
+		pkg_info -e "$(pattern "$p")" >/dev/null 2>&1 || missing="$missing $p"
 	done
-	if [ -z "$falta" ]; then
-		msg "pacotes: tudo instalado"
+	if [ -z "$missing" ]; then
+		msg "packages: all installed"
 		return
 	fi
-	msg "pacotes a instalar:$falta"
-	# pkg_add segue nos outros se um falhar; conferimos depois quem ficou de fora
-	# shellcheck disable=SC2086 # $falta precisa virar varios argumentos
-	faz doas pkg_add $falta || true
-	[ "$SIMULA" -eq 1 ] && return
-	for p in $falta; do
-		pkg_info -e "$(padrao "$p")" >/dev/null 2>&1 || FALHOU="$FALHOU $p"
+	msg "packages to install:$missing"
+	# pkg_add goes on with the others if one fails; we check afterwards what was left out
+	# shellcheck disable=SC2086 # $missing must become several arguments
+	run doas pkg_add $missing || true
+	[ "$DRYRUN" -eq 1 ] && return
+	for p in $missing; do
+		pkg_info -e "$(pattern "$p")" >/dev/null 2>&1 || FAILED="$FAILED $p"
 	done
 }
 
 # ---------------------------------------------------------------------------
-# 3. dotfiles: cada pasta do repo e um pacote do stow
-#    --no-folding: so arquivos viram link; as pastas ficam reais no $HOME,
-#    entao o que os programas gravam (historico, cache) nao cai dentro do repo
+# 3. dotfiles: each folder in the repo is a stow package
+#    --no-folding: only files become links; folders stay real in $HOME,
+#    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
 DOTS="i3 x11 dunst copyq gtk tmux cmus mpv zathura"
-MOVIDOS=0
-LISTA=""	# arquivos movidos para o backup, para desfazer se o stow falhar
+MOVED=0
+MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
 dotfiles() {
 	command -v stow >/dev/null || {
-		[ "$SIMULA" -eq 1 ] && { msg "dotfiles: o stow sera instalado antes"; return; }
-		aviso "falta o stow: os dotfiles nao foram aplicados"; FALHOU="$FALHOU (dotfiles)"; return
+		[ "$DRYRUN" -eq 1 ] && { msg "dotfiles: stow will be installed first"; return; }
+		warn "stow is missing: the dotfiles were not applied"; FAILED="$FAILED (dotfiles)"; return
 	}
-	# arquivo seu no lugar de um link vai para o backup; nada e apagado
+	# a file of yours where a link should go is moved to the backup; nothing is deleted
 	for d in $DOTS; do
 		for f in $(cd "$REPO/$d" && find . -type f | sed 's|^\./||'); do
-			alvo="$HOME/$f"
-			# ja e link para o repo (inclusive por pasta, de uma versao antiga): nao mexe
-			[ "$(readlink -f "$alvo" 2>/dev/null)" = "$REPO/$d/$f" ] && continue
-			if [ -e "$alvo" ] || [ -L "$alvo" ]; then
+			target="$HOME/$f"
+			# already a link to the repo (even through a folder, from an old version): leave it
+			[ "$(readlink -f "$target" 2>/dev/null)" = "$REPO/$d/$f" ] && continue
+			if [ -e "$target" ] || [ -L "$target" ]; then
 				msg "backup: ~/$f"
-				faz mkdir -p "$BACKUP/$(dirname "$f")"
-				faz mv "$alvo" "$BACKUP/$f"
-				MOVIDOS=$((MOVIDOS + 1))
-				LISTA="$LISTA $f"
+				run mkdir -p "$BACKUP/$(dirname "$f")"
+				run mv "$target" "$BACKUP/$f"
+				MOVED=$((MOVED + 1))
+				MOVEDLIST="$MOVEDLIST $f"
 			fi
 		done
 	done
 	msg "dotfiles: $DOTS"
-	# shellcheck disable=SC2086 # $DOTS e a lista de pacotes do stow
-	if [ "$SIMULA" -eq 1 ]; then
-		# com backup pendente o stow -n acusaria conflito no que seria movido
-		if [ "$MOVIDOS" -eq 0 ]; then
+	# shellcheck disable=SC2086 # $DOTS is the list of stow packages
+	if [ "$DRYRUN" -eq 1 ]; then
+		# with a backup pending, stow -n would report a conflict on what would be moved
+		if [ "$MOVED" -eq 0 ]; then
 			stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS
 		else
-			printf '    [simulacao] stow --no-folding %s (depois do backup)\n' "$DOTS"
+			printf '    [dry run] stow --no-folding %s (after the backup)\n' "$DOTS"
 		fi
 	elif stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS; then
-		stow --no-folding -d "$REPO" -t "$HOME" $DOTS || { aviso "o stow falhou"; FALHOU="$FALHOU (dotfiles)"; }
+		stow --no-folding -d "$REPO" -t "$HOME" $DOTS || { warn "stow failed"; FAILED="$FAILED (dotfiles)"; }
 	else
-		# conflito: o stow nao aplicaria nada, entao devolve os arquivos ao lugar
-		aviso "o stow acusou conflito: nada foi aplicado, devolvendo seus arquivos"
-		for f in $LISTA; do
+		# conflict: stow would apply nothing, so put the files back
+		warn "stow reported a conflict: nothing was applied, putting your files back"
+		for f in $MOVEDLIST; do
 			mv "$BACKUP/$f" "$HOME/$f"
 		done
 		find "$BACKUP" -type d -empty -delete 2>/dev/null
-		MOVIDOS=0
-		FALHOU="$FALHOU (dotfiles)"
+		MOVED=0
+		FAILED="$FAILED (dotfiles)"
 	fi
 }
 
 # ---------------------------------------------------------------------------
-# 4. pastas de usuario (Documentos, Downloads, Imagens...) no idioma do $LANG
-#    o xdg-user-dirs-update cria as que faltam e grava ~/.config/user-dirs.dirs;
-#    pasta que ja existe nao e mexida
+# 4. user folders (Documents, Downloads, Pictures...) in the $LANG language
+#    xdg-user-dirs-update creates the missing ones and writes
+#    ~/.config/user-dirs.dirs; folders that already exist are left alone
 # ---------------------------------------------------------------------------
-pastas() {
+folders() {
 	if ! command -v xdg-user-dirs-update >/dev/null; then
-		[ "$SIMULA" -eq 1 ] && { msg "pastas: o xdg-user-dirs sera instalado antes"; return; }
-		aviso "falta o xdg-user-dirs: as pastas de usuario nao foram criadas"
-		FALHOU="$FALHOU (pastas)"
+		[ "$DRYRUN" -eq 1 ] && { msg "folders: xdg-user-dirs will be installed first"; return; }
+		warn "xdg-user-dirs is missing: the user folders were not created"
+		FAILED="$FAILED (folders)"
 		return
 	fi
-	msg "pastas de usuario: xdg-user-dirs-update"
-	faz xdg-user-dirs-update || { aviso "o xdg-user-dirs-update falhou"; FALHOU="$FALHOU (pastas)"; }
+	msg "user folders: xdg-user-dirs-update"
+	run xdg-user-dirs-update || { warn "xdg-user-dirs-update failed"; FAILED="$FAILED (folders)"; }
 }
 
 # ---------------------------------------------------------------------------
-# resumo
+# summary
 # ---------------------------------------------------------------------------
-resumo() {
-	if [ "$MOVIDOS" -gt 0 ] && [ "$SIMULA" -eq 0 ]; then
-		msg "seus arquivos antigos estao em $BACKUP"
+summary() {
+	if [ "$MOVED" -gt 0 ] && [ "$DRYRUN" -eq 0 ]; then
+		msg "your old files are in $BACKUP"
 	fi
-	if [ "$SIMULA" -eq 1 ]; then
-		msg "simulacao: nada foi alterado"
+	if [ "$DRYRUN" -eq 1 ]; then
+		msg "dry run: nothing was changed"
 	fi
-	if [ -n "$FALHOU" ]; then
-		aviso "nao instalados:$FALHOU (rode de novo ou instale a mao)"
+	if [ -n "$FAILED" ]; then
+		warn "not installed:$FAILED (run it again or install by hand)"
 		exit 1
 	fi
 	exit 0
 }
 
-checagens
-pacotes
+checks
+packages
 dotfiles
-pastas
-resumo
+folders
+summary
