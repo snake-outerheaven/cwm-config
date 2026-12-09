@@ -1,0 +1,19 @@
+diff --git a/config.h b/config.h
+index 11b6ca7..e8ca37e 100644
+--- a/config.h
++++ b/config.h
+@@ -10,10 +10,10 @@ static const unsigned int systrayspacing = 2;   /* space between icons */
+ static const int systraypinningfailfirst = 1;   /* if pinning fails: 1 first monitor, 0 last */
+ static const int showsystray        = 1;        /* 0: no system tray */
+ static const int swallowfloating    = 0;        /* 1 means swallow floating windows by default */
+-static const unsigned int gappih    = 20;       /* horiz inner gap between windows */
+-static const unsigned int gappiv    = 10;       /* vert inner gap between windows */
+-static const unsigned int gappoh    = 10;       /* horiz outer gap between windows and screen edge */
+-static const unsigned int gappov    = 30;       /* vert outer gap between windows and screen edge */
++static const unsigned int gappih    = 6;        /* horiz inner gap between windows */
++static const unsigned int gappiv    = 6;        /* vert inner gap between windows */
++static const unsigned int gappoh    = 6;        /* horiz outer gap between windows and screen edge */
++static const unsigned int gappov    = 6;        /* vert outer gap between windows and screen edge */
+ static       int smartgaps          = 0;        /* 1 means no outer gap when there is only one window */
+ static const int showbar            = 1;        /* 0 means no bar */
+ static const int topbar             = 1;        /* 0 means bottom bar */

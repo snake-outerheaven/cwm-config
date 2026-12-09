@@ -14,6 +14,7 @@ The diffs that turn the upstream sources into the `src/dwm/` and `src/st/` trees
 | `dwm/dwm-togglefullscreen-6.3.diff` | Original togglefullscreen |
 | `dwm/dwm-systray-6.3.diff` | systray (bakkeby/patches version); 3 `dwm.c` hunks redone by hand (prototypes and `destroynotify`, because of swallow) and the 4 options in `config.h` |
 | `dwm/dwm-cyclelayouts-6.3.diff` | cyclelayouts (bakkeby/patches); keys `Alt+Ctrl+,` and `Alt+Ctrl+.` in `config.h` |
+| `dwm/dwm-gaps-like-i3.diff` | `config.h` only: every gap at 6 px, the same as `gaps inner 6` in the i3 config (was 20/10 inner, 10/30 outer) |
 
 hide_vacant_tags, movestack, scratchpad and autostart were written by hand; they are only in the combined diff.
 The combined diff does **not** include systray and cyclelayouts yet: apply both on top of it.
