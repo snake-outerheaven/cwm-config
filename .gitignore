@@ -1,7 +1,0 @@
-*~
-# files that cmus and copyq create on their own inside ~/.config
-# (a guard in case someone applies without --no-folding; only the config goes in the repo)
-cmus/.config/cmus/*
-!cmus/.config/cmus/rc
-copyq/.config/copyq/*
-!copyq/.config/copyq/calm.ini
