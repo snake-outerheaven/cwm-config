@@ -49,7 +49,7 @@ P_ICEWM="pcmanfm-qt flameshot picom redshift gsimplecal xarchiver viewnior galcu
 P_FONTES="go-fonts noto-fonts noto-cjk noto-emoji"
 P_TEMA="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
-P_EXTRAS="vim--no_x11 fastfetch curl lsblk"
+P_EXTRAS="vim fastfetch curl lsblk"
 
 FALHOU=""
 

@@ -27,7 +27,7 @@ sh install.sh       # instala e aplica (qualquer outro argumento só mostra o us
 | Fontes | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (acentos, asiático e emoji no Firefox) |
 | Tema | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
-| Extras | `vim--no_x11 fastfetch curl lsblk` |
+| Extras | `vim fastfetch curl lsblk` |
 
 `xterm`, `xcalc`, `xsetroot`, `xprop`, `xbacklight` e `sndioctl` já vêm na base. O PCManFM-Qt
 é a única versão do PCManFM no OpenBSD (`x11/lxqt/pcmanfm-qt`). Arquivo seu que estiver no
