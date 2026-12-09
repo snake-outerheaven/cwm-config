@@ -1,4 +1,4 @@
-# zathurarc - leitor de PDF na paleta calm (cinza), destaque azul Tango (sky blue)
+# zathurarc - PDF reader in the calm (gray) palette, Tango blue (sky blue) accent
 set font                   "Go Mono 10"
 set selection-clipboard    clipboard
 set recolor                true
@@ -21,4 +21,4 @@ set completion-highlight-bg "#729fcf"
 set completion-highlight-fg "#262626"
 set recolor-lightcolor     "#262626"
 set recolor-darkcolor      "#d4d4d4"
-# Ctrl+r liga e desliga o modo escuro do PDF
+# Ctrl+r toggles the PDF dark mode

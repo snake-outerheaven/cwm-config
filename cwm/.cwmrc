@@ -1,16 +1,16 @@
-# ~/.cwmrc - cwm completo e flutuante, paleta calm (cinza) com destaque azul Tango (sky blue)
-# Base: branch openbsd do my-dotfiles. Referência: cwmrc(5).
-# Teclas: 4 = Super, S = Shift, C = Ctrl, M = Alt
-# Recarregar depois de editar: Super+Shift+r  (testar antes: cwm -n -c ~/.cwmrc)
-# Sem scripts: tudo aqui e comando direto (pacotes: veja o install.sh).
+# ~/.cwmrc - full floating cwm, calm (gray) palette with Tango blue (sky blue) accent
+# Base: the openbsd branch of my-dotfiles. Reference: cwmrc(5).
+# Keys: 4 = Super, S = Shift, C = Ctrl, M = Alt
+# Reload after editing: Super+Shift+r  (test first: cwm -n -c ~/.cwmrc)
+# No scripts: everything here is a direct command (packages: see install.sh).
 
-# ---------------------------------------------------------------- aparência
+# ---------------------------------------------------------------- appearance
 fontname "Go Mono:pixelsize=12"
 borderwidth 1
-gap 6 6 6 6             # cima baixo esquerda direita (sem barra)
+gap 6 6 6 6             # top bottom left right (no bar)
 snapdist 10
-sticky yes              # janela nova nasce no grupo atual
-moveamount 6            # binds -big andam 10x isso: 60 px por tecla
+sticky yes              # new windows open in the current group
+moveamount 6            # -big binds move 10x this: 60 px per key
 
 color activeborder   "#729fcf"
 color inactiveborder "#585858"
@@ -22,53 +22,53 @@ color menufg         "#729fcf"
 color font           "#d4d4d4"
 color selfont        "#262626"
 
-# ---------------------------------------------------------------- regras
-autogroup 0 "copyq"             # grupo 0 = visível em todos
-autogroup 3 "firefox"           # navegador sempre no grupo III
-autogroup 4 "cmus,XTerm"        # música no grupo IV (xterm -name cmus)
+# ---------------------------------------------------------------- rules
+autogroup 0 "copyq"             # group 0 = visible in all
+autogroup 3 "firefox"           # browser always in group III
+autogroup 4 "cmus,XTerm"        # music in group IV (xterm -name cmus)
 
-# ---------------------------------------------------------------- menu de programas
-# Super+/  ou  botão do meio no fundo
+# ---------------------------------------------------------------- program menu
+# Super+/  or  middle click on the background
 command xterm    xterm
 command firefox  firefox
-command arquivos "xterm -e ranger"
-command musica   "xterm -name cmus -e cmus"
+command files    "xterm -e ranger"
+command music    "xterm -name cmus -e cmus"
 command htop     "xterm -e htop"
 
-# ---------------------------------------------------------------- teclado
-unbind-key all          # começa do zero: só vale o que está abaixo
+# ---------------------------------------------------------------- keyboard
+unbind-key all          # start from zero: only what is below counts
 
-# programas
+# programs
 bind-key 4-Return       terminal
-bind-key 4-d            menu-exec           # lançador do cwm: busca em todo o $PATH (sem dmenu)
-bind-key 4-Tab          menu-window         # janelas abertas, com busca
-bind-key 4-slash        menu-cmd            # menu "command" acima
-bind-key 4-w            menu-window         # busca janela pelo nome
-bind-key 4S-w           menu-window-hidden  # janelas escondidas
-bind-key 4-s            menu-ssh            # hosts do ~/.ssh/known_hosts
+bind-key 4-d            menu-exec           # cwm launcher: searches the whole $PATH (no dmenu)
+bind-key 4-Tab          menu-window         # open windows, with search
+bind-key 4-slash        menu-cmd            # "command" menu above
+bind-key 4-w            menu-window         # find a window by name
+bind-key 4S-w           menu-window-hidden  # hidden windows
+bind-key 4-s            menu-ssh            # hosts from ~/.ssh/known_hosts
 bind-key 4-v            "copyq toggle"
-bind-key 4-i            "sh -c 'notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | vol $(sndioctl -n output.level 2>/dev/null) | bat $(apm -l 2>/dev/null)%\"'"               # hora, data, volume e bateria (sem barra)
-bind-key 4-g            "sh -c 'notify-send -t 2000 \"Grupo $(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2)\"'"   # grupo atual (sem barra)
+bind-key 4-i            "sh -c 'notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | vol $(sndioctl -n output.level 2>/dev/null) | bat $(apm -l 2>/dev/null)%\"'"               # time, date, volume and battery (no bar)
+bind-key 4-g            "sh -c 'notify-send -t 2000 \"Group $(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2)\"'"   # current group (no bar)
 
-# janela
+# window
 bind-key 4S-q           window-close
 bind-key 4-f            window-fullscreen
 bind-key 4-m            window-maximize
 bind-key 4S-m           window-vmaximize
 bind-key 4-minus        window-hide
-bind-key 4-p            window-stick        # fixa em todos os grupos
-bind-key 4-n            window-menu-label   # dá um nome para achar no Super+w
-bind-key M-Tab          window-cycle-ingroup   # Alt+Tab, so no grupo atual
+bind-key 4-p            window-stick        # pin to all groups
+bind-key 4-n            window-menu-label   # give it a name to find with Super+w
+bind-key M-Tab          window-cycle-ingroup   # Alt+Tab, current group only
 bind-key MS-Tab         window-rcycle-ingroup
 
-# encaixar nas bordas (Super+h/j/k/l)
+# snap to the edges (Super+h/j/k/l)
 bind-key 4-h            window-snap-left
 bind-key 4-j            window-snap-down
 bind-key 4-k            window-snap-up
 bind-key 4-l            window-snap-right
 bind-key 4-c            window-snap-center
 
-# mover (Super+Shift+h/j/k/l) e redimensionar (Super+Ctrl+h/j/k/l)
+# move (Super+Shift+h/j/k/l) and resize (Super+Ctrl+h/j/k/l)
 bind-key 4S-h           window-move-left-big
 bind-key 4S-j           window-move-down-big
 bind-key 4S-k           window-move-up-big
@@ -78,7 +78,7 @@ bind-key 4C-j           window-resize-down-big
 bind-key 4C-k           window-resize-up-big
 bind-key 4C-l           window-resize-right-big
 
-# grupos I a IX (equivalem às áreas do i3)
+# groups I to IX (like i3 workspaces)
 bind-key 4-1 group-only-1
 bind-key 4-2 group-only-2
 bind-key 4-3 group-only-3
@@ -97,16 +97,16 @@ bind-key 4S-6 window-movetogroup-6
 bind-key 4S-7 window-movetogroup-7
 bind-key 4S-8 window-movetogroup-8
 bind-key 4S-9 window-movetogroup-9
-bind-key 4-grave        group-last          # volta ao grupo anterior (Super+`)
+bind-key 4-grave        group-last          # back to the previous group (Super+`)
 bind-key 4-Right        group-cycle
 bind-key 4-Left         group-rcycle
 
-# sessão
+# session
 bind-key 4S-x           "/usr/local/bin/i3lock -c 262626"
 bind-key 4S-r           restart
 bind-key 4S-e           quit
 
-# teclas do ThinkPad
+# ThinkPad keys
 bind-key XF86AudioRaiseVolume  "sndioctl -q output.level=+0.1"
 bind-key XF86AudioLowerVolume  "sndioctl -q output.level=-0.1"
 bind-key XF86AudioMute         "sndioctl -q output.mute=!"
@@ -117,9 +117,9 @@ bind-key 4-Print               "scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Dow
 
 # ---------------------------------------------------------------- mouse
 unbind-mouse all
-bind-mouse 4-1          window-move         # Super + esquerdo: move
-bind-mouse 4-3          window-resize       # Super + direito: redimensiona
-bind-mouse 4-2          window-lower        # Super + meio: manda para trás
-bind-mouse 1            menu-window         # clique esquerdo no fundo: janelas
-bind-mouse 2            menu-cmd            # botão do meio no fundo: programas
-bind-mouse 3            menu-group          # botão direito no fundo: grupos
+bind-mouse 4-1          window-move         # Super + left: move
+bind-mouse 4-3          window-resize       # Super + right: resize
+bind-mouse 4-2          window-lower        # Super + middle: send to back
+bind-mouse 1            menu-window         # left click on the background: windows
+bind-mouse 2            menu-cmd            # middle click on the background: programs
+bind-mouse 3            menu-group          # right click on the background: groups

@@ -1,18 +1,19 @@
 #!/bin/sh
-# ~/.xinitrc - sessao do cwm no OpenBSD (startx; o ~/.xsession do xenodm le este arquivo)
-# O cwm nao tem autostart: o que sobe com a sessao fica aqui.
-# Todo programa opcional tem guarda: se faltar, a sessao sobe do mesmo jeito.
+# ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
+# Shared by both window managers: everything that starts with the session lives here,
+# and the last line runs the one chosen with `sh install.sh cwm|i3`.
+# Every optional program is guarded: if it is missing, the session starts anyway.
 
-# barramento D-Bus da sessao (dunst e copyq precisam dele)
+# session D-Bus bus (dunst and copyq need it)
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null; then
 	eval "$(dbus-launch --sh-syntax --exit-with-session)"
 fi
 
-# cores do X (xterm, xclock...)
+# X colors (xterm, xclock...)
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
 
-# fundo: o ~/.fehbg que o feh grava ao escolher um wallpaper (feh --bg-fill imagem);
-# sem ele, ~/.wallpaper.png (o feh grava o ~/.fehbg nessa hora); sem nada, cinza liso
+# wallpaper: the ~/.fehbg that feh writes when you pick one (feh --bg-fill image);
+# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, plain gray
 if command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 	sh "$HOME/.fehbg"
 elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then
@@ -21,11 +22,17 @@ else
 	xsetroot -solid "#262626"
 fi
 
-# notificacoes e area de transferencia
+# notifications and clipboard
 command -v dunst >/dev/null && dunst &
 command -v copyq >/dev/null && copyq &
 
-# bloqueio apos 5 min parado; -no desliga o bloqueio pelo canto da tela
+# lock after 5 idle minutes; -no turns off locking from the screen corner
 [ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
 
-exec cwm
+# window manager: written by install.sh; cwm (in base) if unset or not installed
+wm=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/cwm-config/wm" 2>/dev/null)
+case "$wm" in
+i3) command -v i3 >/dev/null || wm=cwm ;;
+*)  wm=cwm ;;
+esac
+exec "$wm"

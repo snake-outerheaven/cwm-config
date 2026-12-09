@@ -1,6 +1,6 @@
 *~
-# arquivos que o cmus e o copyq criam sozinhos dentro do ~/.config
-# (protecao caso alguem aplique sem --no-folding; so a config entra no repo)
+# files that cmus and copyq create on their own inside ~/.config
+# (a guard in case someone applies without --no-folding; only the config goes in the repo)
 cmus/.config/cmus/*
 !cmus/.config/cmus/rc
 copyq/.config/copyq/*
