@@ -1,7 +1,0 @@
-# ~/.icewm/menu - menu Iniciar (icewm-menu(5))
-prog "Terminal"       utilities-terminal     xterm
-prog "Navegador"      firefox                firefox
-prog "Arquivos"       system-file-manager    pcmanfm-qt
-separator
-# os demais programas, gerados dos .desktop instalados
-menuprogreload "Aplicativos" folder 60 icewm-menu-fdo -t xterm
