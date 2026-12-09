@@ -1,8 +1,11 @@
 #!/bin/sh
 # ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
 # Shared by both window managers: everything that starts with the session lives here,
-# and the last line runs the one chosen with `sh install.sh cwm|i3`.
+# and the last line runs the one chosen with `sh install.sh cwm|i3|dwm`.
 # Every optional program is guarded: if it is missing, the session starts anyway.
+
+# dwm and st are built into ~/.local/bin by install.sh (so is dwm-status)
+export PATH="$HOME/.local/bin:$PATH"
 
 # session D-Bus bus (dunst and copyq need it)
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null; then
@@ -30,9 +33,10 @@ command -v copyq >/dev/null && copyq &
 [ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
 
 # window manager: written by install.sh; cwm (in base) if unset or not installed
-wm=$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/cwm-config/wm" 2>/dev/null)
+conf=${XDG_CONFIG_HOME:-$HOME/.config}
+wm=$(cat "$conf/wm-installer/wm" 2>/dev/null || cat "$conf/cwm-config/wm" 2>/dev/null)
 case "$wm" in
-i3) command -v i3 >/dev/null || wm=cwm ;;
-*)  wm=cwm ;;
+i3|dwm) command -v "$wm" >/dev/null || wm=cwm ;;
+*)      wm=cwm ;;
 esac
 exec "$wm"

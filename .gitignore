@@ -5,3 +5,8 @@ cmus/.config/cmus/*
 !cmus/.config/cmus/rc
 copyq/.config/copyq/*
 !copyq/.config/copyq/calm.ini
+
+# dwm and st build output (src/)
+*.o
+src/dwm/dwm
+src/st/st

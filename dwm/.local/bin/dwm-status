@@ -1,0 +1,130 @@
+#!/bin/sh
+# dwm-status - dwm bar on OpenBSD: cpu, memory, volume, battery and date
+# It also warns (notify-send/dunst) when the battery gets low: 15% and 5%.
+# Without a battery (a desktop like puff) the battery block and the warnings disappear.
+#
+# Usage:  dwm-status &     dwm starts it by itself (autostart in config.h)
+#         dwm-status -1    print the line once in the terminal, to test
+
+INTERVAL=5
+
+# --- battery -----------------------------------------------------------------
+battery_pct() {
+	pct=$(apm -l 2>/dev/null)
+	case "$pct" in ''|*[!0-9]*) pct= ;; esac
+	# apm with no answer or "unknown" (255): compute it from the ACPI sensors
+	if [ -z "$pct" ] || [ "$pct" -gt 100 ]; then
+		pct=
+		full=$(sysctl -n hw.sensors.acpibat0.watthour0 2>/dev/null | cut -d' ' -f1)
+		left=$(sysctl -n hw.sensors.acpibat0.watthour3 2>/dev/null | cut -d' ' -f1)
+		if [ -n "$full" ] && [ -n "$left" ]; then
+			pct=$(echo "$left $full" | awk '{ if ($2 > 0) printf "%d", $1 * 100 / $2 }')
+		fi
+	fi
+	printf '%s' "$pct"
+}
+
+on_ac() {
+	[ "$(apm -a 2>/dev/null)" = 1 ]
+}
+
+# decided once, at start: no battery reading means a desktop
+HAS_BATTERY=0
+[ -n "$(battery_pct)" ] && HAS_BATTERY=1
+
+# --- cpu: usage between two readings of kern.cp_time -------------------------
+# kern.cp_time = user,nice,sys,spin,intr,idle (cumulative counters)
+cp_time() {
+	sysctl -n kern.cp_time 2>/dev/null | tr ',' ' '
+}
+
+cpu_pct() {	# $1 = previous reading, $2 = current reading
+	echo "$1 $2" | awk '{
+		n = NF / 2; total = 0
+		for (i = 1; i <= n; i++) total += $(i + n) - $i
+		idle = $(2 * n) - $n
+		if (total > 0) printf "%d", 100 * (total - idle) / total
+		else printf "?"
+	}'
+}
+
+# --- memory: active / total, in MB --------------------------------------------
+memory() {
+	total=$(sysctl -n hw.physmem 2>/dev/null)
+	top -b -d1 2>/dev/null | awk '/^Memory:/ {
+		split($3, r, "/"); v = r[1] + 0; u = substr(r[1], length(r[1]))
+		if (u == "K") v = v / 1024; else if (u == "G") v = v * 1024
+		printf "%d", v
+	}' | {
+		read -r active
+		if [ -n "$active" ] && [ -n "$total" ]; then
+			printf 'mem %sM/%sM' "$active" "$((total / 1048576))"
+		else
+			printf 'mem ?'
+		fi
+	}
+}
+
+# --- volume -------------------------------------------------------------------
+volume() {
+	if [ "$(sndioctl -n output.mute 2>/dev/null)" = 1 ]; then
+		printf 'vol muted'
+		return
+	fi
+	level=$(sndioctl -n output.level 2>/dev/null)
+	if [ -n "$level" ]; then
+		printf 'vol %s%%' "$(echo "$level" | awk '{ printf "%d", $1 * 100 + 0.5 }')"
+	else
+		printf 'vol ?'
+	fi
+}
+
+# --- low battery warning (once per level, until it charges again) -------------
+warned=""	# "", "15" or "5"
+warn_battery() {	# $1 = pct
+	[ "$HAS_BATTERY" -eq 1 ] || return
+	[ -n "$1" ] || return
+	command -v notify-send >/dev/null || return
+	if on_ac || [ "$1" -gt 15 ]; then
+		warned=""
+		return
+	fi
+	if [ "$1" -le 5 ] && [ "$warned" != 5 ]; then
+		notify-send -u critical "Battery at $1%" "Plug it in now."
+		warned=5
+	elif [ "$1" -le 15 ] && [ -z "$warned" ]; then
+		notify-send -u normal "Battery at $1%" "Time to find a charger."
+		warned=15
+	fi
+}
+
+line() {	# $1 = cpu %, $2 = battery %
+	if [ "$HAS_BATTERY" -eq 0 ]; then
+		printf ' cpu %s%% | %s | %s | %s ' \
+		    "$1" "$(memory)" "$(volume)" "$(date '+%d/%m %H:%M')"
+		return
+	fi
+	plug=""
+	on_ac && plug="+"
+	printf ' cpu %s%% | %s | %s | bat %s%%%s | %s ' \
+	    "$1" "$(memory)" "$(volume)" "${2:-?}" "$plug" "$(date '+%d/%m %H:%M')"
+}
+
+before=$(cp_time)
+
+if [ "${1:-}" = "-1" ]; then
+	sleep 1
+	line "$(cpu_pct "$before" "$(cp_time)")" "$(battery_pct)"
+	echo
+	exit 0
+fi
+
+sleep 1
+while :; do
+	now=$(cp_time)
+	bat=$(battery_pct)
+	warn_battery "$bat"
+	xsetroot -name "$(line "$(cpu_pct "$before" "$now")" "$bat")"
+	before=$now
+	sleep "$INTERVAL"
+done

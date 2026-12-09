@@ -9,7 +9,7 @@
 # layout, use the i3-config-wizard
 #
 
-# Main modifier: Super (Mod4), as in cwm-config; the i3 default is Alt (Mod1)
+# Main modifier: Super (Mod4), as in cwm; the i3 default is Alt (Mod1)
 set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
@@ -106,7 +106,7 @@ bindsym $mod+Shift+Right move right
 bindsym $mod+h split h
 
 # split in vertical orientation
-# Super+v is taken by CopyQ (as in cwm-config): vertical split moves to Super+Shift+v
+# Super+v is taken by CopyQ (as in cwm): vertical split moves to Super+Shift+v
 bindsym $mod+Shift+v split v
 
 # enter fullscreen mode for the focused container
@@ -230,7 +230,7 @@ bar {
 default_border pixel 2
 default_floating_border pixel 2
 
-# Window colors: the same calm Tango palette as cwm-config
+# Window colors: the same calm Tango palette as cwm
 # class                 border  bg      text    indicator child
 client.focused          #729fcf #729fcf #262626 #3465a4   #729fcf
 client.focused_inactive #555753 #555753 #d4d4d4 #555753   #555753
@@ -239,10 +239,10 @@ client.urgent           #ef2929 #ef2929 #262626 #ef2929   #ef2929
 client.placeholder      #262626 #262626 #d4d4d4 #262626   #262626
 client.background       #262626
 
-# A small gap between windows, like "gap 6" in cwm-config (i3 has gaps since 4.22)
+# A small gap between windows, like "gap 6" in cwm (i3 has gaps since 4.22)
 gaps inner 6
 
-# Clipboard and lock, the same keys as cwm-config
+# Clipboard and lock, the same keys as cwm
 bindsym $mod+v exec --no-startup-id copyq toggle
 bindsym $mod+Shift+x exec --no-startup-id i3lock -c 262626
 
