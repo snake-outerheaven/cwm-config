@@ -1,5 +1,5 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3 or dwm
+# install.sh - installs the BSD desktop (OpenBSD; FreeBSD is experimental) with cwm, i3 or dwm
 #
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh i3        the same, with i3
@@ -9,7 +9,7 @@
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
 # Run it again with the other name to switch; the other WM's files stay linked (harmless).
 #
-# Scope: packages (doas pkg_add) and files in your $HOME.
+# Scope: packages (doas pkg_add on OpenBSD, doas pkg install on FreeBSD) and files in your $HOME.
 # It does not touch /etc, doas.conf, services, network or firmware: those are yours.
 
 set -u
@@ -45,56 +45,44 @@ run() {
 }
 
 # ---------------------------------------------------------------------------
+# 0. operating system: lib/openbsd.sh or lib/freebsd.sh defines the package lists
+#    and pkg_installed / pkg_install / os_checks
+# ---------------------------------------------------------------------------
+case "$(uname -s)" in
+OpenBSD) . "$REPO/lib/openbsd.sh" ;;
+FreeBSD) . "$REPO/lib/freebsd.sh" ;;
+*) warn "this installer is for OpenBSD (and, experimentally, FreeBSD) only"; exit 1 ;;
+esac
+
+# ---------------------------------------------------------------------------
 # 1. checks
 # ---------------------------------------------------------------------------
 checks() {
-	[ "$(uname -s)" = OpenBSD ] || { warn "this installer is for OpenBSD only"; exit 1; }
 	[ "$(id -u)" -ne 0 ] || { warn "run it as your user, not as root"; exit 1; }
-	command -v doas >/dev/null || { warn "doas is missing: set up /etc/doas.conf"; exit 1; }
+	os_checks
 }
 
 # ---------------------------------------------------------------------------
-# 2. packages: one program per job (names checked on openports.pl)
-#    cwm, xterm, xidle, xsetroot, xprop, xbacklight and sndioctl are already in base
+# 2. packages: one program per job; the lists and the installer are in lib/<os>.sh
 # ---------------------------------------------------------------------------
-P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
-P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
-P_THEME="gnome-themes-extra papirus-icon-theme"
-P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
-P_EXTRAS="vim fastfetch curl lsblk"
-case "$WM" in
-i3)  P_WM="i3 i3status dmenu" ;;
-dwm) P_WM="dmenu" ;;
-cwm) P_WM="" ;;
-esac
-
 FAILED=""
-
-# pkg_info -e pattern for a pkg_add name: "name" becomes "name-*" and
-# "name--flavor" becomes "name-*-flavor" (e.g. vim--no_x11 -> vim-*-no_x11)
-pattern() {
-	case "$1" in
-	*--?*)	echo "${1%%--*}-*-${1#*--}" ;;
-	*)	echo "$1-*" ;;
-	esac
-}
 
 packages() {
 	missing=""
 	for p in $P_WM $P_SESSION $P_FONTS $P_THEME $P_APPS $P_EXTRAS; do
-		pkg_info -e "$(pattern "$p")" >/dev/null 2>&1 || missing="$missing $p"
+		pkg_installed "$p" || missing="$missing $p"
 	done
 	if [ -z "$missing" ]; then
 		msg "packages: all installed"
 		return
 	fi
 	msg "packages to install:$missing"
-	# pkg_add goes on with the others if one fails; we check afterwards what was left out
+	# the installer goes on with the others if one fails; we check afterwards what was left out
 	# shellcheck disable=SC2086 # $missing must become several arguments
-	run doas pkg_add $missing || true
+	pkg_install $missing || true
 	[ "$DRYRUN" -eq 1 ] && return
 	for p in $missing; do
-		pkg_info -e "$(pattern "$p")" >/dev/null 2>&1 || FAILED="$FAILED $p"
+		pkg_installed "$p" || FAILED="$FAILED $p"
 	done
 }
 

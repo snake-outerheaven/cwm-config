@@ -187,3 +187,19 @@ dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
 | `Alt+Shift+x` / `Alt+Shift+q` | Lock / quit dwm |
 | `Super+Alt+0` / `Super+Alt+Shift+0` | Toggle gaps / default gaps |
 | `Alt` + left / middle / right drag | Move / toggle floating / resize |
+
+## FreeBSD (experimental, branch `freebsd`)
+
+`install.sh` now loads `lib/openbsd.sh` or `lib/freebsd.sh` by `uname -s`. The OpenBSD output is unchanged.
+The FreeBSD file is a draft: its package names are **not verified** (check with `pkg search`), and these still need work:
+
+| Topic | OpenBSD | FreeBSD |
+|---|---|---|
+| Idle lock | `xidle` (base) | `xss-lock` or similar; `x11/.xinitrc` still calls `xidle` |
+| Volume | `sndioctl` | `mixer(8)` |
+| Brightness | `xbacklight` (base) | `backlight(8)` or sysctl |
+| Suspend | `/etc/apm/suspend`, `apmd` | `zzz`, `devd`, `sysrc` |
+| Session | xenodm / `startx` | `startx` |
+| Fonts, themes | see `lib/openbsd.sh` | to pick (empty in `lib/freebsd.sh`) |
+
+Test in a VM first, not on the daily machine.
