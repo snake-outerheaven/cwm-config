@@ -7,8 +7,8 @@ OS_NAME=FreeBSD
 
 # On FreeBSD, cwm, xsetroot, xprop and xrdb are packages, not base; xidle does not exist
 # (xss-lock is the candidate); sndioctl is replaced by mixer(8) in base.
-P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs xsetroot xprop xrdb xss-lock"
-P_FONTS=""   # TODO: pick the font packages (go, noto) on FreeBSD
+P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock-color scrot feh xdg-utils xdg-user-dirs xbacklight xsetroot xprop xrdb xss-lock"
+P_FONTS="gofont-ttf noto-basic noto-emoji"   # go and noto confirmed in the ports tree; CJK: noto-jp/noto-kr/noto-sc variants, pick later
 P_THEME=""   # TODO: gnome-themes-extra and papirus-icon-theme equivalents
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
 P_EXTRAS="vim fastfetch curl"
