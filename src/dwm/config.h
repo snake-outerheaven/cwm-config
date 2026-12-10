@@ -98,11 +98,12 @@ static const char *clipcmd[]    = { "copyq", "toggle", NULL };
 static const char *printcmd[]  = { "scrot", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
 static const char *printacmd[] = { "scrot", "-s", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
 static const char *lockcmd[]   = { "/usr/local/bin/i3lock", "-c", "262626", NULL };
-static const char *volup[]     = { "sndioctl", "-q", "output.level=+0.1", NULL };
-static const char *voldown[]   = { "sndioctl", "-q", "output.level=-0.1", NULL };
-static const char *volmute[]   = { "sndioctl", "-q", "output.mute=!", NULL };
-static const char *luzup[]     = { "xbacklight", "-inc", "10", NULL };
-static const char *luzdown[]   = { "xbacklight", "-dec", "10", NULL };
+/* volume and brightness: wmi-* helpers in ~/.local/bin (bin package), OpenBSD or FreeBSD */
+static const char *volup[]     = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" up", NULL };
+static const char *voldown[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" down", NULL };
+static const char *volmute[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" mute", NULL };
+static const char *luzup[]     = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-brightness\" up", NULL };
+static const char *luzdown[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-brightness\" down", NULL };
 
 /* autostart: dwm starts these when it starts and stops them when it quits.
  * One command per line, each ending in NULL; the list ends with another NULL.

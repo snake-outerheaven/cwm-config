@@ -39,8 +39,21 @@ for WM in $WMS; do
 	pkg check -s >/dev/null 2>&1 && pass "3 pkg check -s (checksums)" || fail "3 pkg check -s reported problems"
 
 	# 4. binaries
-	for b in stow git dunst copyq xclip i3lock scrot feh xrdb xsetroot xprop xbacklight firefox ranger cmus htop mpv zathura vim fastfetch curl; do
+	# from the packages in lib/freebsd.sh (startx: xinit; notify-send: libnotify; dbus-launch: dbus)
+	for b in stow git dbus-launch dunst notify-send copyq xclip i3lock scrot feh xdg-open xdg-user-dirs-update \
+	    startx Xorg xterm xsetroot xprop xrdb xset xss-lock firefox cmus htop mpv zathura vim fastfetch curl; do
 		command -v "$b" >/dev/null 2>&1 && pass "4 binary: $b" || fail "4 binary missing: $b"
+	done
+	# py-ranger is a concurrent Python port: bin/ranger-3.x, plus bin/ranger for the default Python
+	# TODO(freebsd): unverified which of the two names the package installs
+	if command -v ranger >/dev/null 2>&1 || ls /usr/local/bin/ranger-3.* >/dev/null 2>&1; then
+		pass "4 binary: ranger"
+	else
+		fail "4 binary missing: ranger"
+	fi
+	# base tools the bin/ helpers use instead of sndioctl and xbacklight
+	for b in mixer backlight; do
+		command -v "$b" >/dev/null 2>&1 && pass "4 base: $b" || fail "4 base tool missing: $b"
 	done
 	case "$WM" in
 	cwm) command -v cwm >/dev/null || fail "4 cwm missing" ;;
@@ -73,6 +86,7 @@ for WM in $WMS; do
 		kill "$XPID" 2>/dev/null
 		[ "$WM" = dwm ] && make -C "$REPO/src/dwm" clean >/dev/null 2>&1
 	else
+		# xorg-vfbserver is the xvfb flavor of x11-servers/xorg-server (the old port was merged in 2022)
 		fail "6 Xvfb missing: doas pkg install xorg-vfbserver, then run again"
 	fi
 done

@@ -1,0 +1,24 @@
+#!/bin/sh
+# wmi-idle-lock - lock the screen with i3lock after 5 idle minutes (started by ~/.xinitrc)
+#   wmi-idle-lock &             runs until X ends
+
+LOCK=/usr/local/bin/i3lock
+[ -x "$LOCK" ] || exit 0
+
+case "$(uname -s)" in
+OpenBSD)
+	# xidle from base; -no turns off locking from the screen corner
+	# exec: the process stays named xidle, so `pkill -USR1 -x xidle` (README, apm suspend) still works
+	exec xidle -no -timeout 300 -program "$LOCK -c 262626" ;;
+FreeBSD)
+	# no xidle: the X screensaver timer fires after 300 s and xss-lock runs i3lock;
+	# -n keeps i3lock in the foreground so xss-lock knows when it is unlocked
+	# TODO(freebsd): unverified: the i3lock-color package installs its binary as i3lock
+	# (x11/i3lock-color), xss-lock works without logind (no suspend hook then), and
+	# xset is installed (not in lib/freebsd.sh: maybe pulled in by xorg-minimal)
+	command -v xss-lock >/dev/null || exit 0
+	xset s 300 300
+	exec xss-lock -- "$LOCK" -n -c 262626 ;;
+*)
+	exit 0 ;;
+esac

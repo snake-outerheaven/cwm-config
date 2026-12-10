@@ -88,11 +88,11 @@ packages() {
 
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder in the repo is a stow package
-#    the base is shared; the WM folder (cwm or i3) is added on top
+#    the base is shared (bin: the wmi-* helpers in ~/.local/bin); the WM folder is added on top
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-DOTS="$WM x11 dunst copyq gtk tmux cmus mpv zathura"
+DOTS="$WM bin x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 

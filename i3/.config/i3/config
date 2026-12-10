@@ -43,12 +43,13 @@ font pango:Go Mono 10
 #bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 #bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
-# On OpenBSD the volume belongs to sndio: sndioctl(1) from base, same 10% steps
+# Volume: wmi-volume helper in ~/.local/bin (bin package), 10% steps;
+# sndioctl(1)/xbacklight on OpenBSD, mixer(8)/backlight(8) on FreeBSD
 set $refresh_i3status pkill -USR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id sndioctl -q output.level=+0.1 && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id sndioctl -q output.level=-0.1 && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id sndioctl -q output.mute=! && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id sndioctl -q input.mute=! && $refresh_i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id "$HOME/.local/bin/wmi-volume" up && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id "$HOME/.local/bin/wmi-volume" down && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id "$HOME/.local/bin/wmi-volume" mute && $refresh_i3status
+bindsym XF86AudioMicMute exec --no-startup-id "$HOME/.local/bin/wmi-volume" micmute && $refresh_i3status
 
 # use these keys for focus, movement, and resize directions when reaching for
 # the arrows is not convenient
@@ -211,7 +212,8 @@ bindsym $mod+r mode "resize"
 # finds out, if available)
 bar {
         position top
-        status_command i3status
+        # FreeBSD reads its own i3status config (other modules); OpenBSD the default one
+        status_command [ "$(uname -s)" = FreeBSD ] && exec i3status -c ~/.config/i3status/config.freebsd; exec i3status
         font pango:Go Mono 10
         colors {
                 background #262626

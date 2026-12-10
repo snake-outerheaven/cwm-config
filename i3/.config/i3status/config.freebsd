@@ -1,0 +1,59 @@
+# i3status configuration file, FreeBSD.
+# see "man i3status" for documentation.
+#
+# Same bar as ./config (OpenBSD); only the modules that read the OS differ.
+# The i3 bar picks this file when uname -s is FreeBSD.
+# TODO(freebsd): unverified against i3status(1): cpu_temperature default path
+# (sysctl dev.cpu.N.temperature, needs coretemp(4) or amdtemp(4)), battery via
+# acpi sysctls, volume via OSS /dev/mixer.
+
+general {
+        output_format = "i3bar"
+        colors = true
+        interval = 5
+}
+
+order += "disk /home"
+order += "load"
+order += "cpu_temperature 0"
+order += "battery all"
+order += "volume master"
+order += "tztime local"
+
+disk "/home" {
+        format = "home %avail"
+}
+
+load {
+        format = "load %1min"
+}
+
+cpu_temperature 0 {
+        # no path: the default sysctl dev.cpu.0.temperature
+        format = "cpu %degrees°C"
+}
+
+battery all {
+        # on FreeBSD it reads acpi_battery(4) sysctls; turns red below 15%
+        format = "bat %percentage%status"
+        format_percentage = "%.00f%s"
+        format_down = "no battery"
+        status_chr = " +"
+        status_bat = ""
+        status_full = " full"
+        status_unk = ""
+        low_threshold = 15
+        threshold_type = "percentage"
+}
+
+volume master {
+        # OSS mixer(4)
+        format = "vol %volume"
+        format_muted = "vol muted"
+        device = "/dev/mixer"
+        mixer = "vol"
+}
+
+tztime local {
+        format = "%d/%m %H:%M"
+}

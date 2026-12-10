@@ -1,0 +1,27 @@
+#!/bin/sh
+# wmi-brightness - brightness keys for cwm, i3 and dwm, on OpenBSD and FreeBSD
+#   wmi-brightness up|down      10% steps
+
+usage() { printf 'usage: wmi-brightness up|down\n' >&2; exit 2; }
+[ $# -eq 1 ] || usage
+
+case "$(uname -s)" in
+OpenBSD)
+	# xbacklight from base, as the bindings always did
+	case "$1" in
+	up)   exec xbacklight -inc 10 ;;
+	down) exec xbacklight -dec 10 ;;
+	*)    usage ;;
+	esac ;;
+FreeBSD)
+	# backlight(8) from base; needs a backlight(9) driver (drm-kmod on Intel/AMD)
+	# TODO(freebsd): unverified on 15.0 (man page not checked): incr/decr syntax and
+	# whether a normal user may write /dev/backlight/* (maybe group video or a devfs rule)
+	case "$1" in
+	up)   exec backlight incr 10 ;;
+	down) exec backlight decr 10 ;;
+	*)    usage ;;
+	esac ;;
+*)
+	printf 'wmi-brightness: %s is not supported\n' "$(uname -s)" >&2; exit 1 ;;
+esac

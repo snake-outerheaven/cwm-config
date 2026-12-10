@@ -1,0 +1,31 @@
+#!/bin/sh
+# wmi-volume - volume keys for cwm, i3 and dwm, on OpenBSD and FreeBSD
+#   wmi-volume up|down|mute|micmute     10% steps; mute and micmute toggle
+
+usage() { printf 'usage: wmi-volume up|down|mute|micmute\n' >&2; exit 2; }
+[ $# -eq 1 ] || usage
+
+case "$(uname -s)" in
+OpenBSD)
+	# sndioctl(1) from base, as the bindings always did
+	case "$1" in
+	up)   exec sndioctl -q output.level=+0.1 ;;
+	down) exec sndioctl -q output.level=-0.1 ;;
+	mute) exec sndioctl -q output.mute=! ;;
+	micmute) exec sndioctl -q input.mute=! ;;
+	*)    usage ;;
+	esac ;;
+FreeBSD)
+	# mixer(8) from base, new syntax since FreeBSD 14 (control.property=value, 0.0-1.0)
+	# TODO(freebsd): unverified on 15.0 (man page not checked): relative +/- values and mute=toggle
+	case "$1" in
+	up)   mixer vol.volume=+0.10 >/dev/null ;;
+	down) mixer vol.volume=-0.10 >/dev/null ;;
+	mute) mixer vol.mute=toggle >/dev/null ;;
+	# TODO(freebsd): unverified: recording control name (rec, mic) depends on the card
+	micmute) mixer rec.mute=toggle >/dev/null ;;
+	*)    usage ;;
+	esac ;;
+*)
+	printf 'wmi-volume: %s is not supported\n' "$(uname -s)" >&2; exit 1 ;;
+esac

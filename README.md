@@ -54,7 +54,8 @@ Each folder is a stow package, except `src/`. The base is shared; one folder per
 | `cwm` | `~/.cwmrc` | cwm: look, groups, menus and **every key** |
 | `i3` | `~/.config/i3/config`, `~/.config/i3status/config` | i3 and its bar |
 | `dwm` | `~/.local/bin/dwm-status` | The dwm bar (cpu, memory, volume, battery, date) |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
+| `bin` | `~/.local/bin/wmi-volume`, `wmi-brightness`, `wmi-idle-lock` | Volume, brightness and idle lock for every WM, on OpenBSD and FreeBSD |
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | The session (D-Bus, wallpaper, dunst, copyq, idle lock, then the WM) and the xterm colors |
 | `dunst` | `~/.config/dunst/dunstrc` | Notifications |
 | `copyq` | `~/.config/copyq/calm.ini` | Theme; apply once with `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | GTK apps in dark Adwaita with Papirus icons |
@@ -77,7 +78,7 @@ Undo a package: `stow -D cwm`.
 `~/.wallpaper.png` if present; with neither, the background is plain gray via `xsetroot` (from base).
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
-**Auto lock:** xidle runs `i3lock` after 5 idle minutes, in every WM.
+**Auto lock:** `wmi-idle-lock` (xidle on OpenBSD) runs `i3lock` after 5 idle minutes, in every WM.
 To lock before suspending too (lid closed, `zzz`), that needs `/etc`, so it is optional and by hand:
 
 ```sh
@@ -190,16 +191,64 @@ dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
 
 ## FreeBSD (experimental, branch `freebsd`)
 
-`install.sh` now loads `lib/openbsd.sh` or `lib/freebsd.sh` by `uname -s`. The OpenBSD output is unchanged.
-The FreeBSD file is a draft: its package names are **not verified** (check with `pkg search`), and these still need work:
+`install.sh` loads `lib/openbsd.sh` or `lib/freebsd.sh` by `uname -s`; on OpenBSD nothing changes.
+On FreeBSD 15 it installs with `doas pkg install`. The package names come from the ports tree
+(freshports.org and cgit.freebsd.org, December 2026), not from a running system yet, so check them first:
 
-| Topic | OpenBSD | FreeBSD |
+```sh
+sh lib/freebsd-check.sh     # prints MISSING for any name pkg does not know (no root, after pkg update)
+sh lib/freebsd-test.sh cwm  # installs and tests everything: names, deps, binaries, dwm/st build, Xvfb
+```
+
+| OpenBSD | FreeBSD | Note |
 |---|---|---|
-| Idle lock | `xidle` (base) | `xss-lock` or similar; `x11/.xinitrc` still calls `xidle` |
-| Volume | `sndioctl` | `mixer(8)` |
-| Brightness | `xbacklight` (base) | `backlight(8)` or sysctl |
-| Suspend | `/etc/apm/suspend`, `apmd` | `zzz`, `devd`, `sysrc` |
-| Session | xenodm / `startx` | `startx` |
-| Fonts, themes | see `lib/openbsd.sh` | to pick (empty in `lib/freebsd.sh`) |
+| `i3lock` | `i3lock-color` | Also installs `bin/i3lock`; it conflicts with `deskutils/i3lock` |
+| `i3status` | `i3status` | Port is now `deskutils/i3status` |
+| `ranger` | `py312-ranger` | Name follows the default Python (3.12 since June 2026); origin `sysutils/py-ranger` |
+| `go-fonts` | `gofont-ttf` | |
+| `noto-fonts noto-cjk` | `noto-basic noto-sc` | `noto-sc` is Noto CJK with Simplified Chinese first; it also covers Japanese and Korean |
+| `lsblk` | (none) | Use `geom disk list` or `gpart show` (base) |
+| `xterm xsetroot xprop xrdb xset` (base) | same names | Packages on FreeBSD |
+| `cwm` (base) | `cwm` | |
+| `xidle` (base) | `xss-lock` + `xset` | `wmi-idle-lock` picks the right one |
+| `sndioctl`, `xbacklight` (base) | `mixer(8)`, `backlight(8)` (base) | `wmi-volume`, `wmi-brightness` |
+| xenodm | `xorg-minimal` (Xorg, xinit, xauth, libinput) | Start with `startx` |
+| (kernel) | `drm-kmod` | amdgpu, i915 and radeonkms modules, plus GPU firmware |
+
+### By hand, once, as root (FreeBSD)
+
+The installer never touches `/etc`. These are the FreeBSD steps it leaves to you; replace `neo` with your user.
+
+```sh
+# doas: the installer needs it (FreeBSD has no doas in base)
+pkg install doas
+echo 'permit :wheel' > /usr/local/etc/doas.conf
+pw groupmod wheel -m neo
+
+# graphics: user in the video group, and the DRM module loaded at boot
+pw groupmod video -m neo
+sysrc kld_list+=amdgpu          # current AMD, e.g. RX 6600; Intel: i915kms; older AMD: radeonkms
+service kld restart             # or reboot
+
+# D-Bus (dunst, copyq and firefox use it)
+sysrc dbus_enable=YES
+service dbus start
+```
+
+Then log in on the console and run `startx`: `~/.xinitrc` starts the session and the chosen WM.
+There is no xenodm step; for automatic `startx` at login, add it to your shell profile yourself.
+
+Suspend (`zzz` is in base; the lid needs a sysctl):
+
+```sh
+sysctl hw.acpi.lid_switch_state=S3
+echo 'hw.acpi.lid_switch_state=S3' >> /etc/sysctl.conf
+```
+
+Not done yet, and marked `TODO(freebsd)` in the files:
+
+- Locking before suspend: OpenBSD uses `/etc/apm/suspend`; on FreeBSD `/etc/rc.suspend` (or a devd rule) is the candidate, untested.
+- `backlight(8)` as a normal user may need a devfs rule; the `mixer(8)` `+0.10`/`toggle` syntax is unchecked on 15.
+- The `doas.conf` above has no `persist`: the `security/doas` port may not support it (`security/opendoas` does).
 
 Test in a VM first, not on the daily machine.

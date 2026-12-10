@@ -1,5 +1,5 @@
 #!/bin/sh
-# dwm-status - dwm bar on OpenBSD: cpu, memory, volume, battery and date
+# dwm-status - dwm bar on OpenBSD and FreeBSD: cpu, memory, volume, battery and date
 # It also warns (notify-send/dunst) when the battery gets low: 15% and 5%.
 # Without a battery (a desktop like puff) the battery block and the warnings disappear.
 #
@@ -7,9 +7,18 @@
 #         dwm-status -1    print the line once in the terminal, to test
 
 INTERVAL=5
+OS=$(uname -s)
 
 # --- battery -----------------------------------------------------------------
 battery_pct() {
+	if [ "$OS" = FreeBSD ]; then
+		# acpi_battery(4): percent of all batteries, -1 with none
+		# TODO(freebsd): unverified on 15.0: hw.acpi.battery.life (-1 or missing without a battery)
+		pct=$(sysctl -n hw.acpi.battery.life 2>/dev/null)
+		case "$pct" in ''|*[!0-9]*) pct= ;; esac
+		printf '%s' "$pct"
+		return
+	fi
 	pct=$(apm -l 2>/dev/null)
 	case "$pct" in ''|*[!0-9]*) pct= ;; esac
 	# apm with no answer or "unknown" (255): compute it from the ACPI sensors
@@ -25,7 +34,12 @@ battery_pct() {
 }
 
 on_ac() {
-	[ "$(apm -a 2>/dev/null)" = 1 ]
+	if [ "$OS" = FreeBSD ]; then
+		# TODO(freebsd): unverified on 15.0: hw.acpi.acline (1 on AC)
+		[ "$(sysctl -n hw.acpi.acline 2>/dev/null)" = 1 ]
+	else
+		[ "$(apm -a 2>/dev/null)" = 1 ]
+	fi
 }
 
 # decided once, at start: no battery reading means a desktop
@@ -33,7 +47,8 @@ HAS_BATTERY=0
 [ -n "$(battery_pct)" ] && HAS_BATTERY=1
 
 # --- cpu: usage between two readings of kern.cp_time -------------------------
-# kern.cp_time = user,nice,sys,spin,intr,idle (cumulative counters)
+# OpenBSD: user,nice,sys,spin,intr,idle; FreeBSD: user nice sys intr idle
+# (cumulative counters; idle is last on both, which is all cpu_pct needs)
 cp_time() {
 	sysctl -n kern.cp_time 2>/dev/null | tr ',' ' '
 }
@@ -51,6 +66,18 @@ cpu_pct() {	# $1 = previous reading, $2 = current reading
 # --- memory: active / total, in MB --------------------------------------------
 memory() {
 	total=$(sysctl -n hw.physmem 2>/dev/null)
+	if [ "$OS" = FreeBSD ]; then
+		# active pages, like the "Real: active" that top shows on OpenBSD
+		# TODO(freebsd): unverified on 15.0: vm.stats.vm.v_active_count and hw.pagesize
+		pages=$(sysctl -n vm.stats.vm.v_active_count 2>/dev/null)
+		psize=$(sysctl -n hw.pagesize 2>/dev/null)
+		if [ -n "$pages" ] && [ -n "$psize" ] && [ -n "$total" ]; then
+			printf 'mem %sM/%sM' "$((pages * psize / 1048576))" "$((total / 1048576))"
+		else
+			printf 'mem ?'
+		fi
+		return
+	fi
 	top -b -d1 2>/dev/null | awk '/^Memory:/ {
 		split($3, r, "/"); v = r[1] + 0; u = substr(r[1], length(r[1]))
 		if (u == "K") v = v / 1024; else if (u == "G") v = v * 1024
@@ -67,11 +94,20 @@ memory() {
 
 # --- volume -------------------------------------------------------------------
 volume() {
-	if [ "$(sndioctl -n output.mute 2>/dev/null)" = 1 ]; then
+	if [ "$OS" = FreeBSD ]; then
+		# mixer(8): "vol.mute=0" and "vol.volume=0.75:0.75" (left:right, 0.0-1.0)
+		# TODO(freebsd): unverified on 15.0: the output format of mixer -o
+		if [ "$(mixer -o vol.mute 2>/dev/null | cut -d= -f2)" = 1 ]; then
+			printf 'vol muted'
+			return
+		fi
+		level=$(mixer -o vol.volume 2>/dev/null | cut -d= -f2 | cut -d: -f1)
+	elif [ "$(sndioctl -n output.mute 2>/dev/null)" = 1 ]; then
 		printf 'vol muted'
 		return
+	else
+		level=$(sndioctl -n output.level 2>/dev/null)
 	fi
-	level=$(sndioctl -n output.level 2>/dev/null)
 	if [ -n "$level" ]; then
 		printf 'vol %s%%' "$(echo "$level" | awk '{ printf "%d", $1 * 100 + 0.5 }')"
 	else

@@ -46,6 +46,11 @@
 #include <sys/sysctl.h>
 #include <kvm.h>
 #endif /* __OpenBSD */
+#ifdef __FreeBSD__
+#include <sys/param.h>
+#include <sys/sysctl.h>
+#include <sys/user.h>
+#endif /* __FreeBSD__ */
 
 #include "drw.h"
 #include "util.h"
@@ -2708,7 +2713,7 @@ winpid(Window w)
 	if (result == (pid_t)-1)
 		result = 0;
 #endif /* __linux__ */
-#ifdef __OpenBSD__
+#if defined(__OpenBSD__) || defined(__FreeBSD__)
 	Atom type;
 	int format;
 	unsigned long len, bytes;
@@ -2721,7 +2726,7 @@ winpid(Window w)
 	ret = *(pid_t*)prop;
 	XFree(prop);
 	result = ret;
-#endif /* __OpenBSD__ */
+#endif /* __OpenBSD__ || __FreeBSD__ */
 
 	return result;
 }
@@ -2757,6 +2762,16 @@ getparentprocess(pid_t p)
 		v = kp->p_ppid;
 	kvm_close(kd);	/* without this, every new window leaked a kvm_t */
 #endif /* __OpenBSD__ */
+#ifdef __FreeBSD__
+	/* kern.proc.pid.<p>: one struct kinfo_proc, no libkvm needed */
+	/* TODO(freebsd): unverified, not yet compiled on FreeBSD 15 */
+	int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, (int)p };
+	struct kinfo_proc kp;
+	size_t len = sizeof(kp);
+
+	if (sysctl(mib, 4, &kp, &len, NULL, 0) == 0 && len == sizeof(kp))
+		v = kp.ki_ppid;
+#endif /* __FreeBSD__ */
 
 
 	return (pid_t)v;

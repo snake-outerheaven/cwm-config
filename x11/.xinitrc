@@ -1,10 +1,10 @@
 #!/bin/sh
-# ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
+# ~/.xinitrc - X session on OpenBSD and FreeBSD (startx; xenodm's ~/.xsession reads this file)
 # Shared by both window managers: everything that starts with the session lives here,
 # and the last line runs the one chosen with `sh install.sh cwm|i3|dwm`.
 # Every optional program is guarded: if it is missing, the session starts anyway.
 
-# dwm and st are built into ~/.local/bin by install.sh (so is dwm-status)
+# dwm and st are built into ~/.local/bin by install.sh (dwm-status and the wmi-* helpers are stowed there)
 export PATH="$HOME/.local/bin:$PATH"
 
 # session D-Bus bus (dunst and copyq need it)
@@ -29,8 +29,8 @@ fi
 command -v dunst >/dev/null && dunst &
 command -v copyq >/dev/null && copyq &
 
-# lock after 5 idle minutes; -no turns off locking from the screen corner
-[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
+# lock after 5 idle minutes: xidle on OpenBSD, xss-lock on FreeBSD (see wmi-idle-lock)
+command -v wmi-idle-lock >/dev/null && wmi-idle-lock &
 
 # window manager: written by install.sh; cwm (in base) if unset or not installed
 conf=${XDG_CONFIG_HOME:-$HOME/.config}

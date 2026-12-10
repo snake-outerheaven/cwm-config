@@ -113,8 +113,8 @@ static const char *const autostart[] = {
 	LIBEXEC "dwm-status", NULL,
 	"dunst", "-config", SHARE "dunstrc", NULL,
 	"copyq", NULL,
-	/* lock after 5 idle minutes; -no = no lock corner; SIGUSR1 locks at once */
-	"xidle", "-no", "-timeout", "300", "-program", "/usr/local/bin/i3lock -c 2e3436", NULL,
+	/* lock after 5 idle minutes: wmi-idle-lock (xidle on OpenBSD) */
+	"/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-idle-lock\"", NULL,
 	NULL
 };
 
