@@ -1,4 +1,4 @@
-! ~/.Xresources - calm (gray) background with Tango ANSI colors and a blue (sky blue) accent for xterm and base X programs
+! ~/.Xresources - calm (gray) background with Tango ANSI colors and a red (scarlet red) accent for xterm and base X programs
 ! Loaded by ~/.xinitrc (xrdb -merge). Try changes with: xrdb -merge ~/.Xresources
 
 ! --- xterm ---
@@ -17,11 +17,11 @@ XTerm*cursorBlink:     false
 ! --- colors (calm) ---
 *.background:  #262626
 *.foreground:  #d4d4d4
-*.cursorColor: #729fcf
+*.cursorColor: #ef2929
 XTerm*background:  #262626
 XTerm*foreground:  #d4d4d4
-XTerm*cursorColor: #729fcf
-! 16 ANSI colors: Tango palette (the sky blue accent #729fcf is color 12), on the calm background
+XTerm*cursorColor: #ef2929
+! 16 ANSI colors: Tango palette (the scarlet red accent #ef2929 is color 9), on the calm background
 *.color0:   #262626
 *.color1:   #cc0000
 *.color2:   #4e9a06
@@ -41,6 +41,6 @@ XTerm*cursorColor: #729fcf
 
 ! --- xclock (the base clock) ---
 XClock*background: #262626
-XClock*foreground: #729fcf
-XClock*hands:      #729fcf
+XClock*foreground: #ef2929
+XClock*hands:      #ef2929
 XClock*highlight:  #ffffff

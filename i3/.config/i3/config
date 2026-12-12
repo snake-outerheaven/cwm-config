@@ -74,7 +74,7 @@ bindsym $mod+Return exec i3-sensible-terminal
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=10" -nb "#262626" -nf "#d4d4d4" -sb "#729fcf" -sf "#262626"
+bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=10" -nb "#262626" -nf "#d4d4d4" -sb "#ef2929" -sf "#262626"
 # A more modern dmenu replacement is rofi:
 # bindsym $mod+d exec "rofi -modi drun,run -show drun"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -222,7 +222,7 @@ bar {
                 statusline #d4d4d4
                 separator  #555753
                 #                  border  bg      text
-                focused_workspace  #729fcf #729fcf #262626
+                focused_workspace  #ef2929 #ef2929 #262626
                 active_workspace   #555753 #555753 #d4d4d4
                 inactive_workspace #262626 #262626 #888a85
                 urgent_workspace   #ef2929 #ef2929 #262626
@@ -236,7 +236,7 @@ default_floating_border pixel 2
 
 # Window colors: the same calm Tango palette as cwm
 # class                 border  bg      text    indicator child
-client.focused          #729fcf #729fcf #262626 #3465a4   #729fcf
+client.focused          #ef2929 #ef2929 #262626 #cc0000   #ef2929
 client.focused_inactive #555753 #555753 #d4d4d4 #555753   #555753
 client.unfocused        #262626 #262626 #888a85 #262626   #262626
 client.urgent           #ef2929 #ef2929 #262626 #ef2929   #ef2929

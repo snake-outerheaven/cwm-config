@@ -8,10 +8,10 @@
     scale = 0
     notification_limit = 0
 
-    ### Calm (gray) palette, Tango blue (sky blue) accent ###
+    ### Calm (gray) palette, Tango red (scarlet red) accent ###
     font = Go Mono 10
     frame_width = 1
-    frame_color = "#729fcf"
+    frame_color = "#ef2929"
     separator_color = frame
     corner_radius = 4
 

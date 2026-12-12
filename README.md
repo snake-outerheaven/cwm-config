@@ -6,7 +6,7 @@ An OpenBSD desktop with a choice of three window managers on one shared base:
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
 - **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
 
-All three use the **calm** palette: gray (`#d4d4d4` on `#262626`) with a Tango blue accent (Sky Blue 1, `#729fcf`).
+All three use the **calm** palette: gray (`#d4d4d4` on `#262626`) with a Tango red accent (Scarlet Red 1, `#ef2929`).
 The terminal uses the 16 Tango ANSI colors.
 
 **Rule:** everything lives in `$HOME` and is applied with `stow`. Nothing is installed outside `$HOME`
