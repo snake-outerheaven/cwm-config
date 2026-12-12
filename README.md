@@ -205,6 +205,7 @@ sh lib/freebsd-test.sh cwm  # installs and tests everything: names, deps, binari
 | `i3lock` | `i3lock-color` | Also installs `bin/i3lock`; it conflicts with `deskutils/i3lock` |
 | `i3status` | `i3status` | Port is now `deskutils/i3status` |
 | `ranger` | `py312-ranger` | Name follows the default Python (3.12 since June 2026); origin `sysutils/py-ranger` |
+| (FreeBSD only) | `pcmanfm nsxiv libreoffice mixertui` | File manager, image viewer, office suite, sound mixer (TUI); LibreOffice in Portuguese is a separate package |
 | `go-fonts` | `gofont-ttf` | |
 | `noto-fonts noto-cjk` | `noto-basic noto-sc` | `noto-sc` is Noto CJK with Simplified Chinese first; it also covers Japanese and Korean |
 | `lsblk` | (none) | Use `geom disk list` or `gpart show` (base) |

@@ -20,7 +20,9 @@ P_FONTS="gofont-ttf noto-basic noto-sc noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"
 # ranger is a Python port: its name follows the default Python (3.12 since 2026-06-24);
 # if `pkg search` does not find it, `pkg install sysutils/py-ranger` takes the origin instead
-P_APPS="firefox py312-ranger cmus htop mpv zathura zathura-pdf-mupdf"
+# desktop apps: file manager, image viewer, office suite, sound mixer (TUI)
+# Portuguese for LibreOffice is a separate package: pkg search libreoffice | grep pt_BR
+P_APPS="firefox py312-ranger cmus htop mpv zathura zathura-pdf-mupdf pcmanfm nsxiv libreoffice mixertui"
 P_EXTRAS="vim fastfetch curl"
 case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;

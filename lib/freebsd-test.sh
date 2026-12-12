@@ -41,7 +41,7 @@ for WM in $WMS; do
 	# 4. binaries
 	# from the packages in lib/freebsd.sh (startx: xinit; notify-send: libnotify; dbus-launch: dbus)
 	for b in stow git dbus-launch dunst notify-send copyq xclip i3lock scrot feh xdg-open xdg-user-dirs-update \
-	    startx Xorg xterm xsetroot xprop xrdb xset xss-lock firefox cmus htop mpv zathura vim fastfetch curl; do
+	    startx Xorg xterm xsetroot xprop xrdb xset xss-lock firefox cmus htop mpv zathura pcmanfm nsxiv libreoffice mixertui vim fastfetch curl; do
 		command -v "$b" >/dev/null 2>&1 && pass "4 binary: $b" || fail "4 binary missing: $b"
 	done
 	# py-ranger is a concurrent Python port: bin/ranger-3.x, plus bin/ranger for the default Python
