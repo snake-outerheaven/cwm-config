@@ -6,15 +6,15 @@
 # OpenBSD base -> FreeBSD:   xterm, xsetroot, xprop, xrdb, xset, cwm: packages here
 #                            xidle: xss-lock (+ xset), see bin/.local/bin/wmi-idle-lock
 #                            sndioctl: mixer(8) (base), xbacklight: backlight(8) (base), see bin/
-#                            xenodm: startx (xinit, pulled in by xorg-minimal)
+#                            xenodm: startx (xinit, pulled in by xorg)
 #                            lsblk: no package; geom(8)/gpart(8) are in base
 
 OS_NAME=FreeBSD
 
 # i3lock-color installs bin/i3lock (x11/i3lock-color; it conflicts with deskutils/i3lock)
-# xorg-minimal = xorg-server + xinit + xauth + xf86-input-libinput + xf86-video-vesa
+# xorg = xorg-server + xinit + xauth + xf86-input-libinput + xf86-video-vesa
 # drm-kmod: metaport for the amdgpu/i915/radeonkms kernel modules; loading them needs /etc (README)
-P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock-color scrot feh xdg-utils xdg-user-dirs xorg-minimal xinit drm-kmod xterm xsetroot xprop xrdb xset xss-lock"
+P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock-color scrot feh xdg-utils xdg-user-dirs xorg xinit drm-kmod xterm xsetroot xprop xrdb xset xss-lock"
 # noto-sc: Noto Sans/Serif CJK (the SC fonts carry the Japanese and Korean glyphs too)
 P_FONTS="gofont-ttf noto-basic noto-sc noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"

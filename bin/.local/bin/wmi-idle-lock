@@ -15,7 +15,7 @@ FreeBSD)
 	# -n keeps i3lock in the foreground so xss-lock knows when it is unlocked
 	# TODO(freebsd): unverified: the i3lock-color package installs its binary as i3lock
 	# (x11/i3lock-color), xss-lock works without logind (no suspend hook then), and
-	# xset is installed (not in lib/freebsd.sh: maybe pulled in by xorg-minimal)
+	# xset is installed (not in lib/freebsd.sh: also pulled in by xorg)
 	command -v xss-lock >/dev/null || exit 0
 	xset s 300 300
 	exec xss-lock -- "$LOCK" -n -c 262626 ;;

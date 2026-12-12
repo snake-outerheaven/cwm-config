@@ -212,7 +212,7 @@ sh lib/freebsd-test.sh cwm  # installs and tests everything: names, deps, binari
 | `cwm` (base) | `cwm` | |
 | `xidle` (base) | `xss-lock` + `xset` | `wmi-idle-lock` picks the right one |
 | `sndioctl`, `xbacklight` (base) | `mixer(8)`, `backlight(8)` (base) | `wmi-volume`, `wmi-brightness` |
-| xenodm | `xorg-minimal` (Xorg, xinit, xauth, libinput) | Start with `startx` |
+| xenodm | `xorg` (the full X.Org meta-package) | Start with `startx` |
 | (kernel) | `drm-kmod` | amdgpu, i915 and radeonkms modules, plus GPU firmware |
 
 ### By hand, once, as root (FreeBSD)
