@@ -9,8 +9,8 @@
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
 # Run it again with the other name to switch; the other WM's files stay linked (harmless).
 #
-# Scope: packages (doas pkg_add on OpenBSD, doas pkg install on FreeBSD) and files in your $HOME.
-# It does not touch /etc, doas.conf, services, network or firmware: those are yours.
+# Scope: packages (doas pkg_add on OpenBSD, sudo pkg install on FreeBSD) and files in your $HOME.
+# It does not touch /etc, doas.conf/sudoers, services, network or firmware: those are yours.
 
 set -u
 

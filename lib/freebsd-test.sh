@@ -3,7 +3,7 @@
 #   sh lib/freebsd-test.sh [cwm|i3|dwm ...]     (default: all three)
 # Stages, per WM:  1 names exist   2 dependencies resolve (pkg install -n)   3 install
 #                  4 binaries run (--version/-v or exist)   5 dwm and st build   6 session starts under Xvfb
-# It installs packages with doas (that is the point of the test). It never touches /etc.
+# It installs packages with sudo (that is the point of the test). It never touches /etc.
 # Output: PASS/FAIL lines and a final count. Paste the FAIL lines back to fix the lists.
 
 [ "$(uname -s)" = FreeBSD ] || { echo "run this on FreeBSD" >&2; exit 1; }
@@ -29,11 +29,11 @@ for WM in $WMS; do
 
 	# 2. dependencies resolve, nothing installed yet
 	# shellcheck disable=SC2086
-	if doas pkg install -n -y $EXIST >/dev/null 2>&1; then pass "2 dependencies resolve"; else fail "2 pkg install -n failed (conflict or missing dependency)"; fi
+	if sudo pkg install -n -y $EXIST >/dev/null 2>&1; then pass "2 dependencies resolve"; else fail "2 pkg install -n failed (conflict or missing dependency)"; fi
 
 	# 3. install, one by one so that one failure does not hide the others
 	for p in $EXIST; do
-		if pkg info -e "$p" >/dev/null 2>&1 || doas pkg install -y "$p" >/dev/null 2>&1; then :; else fail "3 install: $p"; fi
+		if pkg info -e "$p" >/dev/null 2>&1 || sudo pkg install -y "$p" >/dev/null 2>&1; then :; else fail "3 install: $p"; fi
 	done
 	pass "3 install stage finished"
 	pkg check -s >/dev/null 2>&1 && pass "3 pkg check -s (checksums)" || fail "3 pkg check -s reported problems"
@@ -87,7 +87,7 @@ for WM in $WMS; do
 		[ "$WM" = dwm ] && make -C "$REPO/src/dwm" clean >/dev/null 2>&1
 	else
 		# xorg-vfbserver is the xvfb flavor of x11-servers/xorg-server (the old port was merged in 2022)
-		fail "6 Xvfb missing: doas pkg install xorg-vfbserver, then run again"
+		fail "6 Xvfb missing: sudo pkg install xorg-vfbserver, then run again"
 	fi
 done
 echo "=== done: $FAILS FAIL ==="

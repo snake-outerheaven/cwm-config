@@ -30,7 +30,7 @@ esac
 
 os_checks() {
 	warn "FreeBSD support is experimental: package names are checked in the ports tree, not on a system yet"
-	command -v doas >/dev/null || { warn "doas is missing: pkg install doas and set up /usr/local/etc/doas.conf (README)"; exit 1; }
+	command -v sudo >/dev/null || { warn "sudo is missing: pkg install sudo and allow the wheel group with visudo (README)"; exit 1; }
 }
 
 pkg_installed() {
@@ -38,5 +38,5 @@ pkg_installed() {
 }
 
 pkg_install() {
-	run doas pkg install -y "$@"
+	run sudo pkg install -y "$@"
 }

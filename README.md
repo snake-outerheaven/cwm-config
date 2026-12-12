@@ -192,7 +192,7 @@ dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
 ## FreeBSD (experimental, branch `freebsd`)
 
 `install.sh` loads `lib/openbsd.sh` or `lib/freebsd.sh` by `uname -s`; on OpenBSD nothing changes.
-On FreeBSD 15 it installs with `doas pkg install`. The package names come from the ports tree
+On FreeBSD 15 it installs with `sudo pkg install`. The package names come from the ports tree
 (freshports.org and cgit.freebsd.org, December 2026), not from a running system yet, so check them first:
 
 ```sh
@@ -220,9 +220,9 @@ sh lib/freebsd-test.sh cwm  # installs and tests everything: names, deps, binari
 The installer never touches `/etc`. These are the FreeBSD steps it leaves to you; replace `neo` with your user.
 
 ```sh
-# doas: the installer needs it (FreeBSD has no doas in base)
-pkg install doas
-echo 'permit :wheel' > /usr/local/etc/doas.conf
+# sudo: the installer needs it (FreeBSD has no sudo in base)
+pkg install sudo
+visudo                          # uncomment the line: %wheel ALL=(ALL:ALL) ALL
 pw groupmod wheel -m neo
 
 # graphics: user in the video group, and the DRM module loaded at boot
@@ -249,6 +249,5 @@ Not done yet, and marked `TODO(freebsd)` in the files:
 
 - Locking before suspend: OpenBSD uses `/etc/apm/suspend`; on FreeBSD `/etc/rc.suspend` (or a devd rule) is the candidate, untested.
 - `backlight(8)` as a normal user may need a devfs rule; the `mixer(8)` `+0.10`/`toggle` syntax is unchecked on 15.
-- The `doas.conf` above has no `persist`: the `security/doas` port may not support it (`security/opendoas` does).
 
 Test in a VM first, not on the daily machine.
