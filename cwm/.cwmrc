@@ -1,4 +1,4 @@
-# ~/.cwmrc - full floating cwm, calm (gray) palette with Tango red (scarlet red) accent
+# ~/.cwmrc - full floating cwm, Gruvbox dark palette with a dark red accent
 # Base: the openbsd branch of my-dotfiles. Reference: cwmrc(5).
 # Keys: 4 = Super, S = Shift, C = Ctrl, M = Alt
 # Reload after editing: Super+Shift+r  (test first: cwm -n -c ~/.cwmrc)
@@ -13,15 +13,15 @@ snapdist 10
 sticky yes              # new windows open in the current group
 moveamount 6            # -big binds move 10x this: 60 px per key
 
-color activeborder   "#ef2929"
-color inactiveborder "#585858"
-color urgencyborder  "#ff0000"
-color groupborder    "#ff0000"
-color ungroupborder  "#585858"
-color menubg         "#262626"
-color menufg         "#ef2929"
-color font           "#d4d4d4"
-color selfont        "#262626"
+color activeborder   "#cc241d"
+color inactiveborder "#504945"
+color urgencyborder  "#fb4934"
+color groupborder    "#fb4934"
+color ungroupborder  "#504945"
+color menubg         "#282828"
+color menufg         "#cc241d"
+color font           "#ebdbb2"
+color selfont        "#282828"
 
 # ---------------------------------------------------------------- rules
 autogroup 0 "copyq"             # group 0 = visible in all

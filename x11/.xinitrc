@@ -22,7 +22,7 @@ if command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then
 	feh --bg-fill "$HOME/.wallpaper.png"
 else
-	xsetroot -solid "#262626"
+	xsetroot -solid "#282828"
 fi
 
 # notifications and clipboard

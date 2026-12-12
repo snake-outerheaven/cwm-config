@@ -1,4 +1,4 @@
-# ~/.gtkrc-2.0 - GTK2 apps in the dark theme, matching the calm palette
+# ~/.gtkrc-2.0 - GTK2 apps in the dark theme, matching the Gruvbox dark palette
 # Packages: gnome-themes-extra (GTK2 Adwaita-dark) and papirus-icon-theme
 gtk-theme-name="Adwaita-dark"
 gtk-icon-theme-name="Papirus-Dark"

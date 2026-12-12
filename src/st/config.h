@@ -186,33 +186,33 @@ char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 normal colors: Tango on the calm background (same as ~/.Xresources) */
-	"#262626",
-	"#cc0000",
-	"#4e9a06",
-	"#c4a000",
-	"#3465a4",
-	"#75507b",
-	"#06989a",
-	"#d4d4d4",
+	/* 8 normal colors: Gruvbox dark (same as ~/.Xresources) */
+	"#282828",
+	"#cc241d",
+	"#98971a",
+	"#d79921",
+	"#458588",
+	"#b16286",
+	"#689d6a",
+	"#a89984",
 
 	/* 8 bright colors */
-	"#585858",
-	"#ef2929",
-	"#8ae234",
-	"#edd400",
-	"#729fcf",
-	"#ad7fa8",
-	"#34e2e2",
-	"#eeeeec",
+	"#928374",
+	"#fb4934",
+	"#b8bb26",
+	"#fabd2f",
+	"#83a598",
+	"#d3869b",
+	"#8ec07c",
+	"#ebdbb2",
 
 	[255] = 0,
 
 	/* more colors can be added after 255 to use with DefaultXX */
-	"#ef2929", /* 256 -> cursor */
-	"#262626", /* 257 -> rev cursor*/
-	"#262626", /* 258 -> bg */
-	"#d4d4d4", /* 259 -> fg */
+	"#cc241d", /* 256 -> cursor */
+	"#282828", /* 257 -> rev cursor*/
+	"#282828", /* 258 -> bg */
+	"#ebdbb2", /* 259 -> fg */
 };
 
 

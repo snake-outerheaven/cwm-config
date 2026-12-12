@@ -8,26 +8,26 @@
     scale = 0
     notification_limit = 0
 
-    ### Calm (gray) palette, Tango red (scarlet red) accent ###
+    ### Gruvbox dark palette, dark red accent ###
     font = Go Mono 10
     frame_width = 1
-    frame_color = "#ef2929"
+    frame_color = "#cc241d"
     separator_color = frame
     corner_radius = 4
 
 [urgency_low]
-    background = "#262626"
-    foreground = "#d4d4d4"
+    background = "#282828"
+    foreground = "#ebdbb2"
     timeout = 10
 
 [urgency_normal]
-    background = "#262626"
-    foreground = "#d4d4d4"
+    background = "#282828"
+    foreground = "#ebdbb2"
     timeout = 10
 
 [urgency_critical]
-    background = "#262626"
-    foreground = "#d4d4d4"
-    frame_color = "#ff0000"
+    background = "#282828"
+    foreground = "#ebdbb2"
+    frame_color = "#fb4934"
     timeout = 0
 # vim: ft=cfg

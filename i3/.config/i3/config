@@ -74,7 +74,7 @@ bindsym $mod+Return exec i3-sensible-terminal
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=10" -nb "#262626" -nf "#d4d4d4" -sb "#ef2929" -sf "#262626"
+bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=10" -nb "#282828" -nf "#ebdbb2" -sb "#cc241d" -sf "#282828"
 # A more modern dmenu replacement is rofi:
 # bindsym $mod+d exec "rofi -modi drun,run -show drun"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -218,14 +218,14 @@ bar {
         status_command [ "$(uname -s)" = FreeBSD ] && exec i3status -c ~/.config/i3status/config.freebsd; exec i3status
         font pango:Go Mono 10
         colors {
-                background #262626
-                statusline #d4d4d4
-                separator  #555753
+                background #282828
+                statusline #ebdbb2
+                separator  #3c3836
                 #                  border  bg      text
-                focused_workspace  #ef2929 #ef2929 #262626
-                active_workspace   #555753 #555753 #d4d4d4
-                inactive_workspace #262626 #262626 #888a85
-                urgent_workspace   #ef2929 #ef2929 #262626
+                focused_workspace  #cc241d #cc241d #282828
+                active_workspace   #3c3836 #3c3836 #ebdbb2
+                inactive_workspace #282828 #282828 #928374
+                urgent_workspace   #cc241d #cc241d #282828
         }
 }
 
@@ -234,14 +234,14 @@ bar {
 default_border pixel 2
 default_floating_border pixel 2
 
-# Window colors: the same calm Tango palette as cwm
+# Window colors: the same Gruvbox dark palette as cwm
 # class                 border  bg      text    indicator child
-client.focused          #ef2929 #ef2929 #262626 #cc0000   #ef2929
-client.focused_inactive #555753 #555753 #d4d4d4 #555753   #555753
-client.unfocused        #262626 #262626 #888a85 #262626   #262626
-client.urgent           #ef2929 #ef2929 #262626 #ef2929   #ef2929
-client.placeholder      #262626 #262626 #d4d4d4 #262626   #262626
-client.background       #262626
+client.focused          #cc241d #cc241d #282828 #9d0006   #cc241d
+client.focused_inactive #3c3836 #3c3836 #ebdbb2 #3c3836   #3c3836
+client.unfocused        #282828 #282828 #928374 #282828   #282828
+client.urgent           #cc241d #cc241d #282828 #cc241d   #cc241d
+client.placeholder      #282828 #282828 #ebdbb2 #282828   #282828
+client.background       #282828
 
 # A small gap between windows, like "gap 6" in cwm (i3 has gaps since 4.22)
 gaps inner 6

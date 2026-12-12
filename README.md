@@ -6,8 +6,8 @@ An OpenBSD desktop with a choice of three window managers on one shared base:
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
 - **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
 
-All three use the **calm** palette: gray (`#d4d4d4` on `#262626`) with a Tango red accent (Scarlet Red 1, `#ef2929`).
-The terminal uses the 16 Tango ANSI colors.
+All three use the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a dark red accent (`#cc241d`).
+The terminal uses the 16 Gruvbox dark ANSI colors.
 
 **Rule:** everything lives in `$HOME` and is applied with `stow`. Nothing is installed outside `$HOME`
 except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are yours.
@@ -138,7 +138,7 @@ from the `x11/i3` and `x11/i3status` ports). Checked in the ports tree: `i3-4.25
 | | `font pango:Go Mono 10` | Same font as cwm |
 | | `dex` commented out, `exec i3-config-wizard` removed | No OpenBSD port; the config already exists |
 | | Volume keys use `sndioctl` | The default uses `pactl` (PulseAudio); OpenBSD has sndio in base |
-| | `dmenu_run`, window and bar colors | Calm Tango palette |
+| | `dmenu_run`, window and bar colors | Gruvbox dark palette |
 | | `position top` in `bar` | Bar at the top |
 | | `default_border pixel 2` | No title bars, just the border |
 | | `gaps inner 6` | A small gap between windows, like `gap 6` in cwm |
