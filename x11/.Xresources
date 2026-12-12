@@ -21,6 +21,12 @@ XTerm*cursorBlink:     false
 XTerm*background:  #262626
 XTerm*foreground:  #d4d4d4
 XTerm*cursorColor: #ef2929
+XTerm*pointerColor: #ef2929
+XTerm*pointerColorBackground: #262626
+! selection: red block with dark text (instead of reverse video)
+XTerm*highlightColor:     #ef2929
+XTerm*highlightTextColor: #262626
+XTerm*highlightReverse:   false
 ! 16 ANSI colors: Tango palette (the scarlet red accent #ef2929 is color 9), on the calm background
 *.color0:   #262626
 *.color1:   #cc0000
@@ -43,4 +49,21 @@ XTerm*cursorColor: #ef2929
 XClock*background: #262626
 XClock*foreground: #ef2929
 XClock*hands:      #ef2929
-XClock*highlight:  #ffffff
+XClock*highlight:  #cc0000
+
+! --- other base X programs (Athena widgets: xmessage, xcalc, xload, xconsole, xedit, xman) ---
+! the calm background and text come from *.background / *.foreground above
+*borderColor:              #585858
+*Command.foreground:       #ef2929
+*Command.borderColor:      #ef2929
+*Toggle.foreground:        #ef2929
+*MenuButton.foreground:    #ef2929
+*Scrollbar.foreground:     #ef2929
+*Scrollbar.background:     #262626
+*Text*background:          #262626
+*Text*foreground:          #d4d4d4
+*Text*cursorColor:         #ef2929
+XLoad*foreground:          #ef2929
+XLoad*highlight:           #585858
+XConsole*text.background:  #262626
+XConsole*text.foreground:  #d4d4d4
