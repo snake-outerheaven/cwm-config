@@ -50,6 +50,12 @@ XClock*background: #262626
 XClock*foreground: #ef2929
 XClock*hands:      #ef2929
 XClock*highlight:  #cc0000
+! xclock draws with Render by default and then reads these instead of hands/highlight
+XClock*hourColor:   #ef2929
+XClock*minuteColor: #ef2929
+XClock*secondColor: #cc0000
+XClock*majorColor:  #d4d4d4
+XClock*minorColor:  #585858
 
 ! --- other base X programs (Athena widgets: xmessage, xcalc, xload, xconsole, xedit, xman) ---
 ! the calm background and text come from *.background / *.foreground above
